@@ -38,6 +38,7 @@ def scene_data(scene_dir, name):
     room = read_xml(scene_dir, scene.find("SetRoomList/RoomEntry").get("Path"))
     groups = []
     current = None
+    tint = None
     texture_size = (32, 32)
     vertices = []
     for polygon in room.find("SetMesh").iter("Polygon"):
@@ -48,12 +49,17 @@ def scene_data(scene_dir, name):
                 if path:
                     with open(path, "rb") as f:
                         texture = "data:image/png;base64," + base64.b64encode(f.read()).decode()
-                current = {"texture": texture, "positions": [], "uvs": [], "colors": []}
+                current = {"texture": texture, "tint": tint, "positions": [], "uvs": [], "colors": []}
                 groups.append(current)
+            elif cmd.tag == "PipeSync":
+                tint = None
+            elif cmd.tag == "CallDisplayList" and cmd.get("Path", "").startswith(">0x"):
+                # The tint segment of the material: 8 or 9 (make_arena_scene.py).
+                tint = int(cmd.get("Path")[1:], 16) >> 24
             elif cmd.tag == "SetTileSize":
                 texture_size = ((int(cmd.get("Lrs")) >> 2) + 1, (int(cmd.get("Lrt")) >> 2) + 1)
             elif cmd.tag == "Texture" and cmd.get("On") == "0":
-                current = {"texture": None, "positions": [], "uvs": [], "colors": []}
+                current = {"texture": None, "tint": tint, "positions": [], "uvs": [], "colors": []}
                 groups.append(current)
             elif cmd.tag == "LoadVertices":
                 vertices = list(read_xml(scene_dir, cmd.get("Path")))
@@ -102,6 +108,7 @@ PAGE = """<!doctype html>
   <h1>__NAME__</h1>
   <p id="help"></p>
   <button id="orbit" aria-pressed="true">Orbit</button><button id="walk" aria-pressed="false">Link's eyes</button>
+  <p id="phases" style="margin:8px 0 0"></p>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -118,6 +125,14 @@ scene.background = fogColor;
 scene.fog = new THREE.Fog(fogColor, DATA.fogFar * DATA.fogNear / 1000, DATA.fogFar);
 const camera = new THREE.PerspectiveCamera(70, 1, 5, 20000);
 
+// The sky phases of ARENA (sSkyTints in Arena.cpp): the tint of segment 8 (the scene) and segment 9 (the sky).
+const PHASES = [
+  ["Sunset", [255, 255, 255], [255, 255, 255]],
+  ["Dusk", [205, 195, 235], [170, 150, 225]],
+  ["Night", [120, 135, 200], [60, 72, 140]],
+  ["Blood moon", [215, 120, 115], [230, 80, 70]],
+];
+const tinted = [];
 let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
 for (const g of DATA.groups) {
   const geo = new THREE.BufferGeometry();
@@ -134,7 +149,26 @@ for (const g of DATA.groups) {
     tex.flipY = false;
     mat.map = tex;
   }
+  if (g.tint) tinted.push([mat, g.tint]);
   scene.add(new THREE.Mesh(geo, mat));
+}
+let phase = 0;
+function setPhase(p) {
+  phase = p;
+  for (const [mat, seg] of tinted) {
+    const c = PHASES[p][seg === 9 ? 2 : 1];
+    mat.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255);
+  }
+  document.querySelectorAll("#phases button").forEach((b, i) => b.setAttribute("aria-pressed", i === p));
+  draw();
+}
+if (tinted.length) {
+  PHASES.forEach((ph, i) => {
+    const b = document.createElement("button");
+    b.textContent = ph[0];
+    b.onclick = () => setPhase(i);
+    document.getElementById("phases").appendChild(b);
+  });
 }
 const center = new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
 const radius = Math.max(max[0] - min[0], max[2] - min[2]);
@@ -210,6 +244,7 @@ window.addEventListener("keydown", e => {
 });
 window.addEventListener("resize", resize);
 resize();
+if (tinted.length) setPhase(0);
 </script>
 </body>
 </html>
