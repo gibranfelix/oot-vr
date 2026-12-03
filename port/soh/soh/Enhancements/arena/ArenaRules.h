@@ -61,6 +61,71 @@ inline WaveSpec GetWave(int wave) {
     return kCurve[(wave > kCurveWaves ? kCurveWaves : wave) - 1];
 }
 
+// An elite wave comes each 5 waves. All its enemies come at the same time from all the gates (an ambush), and its
+// enemies are Hyper. From wave 10, it has named enemies of level 4.
+constexpr int kEliteEveryWaves = 5;
+
+inline bool IsEliteWave(int wave) {
+    return wave > 0 && wave % kEliteEveryWaves == 0;
+}
+
+// The enemies of level 4, in the order of the level 4 table of the game (sLevel4 in Arena.cpp).
+enum LevelFourEnemy { kIronKnuckleBlack, kIronKnuckleWhite, kDarkLink, kLevelFourEnemies };
+
+// The enemies of an elite wave. The named enemies of level 4 replace count[3].
+struct EliteSpec {
+    WaveSpec wave;
+    int darkLinks;
+    int ironKnuckles;
+};
+
+inline EliteSpec GetEliteWave(int wave) {
+    EliteSpec elite = {};
+    if (wave <= 5) {
+        elite.wave = { { 0, 7, 0, 0 }, { 0, 7, 0, 0 } };
+    } else if (wave <= 10) {
+        elite.wave = { { 0, 0, 4, 1 }, { 0, 0, 4, 0 } };
+        elite.darkLinks = 1;
+    } else if (wave <= 15) {
+        elite.wave = { { 0, 0, 4, 2 }, { 0, 0, 4, 0 } };
+        elite.ironKnuckles = 2;
+    } else if (wave <= 20) {
+        elite.wave = { { 0, 0, 5, 2 }, { 0, 0, 5, 0 } };
+        elite.darkLinks = 1;
+        elite.ironKnuckles = 1;
+    } else {
+        // One more enemy of level 4 in each elite wave: 3 in wave 25, 4 in wave 30. Two Dark Links from wave 45. More
+        // Dark Links at the same time is chaos, not a fight.
+        int levelFour = 2 + (wave - 20) / kEliteEveryWaves;
+        elite.darkLinks = wave >= 45 ? 2 : 1;
+        elite.ironKnuckles = levelFour - elite.darkLinks;
+        elite.wave = { { 0, 0, 4, levelFour }, { 0, 0, 4, 0 } };
+    }
+    return elite;
+}
+
+// The enemies of the waves after wave 35 also come from all the gates at the same time.
+constexpr int kAmbushFromWave = 35;
+
+inline bool IsAmbushWave(int wave) {
+    return IsEliteWave(wave) || wave >= kAmbushFromWave;
+}
+
+// The damage to Link, as a multiple of the damage of the game: 1.5 from wave 30, 2 from wave 40, and 0.25 more in
+// each elite wave from wave 50.
+inline float DamageScale(int wave) {
+    if (wave >= 50) {
+        return 2.0f + 0.25f * ((wave - 45) / kEliteEveryWaves);
+    }
+    if (wave >= 40) {
+        return 2.0f;
+    }
+    if (wave >= 30) {
+        return 1.5f;
+    }
+    return 1.0f;
+}
+
 // The rupees for a dead wave enemy, for levels 1 to 4. A Hyper enemy gives 2 times the value.
 constexpr int kKillRupees[kLevels] = { 5, 10, 20, 50 };
 
@@ -278,13 +343,16 @@ ShopPlan PlanShop(int shop, const LinkState& link, const std::vector<ShopItem>& 
 }
 
 // The rupees when all the enemies of a wave are dead.
+// An elite wave gives 3 times the bonus.
 inline int WaveBonus(int wave) {
-    return 10 * wave;
+    return 10 * wave * (IsEliteWave(wave) ? 3 : 1);
 }
 
 struct SpawnRequest {
     int level; // 0 to 3
     bool hyper;
+    // For level 4: a LevelFourEnemy, or -1 for a random enemy of the level.
+    int enemy = -1;
 };
 
 // Starts the waves, and tells the game when to spawn an enemy. The game calls Tick one time each game frame.
@@ -382,6 +450,9 @@ class Director {
         if (request.hyper) {
             mPendingHyper[request.level]++;
         }
+        if (request.enemy >= 0) {
+            mNamed.insert(mNamed.begin(), request.enemy);
+        }
     }
 
   private:
@@ -391,10 +462,23 @@ class Director {
             mPending[level] = 0;
             mPendingHyper[level] = 0;
         }
+        mNamed.clear();
     }
 
     void BeginWave() {
         WaveSpec spec = GetWave(mWave);
+        mNamed.clear();
+        if (IsEliteWave(mWave)) {
+            EliteSpec elite = GetEliteWave(mWave);
+            spec = elite.wave;
+            // The Dark Links come first, then the Iron Knuckles, black and white in turn.
+            for (int i = 0; i < elite.darkLinks; i++) {
+                mNamed.push_back(kDarkLink);
+            }
+            for (int i = 0; i < elite.ironKnuckles; i++) {
+                mNamed.push_back(i % 2 == 0 ? kIronKnuckleBlack : kIronKnuckleWhite);
+            }
+        }
         for (int level = 0; level < kLevels; level++) {
             mPending[level] = spec.count[level];
             mPendingHyper[level] = spec.hyper[level];
@@ -415,6 +499,11 @@ class Director {
         SpawnRequest request;
         request.level = mNextLevel;
         request.hyper = mPendingHyper[mNextLevel] == mPending[mNextLevel];
+        request.enemy = -1;
+        if (mNextLevel == kLevels - 1 && !mNamed.empty()) {
+            request.enemy = mNamed.front();
+            mNamed.erase(mNamed.begin());
+        }
         mPending[mNextLevel]--;
         if (request.hyper) {
             mPendingHyper[mNextLevel]--;
@@ -429,6 +518,8 @@ class Director {
     int mPending[kLevels] = {};
     int mPendingHyper[kLevels] = {};
     int mNextLevel = 0;
+    // The named enemies of level 4 that the elite wave must still spawn, in order.
+    std::vector<int> mNamed;
 };
 
 // A point on the floor plane: x and z of the game.
