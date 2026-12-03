@@ -8,7 +8,8 @@ the room, the vertex buffers, and the textures. The XML loaders of the game read
 The glTF file can have:
 - Meshes. Each triangle is drawn and collides. A node with a name that starts with "col_" only collides. A node with a
   name that starts with "vis_" is only drawn.
-- Materials with a base color factor and a base color texture (PNG, power-of-two size, 4 KB or smaller in RGBA16).
+- Materials with a base color factor and a base color texture (PNG, power-of-two size, 4 KB or smaller in RGBA16). A
+  material with the extension KHR_materials_unlit gets no light: its color is the vertex color times the material color.
 - One directional light (KHR_lights_punctual). It lights Link and the enemies, and the script bakes it into the vertex
   colors of the room.
 - One node with the name "spawn". It gives the start position and the direction of Link.
@@ -207,10 +208,11 @@ def png_size(path):
 
 
 class Material:
-    def __init__(self, name, color, texture_path):
+    def __init__(self, name, color, texture_path, unlit=False):
         self.name = name
         self.color = color
         self.texture_path = texture_path
+        self.unlit = unlit
         self.width = self.height = 0
         if texture_path:
             self.width, self.height = png_size(texture_path)
@@ -259,7 +261,8 @@ def load_scene(path, units_per_meter=DEFAULT_UNITS_PER_METER):
         color = tuple(pbr.get("baseColorFactor", [1.0, 1.0, 1.0, 1.0]))
         tex = pbr.get("baseColorTexture")
         texture_path = gltf.image_path(tex["index"]) if tex else None
-        materials.append(Material(safe_name(mat.get("name"), "mat%d" % i), color, texture_path))
+        unlit = "KHR_materials_unlit" in mat.get("extensions", {})
+        materials.append(Material(safe_name(mat.get("name"), "mat%d" % i), color, texture_path, unlit))
     default_material = Material("default", (1.0, 1.0, 1.0, 1.0), None)
 
     scene_index = doc.get("scene", 0)
@@ -363,9 +366,11 @@ def collision_polygon(a, b, c):
 
 
 def baked_color(scene, triangle, vertex, normal):
-    light = max(0.0, dot(normal, scene.light_dir)) if normal else 0.0
     base = triangle.colors[vertex]
     mat = triangle.material.color
+    if triangle.material.unlit:
+        return tuple(min(1.0, base[i] * mat[i]) for i in range(3)) + (base[3] * mat[3],)
+    light = max(0.0, dot(normal, scene.light_dir)) if normal else 0.0
     return tuple(
         min(1.0, base[i] * mat[i] * (scene.ambient[i] + scene.light_color[i] * light)) for i in range(3)
     ) + (base[3] * mat[3],)

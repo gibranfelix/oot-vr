@@ -128,7 +128,7 @@ path is `scenes/shared/arena_scene/`, not the path of the debug scene. An
 `oot.o2r` from a debug version has the debug scene, and `oot.o2r` replaces the
 resources of `soh.o2r` that have the same path.
 
-The XML files of the ARENA scene are
+The ARENA scene is the Coliseum. Its XML files are
 in `port/soh/assets/custom/scenes/shared/arena_scene/`.
 `port/tools/arena-scene/` makes them from a glTF file.
 

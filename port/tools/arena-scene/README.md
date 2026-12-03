@@ -6,22 +6,43 @@ only the Python standard library.
 | File | Purpose |
 |---|---|
 | `gltf_to_scene.py` | Converts a glTF file to the XML files and the PNG textures of a scene. |
-| `make_test_scene.py` | Makes `test-scene/arena_scene.gltf`: a floor, four walls, and one light. |
+| `make_arena_scene.py` | Makes `scene/arena_scene.gltf`: the Coliseum. |
+| `make_test_scene.py` | Makes a small test scene for the tests: a floor, four walls, and one light. |
 | `preview_scene.py` | Makes an HTML preview of a scene from the XML files that the game reads. |
-| `gltfwrite.py` | Writes glTF buffers and PNG files for `make_test_scene.py` and the tests. |
-| `test_gltf_to_scene.py` | The host tests of the converter. |
-| `test-scene/` | The glTF file and the textures of the test scene. |
+| `gltfwrite.py` | Writes glTF buffers and PNG files for the scripts that make scenes, and for the tests. |
+| `test_gltf_to_scene.py` | The host tests of the converter and of the Coliseum. |
+| `scene/` | The glTF file and the textures of the Coliseum. |
+
+## The Coliseum
+
+The ARENA scene is a round coliseum at sunset. All of its geometry and
+textures come from numbers in `make_arena_scene.py`.
+
+| Part | Size | Purpose |
+|---|---|---|
+| Floor | Radius 13 m (520 units) | The place of the fight. Enemies spawn 11 m (440 units) or less from the center. |
+| Dais and bronze ring | Radius 3.2 m | Shows the center to the player. |
+| Inner wall | Height 3.2 m, 24 sides | Closes the floor. Its collision goes up to 12 m, so that Link cannot go on the stands. |
+| Gates | North, east, south, west | Dark passages with bars. They show where the enemies come from. They have no function. |
+| Pillars and braziers | 12 | ARENA spawns a flame in each brazier (`sColiseumFlames` in `Arena.cpp`). |
+| Banners | 8 | Red and blue. They help the player to know the direction. |
+| Stands and outer wall | Up to 10.8 m | Only drawn. |
+| Sky | Radius 60 m | A dome with sunset colors, the sun, and stars. It gets no light. |
+
+The sun is low in the west. The script bakes the shadow of the walls and the
+stands into the vertex colors, so the west part of the floor is dark.
 
 ## Change the scene
 
-1. Open `test-scene/arena_scene.gltf` in Blender. Change the scene.
+1. Change `make_arena_scene.py` and run it. Or open `scene/arena_scene.gltf`
+   in Blender and change the scene.
 2. Export the scene as glTF 2.0. Select "glTF Separate", so that the textures
    are PNG files. Select "Punctual Lights" and "Custom Properties".
 3. Run the converter from the repository root:
 
    ```sh
    python3 port/tools/arena-scene/gltf_to_scene.py \
-       port/tools/arena-scene/test-scene/arena_scene.gltf \
+       port/tools/arena-scene/scene/arena_scene.gltf \
        --name arena_scene --custom-assets port/soh/assets/custom
    ```
 
@@ -36,8 +57,10 @@ only the Python standard library.
    ignores `*.png`.
 6. Build the APK with `port/Android/build-apk.sh`. The build adds the files to
    `soh.o2r`.
-7. If the size or the spawn point of the scene changes, change the entry of the
-   test scene in `sArenaScenes` (`port/soh/soh/Enhancements/arena/Arena.cpp`).
+7. If the size, the spawn point, or the braziers change, change the entry of
+   the Coliseum in `sArenaScenes` and `sColiseumFlames`
+   (`port/soh/soh/Enhancements/arena/Arena.cpp`). `make_arena_scene.py` prints
+   the positions of the flames.
 
 Use only new geometry and new textures. Do not use data from the game.
 
@@ -52,6 +75,9 @@ Use only new geometry and new textures. Do not use data from the game.
 - A texture is a PNG file. Its width and its height are powers of two. Its
   width times its height is 2048 pixels or fewer, for example 32 x 64.
 - A texture of 32 pixels can repeat fewer than 32 times across one triangle.
+- A material with the extension `KHR_materials_unlit` gets no light. In
+  Blender, use the "Background" shader. Use it for the sky and for things that
+  glow.
 - One directional light lights Link and the enemies. The converter also adds
   it to the vertex colors of the scene. An intensity above 1 counts as 1.
 - A node with the name `spawn` gives the start position and the direction of

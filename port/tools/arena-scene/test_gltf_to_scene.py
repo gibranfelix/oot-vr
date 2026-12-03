@@ -5,7 +5,9 @@
 """
 
 import json
+import math
 import os
+import re
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -14,7 +16,7 @@ import gltf_to_scene as g
 from gltfwrite import GltfBuffer, write_png
 
 
-def make_gltf(directory, meshes, extra_nodes=(), texture_size=(32, 32), light=True, extras=None):
+def make_gltf(directory, meshes, extra_nodes=(), texture_size=(32, 32), light=True, extras=None, unlit=False):
     """meshes: a list of (node name, positions, uvs, indices, transform dict, use texture)."""
     write_png(os.path.join(directory, "tex.png"), texture_size[0], texture_size[1], lambda x, y: (200, 100, 50, 255))
     buf = GltfBuffer()
@@ -48,6 +50,8 @@ def make_gltf(directory, meshes, extra_nodes=(), texture_size=(32, 32), light=Tr
         "images": [{"uri": "tex.png"}],
         "extensions": {"KHR_lights_punctual": {"lights": [{"type": "directional", "intensity": 1.0}]}},
     }
+    if unlit:
+        doc["materials"][1]["extensions"] = {"KHR_materials_unlit": {}}
     buf.fill(doc)
     path = os.path.join(directory, "scene.gltf")
     with open(path, "w") as f:
@@ -238,6 +242,18 @@ class ConversionTests(unittest.TestCase):
                          ("26", "51", "76"))
         self.assertEqual((light.get("FogNear"), light.get("FogFar")), ("900", "5000"))
 
+    def test_unlit_material_keeps_its_color(self):
+        plain_floor = FLOOR[:5] + (False,)
+        for unlit, expected in ((True, "128"), (False, None)):
+            _, files, _ = self.convert(make_gltf(self.dir, [plain_floor], unlit=unlit))
+            vtx = next(ET.fromstring(files[n].decode("utf-8")) for n in files if "_vtx_" in n)
+            red = {v.get("R") for v in vtx.iter("Vtx")}
+            if unlit:
+                self.assertEqual(red, {expected})
+            else:
+                # Ambient 0.4 and a white sun from above at intensity 1: 0.5 * 1.4 = 0.7.
+                self.assertEqual(red, {"178"})
+
     def test_texture_file_name_tells_the_format_to_the_build(self):
         _, _, textures = self.convert(make_gltf(self.dir, [FLOOR]))
         self.assertEqual(list(textures), ["test_scene_tex_stone.rgb5a1.png"])
@@ -272,6 +288,43 @@ class TestSceneTests(unittest.TestCase):
         self.assertEqual(entry.get("PosZ"), "360")
         light = next(ET.fromstring(files["arena_scene"].decode("utf-8")).iter("LightingSetting"))
         self.assertGreater(int(light.get("Light1DirY")), 0)
+
+
+class ArenaSceneTests(unittest.TestCase):
+    """The ARENA scene of make_arena_scene.py: the Coliseum."""
+
+    @classmethod
+    def setUpClass(cls):
+        import make_arena_scene
+        cls.make = make_arena_scene
+        with tempfile.TemporaryDirectory() as tmp:
+            cls.scene = g.load_scene(make_arena_scene.make(tmp))
+            cls.files, cls.textures = g.build_files(cls.scene, "arena_scene", "scenes/shared/arena_scene")
+
+    def test_scene_stays_in_the_budget(self):
+        # The frame time on the headset is not measured yet (#170). Keep the scene near its current size.
+        self.assertLess(len(self.scene.draw), 3500)
+        self.assertLess(len(self.scene.collide), 1200)
+
+    def test_spawn_circle_has_no_collision_above_the_floor(self):
+        # ARENA spawns enemies 440 units or less from the center. Only the floor is in that circle.
+        for tri in self.scene.collide:
+            for x, y, z in tri.positions:
+                if math.hypot(x, z) < 450:
+                    self.assertEqual(y, 0)
+
+    def test_link_starts_on_the_floor_and_looks_north(self):
+        entry = next(ET.fromstring(self.files["arena_scene"].decode("utf-8")).iter("StartPositionEntry"))
+        self.assertEqual((entry.get("PosX"), entry.get("PosY"), entry.get("PosZ"), entry.get("RotY")),
+                         ("0", "0", "360", "-32768"))
+
+    def test_flames_in_arena_cpp_match_the_braziers(self):
+        source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "soh", "soh", "Enhancements",
+                              "arena", "Arena.cpp")
+        with open(source) as f:
+            table = re.search(r"sColiseumFlames\[\] = \{(.*?)\};", f.read(), re.S).group(1)
+        cpp = [tuple(int(float(v)) for v in m) for m in re.findall(r"\{ (-?[\d.]+)f, (-?[\d.]+)f, (-?[\d.]+)f \}", table)]
+        self.assertEqual(cpp, self.make.flame_positions())
 
 
 class PreviewTests(unittest.TestCase):

@@ -53,6 +53,17 @@ struct ArenaScene {
     const char* name;
     // The scene resource in soh.o2r, for a scene of ARENA in the slot of a debug scene. nullptr: the scene of the game.
     const char* resourcePath;
+    // The flames that ARENA spawns when the scene loads, for example in the braziers of the scene.
+    const Vec3f* flames;
+    int flameCount;
+};
+
+// The braziers on the pillars of the Coliseum. make_arena_scene.py prints these positions (port/tools/arena-scene).
+static const Vec3f sColiseumFlames[] = {
+    { -66.0f, 200.0f, 500.0f },  { 66.0f, 200.0f, 500.0f },   { 353.0f, 200.0f, 353.0f },
+    { 500.0f, 200.0f, 66.0f },   { 500.0f, 200.0f, -66.0f },  { 353.0f, 200.0f, -353.0f },
+    { 66.0f, 200.0f, -500.0f },  { -66.0f, 200.0f, -500.0f }, { -353.0f, 200.0f, -353.0f },
+    { -500.0f, 200.0f, -66.0f }, { -500.0f, 200.0f, 66.0f },  { -353.0f, 200.0f, 353.0f },
 };
 
 // Phantom Ganon: the room is about 300 units from the center to the paintings (z_en_fhg.c). The boss spawns the
@@ -81,19 +92,22 @@ static const ArenaScene sArenaScenes[] = {
       static_cast<s16>(0x8000),
       "Ganon",
       nullptr },
-    // The test scene of issue #170 (port/tools/arena-scene): a floor of 960 x 960 units and four walls of 160 units.
-    // The walls are 480 units from the center. The scene uses the slot of the debug scene SCENE_TESTROOM.
+    // The Coliseum of issue #170 (port/tools/arena-scene): a round floor with a radius of 520 units, a wall of 128
+    // units, and pillars that come 32 units out of the wall. The enemies spawn 440 units or less from the center, away
+    // from the pillars. The scene uses the slot of the debug scene SCENE_TESTROOM.
     { SCENE_TESTROOM,
       ENTR_TESTROOM_0,
       { 0.0f, 0.0f, 0.0f },
-      400.0f,
+      440.0f,
       160.0f,
       480.0f,
       0.0f,
       { 0.0f, 0.0f, 360.0f },
       static_cast<s16>(0x8000),
-      "Test Room",
-      "scenes/shared/arena_scene/arena_scene" },
+      "Coliseum",
+      "scenes/shared/arena_scene/arena_scene",
+      sColiseumFlames,
+      ARRAY_COUNT(sColiseumFlames) },
 };
 
 struct ArenaEnemy {
@@ -282,6 +296,12 @@ static void PlaceLink(PlayState* play) {
         // The same bars as in the intro of Phantom Ganon (z_en_fhg.c), behind Link.
         Actor_Spawn(&play->actorCtx, play, ACTOR_DOOR_SHUTTER, sArena->center.x, sArena->center.y - 97.0f,
                     sArena->center.z + 308.0f, 0, 0, 0, SHUTTER_PG_BARS << 6);
+    }
+
+    // The flame of a torch (z_en_light.c), with its light and its sound. It uses only gameplay_keep.
+    for (int i = 0; i < sArena->flameCount; i++) {
+        const Vec3f& pos = sArena->flames[i];
+        Actor_Spawn(&play->actorCtx, play, ACTOR_EN_LIGHT, pos.x, pos.y, pos.z, 0, 0, 0, 0);
     }
 }
 
