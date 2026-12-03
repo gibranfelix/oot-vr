@@ -141,7 +141,8 @@ static void DirectorSpawnsTheWaveOfTheCurve() {
 
 static void DirectorKeepsTheMaximumAlive() {
     Director director;
-    director.StartAt(20);
+    // Wave 21 is not an elite wave, and has more enemies than the maximum alive.
+    director.StartAt(21);
     SkipPause(director);
     int counts[kLevels] = {};
     int hyper[kLevels] = {};
@@ -193,7 +194,7 @@ static void NextWaveStartsWhenAllEnemiesAreDead() {
 
 static void RequeueKeepsTheCountsOfTheWave() {
     Director director;
-    director.StartAt(10);
+    director.StartAt(11);
     SkipPause(director);
     int counts[kLevels] = {};
     int hyper[kLevels] = {};
@@ -208,7 +209,7 @@ static void RequeueKeepsTheCountsOfTheWave() {
         counts[request.level]++;
         hyper[request.level] += request.hyper ? 1 : 0;
     }
-    WaveSpec spec = GetWave(10);
+    WaveSpec spec = GetWave(11);
     for (int level = 0; level < kLevels; level++) {
         EXPECT(counts[level] == spec.count[level]);
         EXPECT(hyper[level] == spec.hyper[level]);
@@ -695,6 +696,92 @@ static void GateIsRandomButNotNextToLink() {
     EXPECT(last >= 1 && last < 6);
 }
 
+// Spawns all the enemies of an elite wave, and counts the named enemies of level 4.
+static void DrainElite(int wave, int counts[kLevels], int hyper[kLevels], int named[kLevelFourEnemies],
+                       bool requeueFirstNamed) {
+    Director director;
+    director.StartAt(wave);
+    SkipPause(director);
+    SpawnRequest request;
+    while (director.Tick(0, &request)) {
+        if (requeueFirstNamed && request.enemy >= 0) {
+            director.Requeue(request);
+            requeueFirstNamed = false;
+            continue;
+        }
+        counts[request.level]++;
+        hyper[request.level] += request.hyper ? 1 : 0;
+        if (request.enemy >= 0) {
+            EXPECT(request.level == kLevels - 1);
+            named[request.enemy]++;
+        }
+    }
+}
+
+static void EliteWavesComeEachFiveWaves() {
+    EXPECT(!IsEliteWave(0));
+    EXPECT(!IsEliteWave(4));
+    EXPECT(IsEliteWave(5));
+    EXPECT(IsEliteWave(10));
+    EXPECT(!IsEliteWave(11));
+    EXPECT(IsAmbushWave(5) && !IsAmbushWave(6) && !IsAmbushWave(34) && IsAmbushWave(35) && IsAmbushWave(36));
+    EXPECT(WaveBonus(10) == 3 * WaveBonus(11) * 10 / 11);
+}
+
+static void EliteWaveFiveIsHyperLevelTwo() {
+    int counts[kLevels] = {}, hyper[kLevels] = {}, named[kLevelFourEnemies] = {};
+    DrainElite(5, counts, hyper, named, false);
+    EXPECT(counts[0] == 0 && counts[1] == 7 && counts[2] == 0 && counts[3] == 0);
+    EXPECT(hyper[1] == 7);
+}
+
+static void EliteWavesHaveTheirNamedEnemies() {
+    struct Case {
+        int wave;
+        int darkLinks;
+        int ironKnuckles;
+    };
+    const Case cases[] = { { 10, 1, 0 }, { 15, 0, 2 }, { 20, 1, 1 }, { 25, 1, 2 }, { 30, 1, 3 }, { 45, 2, 5 },
+                           { 60, 2, 8 } };
+    for (const Case& c : cases) {
+        for (int requeue = 0; requeue < 2; requeue++) {
+            int counts[kLevels] = {}, hyper[kLevels] = {}, named[kLevelFourEnemies] = {};
+            DrainElite(c.wave, counts, hyper, named, requeue == 1);
+            EXPECT(named[kDarkLink] == c.darkLinks);
+            EXPECT(named[kIronKnuckleBlack] + named[kIronKnuckleWhite] == c.ironKnuckles);
+            // All the enemies of level 4 in an elite wave are named, and the escort of level 3 is Hyper.
+            EXPECT(counts[3] == c.darkLinks + c.ironKnuckles);
+            EXPECT(counts[2] > 0 && hyper[2] == counts[2]);
+        }
+    }
+    // Black and white Iron Knuckles come in turn.
+    int counts[kLevels] = {}, hyper[kLevels] = {}, named[kLevelFourEnemies] = {};
+    DrainElite(15, counts, hyper, named, false);
+    EXPECT(named[kIronKnuckleBlack] == 1 && named[kIronKnuckleWhite] == 1);
+}
+
+static void NormalWavesHaveRandomLevelFourEnemies() {
+    Director director;
+    director.StartAt(21);
+    SkipPause(director);
+    SpawnRequest request;
+    while (director.Tick(0, &request)) {
+        EXPECT(request.enemy == -1);
+    }
+}
+
+static void DamageGrowsAfterWaveThirty() {
+    EXPECT(DamageScale(1) == 1.0f);
+    EXPECT(DamageScale(29) == 1.0f);
+    EXPECT(DamageScale(30) == 1.5f);
+    EXPECT(DamageScale(39) == 1.5f);
+    EXPECT(DamageScale(40) == 2.0f);
+    EXPECT(DamageScale(49) == 2.0f);
+    EXPECT(DamageScale(50) == 2.25f);
+    EXPECT(DamageScale(55) == 2.5f);
+    EXPECT(DamageScale(59) == 2.5f);
+}
+
 int main() {
     CurveIsTheCurveOfTheIssue();
     WaveHasThreePlusNEnemiesUpTo25();
@@ -739,6 +826,11 @@ int main() {
     ShopAtCenterIsAroundTheCenterAndFacesLink();
     SkyPhaseFollowsTheHardestLevel();
     GateIsRandomButNotNextToLink();
+    EliteWavesComeEachFiveWaves();
+    EliteWaveFiveIsHyperLevelTwo();
+    EliteWavesHaveTheirNamedEnemies();
+    NormalWavesHaveRandomLevelFourEnemies();
+    DamageGrowsAfterWaveThirty();
     if (sFailures == 0) {
         std::printf("All ArenaRules tests passed.\n");
     }

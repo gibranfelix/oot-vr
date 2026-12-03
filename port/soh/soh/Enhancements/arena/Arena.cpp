@@ -213,6 +213,7 @@ static const EnemyLevel sLevels[ArenaRules::kLevels] = {
 static const char* sWaveText[] = { "WAVE", "WELLE", "VAGUE" };
 static const char* sEnemiesLeftText[] = { "Enemies", "Gegner", "Ennemis" };
 static const char* sShopText[] = { "Shop", "Laden", "Boutique" };
+static const char* sEliteText[] = { "ELITE", "ELITE", "ELITE" };
 
 static void* sContinuePromptNoTexs[] = {
     (void*)gPauseNoENGTex,
@@ -235,6 +236,10 @@ static u16 sMusic = NA_BGM_DISABLED;
 // How far the bars of each gate are down, from 0 (closed) to 1 (open), and the frames that the gate stays open.
 static f32 sGateOpen[8] = {};
 static int sGateOpenFrames[8] = {};
+// The next gate of an ambush.
+static int sAmbushGate = 0;
+// The frames of the red flash of the sky at the start of an elite wave.
+static int sEliteFlashFrames = 0;
 // The tint of the scene and of the sky now, from 0 to 255. It goes to the tint of the sky phase of the wave.
 static f32 sWorldTint[3] = { 255.0f, 255.0f, 255.0f };
 static f32 sSkyTint[3] = { 255.0f, 255.0f, 255.0f };
@@ -267,6 +272,8 @@ static void ResetRun() {
         sWorldTint[i] = sSkyTint[i] = 255.0f;
     }
     sMusic = NA_BGM_DISABLED;
+    sAmbushGate = 0;
+    sEliteFlashFrames = 0;
     for (int i = 0; i < ARRAY_COUNT(sGateOpen); i++) {
         sGateOpen[i] = 0.0f;
         sGateOpenFrames[i] = 0;
@@ -312,6 +319,30 @@ static constexpr f32 kGateStep = 1.0f / 5.0f;
 // The bars of a gate are 112 units high (make_arena_scene.py). They go down a little more, into the floor.
 static constexpr f32 kGateBarsDrop = 118.0f;
 
+// The frames that the gates stay open in an ambush, and of the red flash of an elite wave.
+static constexpr int kAmbushOpenFrames = 100;
+static constexpr int kEliteFlashFrames = 30;
+
+static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request);
+
+// The pause ends and the enemies of the wave start to come.
+static void StartWave(PlayState* play) {
+    int wave = sDirector.Wave();
+    if (sArena->gates != nullptr && ArenaRules::IsAmbushWave(wave)) {
+        sAmbushGate = static_cast<int>(Rand_ZeroOne() * sArena->gateCount);
+        for (int i = 0; i < sArena->gateCount && i < static_cast<int>(ARRAY_COUNT(sGateOpen)); i++) {
+            sGateOpenFrames[i] = kAmbushOpenFrames;
+        }
+        Audio_PlaySoundGeneral(NA_SE_EV_METALGATE_OPEN, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
+                               &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
+    }
+    if (ArenaRules::IsEliteWave(wave)) {
+        sEliteFlashFrames = kEliteFlashFrames;
+        Audio_PlaySoundGeneral(NA_SE_EV_SHIP_BELL, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
+                               &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
+    }
+}
+
 static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request) {
     const EnemyLevel& level = sLevels[request.level];
     std::array<const ArenaEnemy*, 16> choices;
@@ -321,7 +352,12 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
             choices[count++] = &level.enemies[i];
         }
     }
-    const ArenaEnemy& enemy = *choices[static_cast<int>(Rand_ZeroOne() * count) % count];
+    const ArenaEnemy* pick = choices[static_cast<int>(Rand_ZeroOne() * count) % count];
+    // An elite wave asks for named enemies of level 4 (ArenaRules::LevelFourEnemy, the order of sLevel4).
+    if (request.level == ArenaRules::kLevels - 1 && request.enemy >= 0 && request.enemy < ARRAY_COUNT(sLevel4)) {
+        pick = &sLevel4[request.enemy];
+    }
+    const ArenaEnemy& enemy = *pick;
     Player* player = GET_PLAYER(play);
 
     auto random = []() { return Rand_ZeroOne(); };
@@ -334,7 +370,21 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
         for (int i = 0; i < count; i++) {
             spawns[i] = sArena->gates[i].spawn;
         }
-        gate = ArenaRules::PickGate(spawns, count, link, sArena->minSpawnDistance, random);
+        if (ArenaRules::IsAmbushWave(sDirector.Wave())) {
+            // An ambush: the enemies come from all the gates in turn. Only the gate nearest to Link does not come.
+            int nearest = 0;
+            for (int i = 1; i < count; i++) {
+                if (ArenaRules::DistanceBetween(spawns[i], link) < ArenaRules::DistanceBetween(spawns[nearest], link)) {
+                    nearest = i;
+                }
+            }
+            gate = sAmbushGate++ % count;
+            if (gate == nearest && count > 1) {
+                gate = sAmbushGate++ % count;
+            }
+        } else {
+            gate = ArenaRules::PickGate(spawns, count, link, sArena->minSpawnDistance, random);
+        }
         point = spawns[gate];
     } else {
         point = ArenaRules::PickSpawnPoint(ArenaCenter(), sArena->spawnRadius, link, sArena->minSpawnDistance,
@@ -516,7 +566,12 @@ static void OnPlayerUpdate() {
 
     ArenaRules::SpawnRequest request;
     int wave = sDirector.Wave();
-    if (sDirector.Tick(CountAliveEnemies(), &request) && !SpawnEnemy(play, request)) {
+    bool wasInPause = sDirector.InPause();
+    bool spawn = sDirector.Tick(CountAliveEnemies(), &request);
+    if (wasInPause && !sDirector.InPause() && !sDirector.InShop()) {
+        StartWave(play);
+    }
+    if (spawn && !SpawnEnemy(play, request)) {
         SPDLOG_INFO("[ARENA] Spawn failed, level {}", request.level + 1);
         sDirector.Requeue(request);
     }
@@ -612,9 +667,17 @@ static void UpdateSkyTint(PlayState* play) {
     const SkyTint& target = sSkyTints[ArenaRules::SkyPhaseOfWave(sDirector.Wave())];
     const u8 world[3] = { target.world.r, target.world.g, target.world.b };
     const u8 sky[3] = { target.sky.r, target.sky.g, target.sky.b };
+    if (sEliteFlashFrames > 0) {
+        // The red flash of an elite wave: the sky goes red at once, and then back to its phase.
+        if (sEliteFlashFrames == kEliteFlashFrames) {
+            sSkyTint[0] = 255.0f;
+            sSkyTint[1] = sSkyTint[2] = 40.0f;
+        }
+        sEliteFlashFrames--;
+    }
     for (int i = 0; i < 3; i++) {
         Math_StepToF(&sWorldTint[i], world[i], kTintStep);
-        Math_StepToF(&sSkyTint[i], sky[i], kTintStep);
+        Math_StepToF(&sSkyTint[i], sky[i], kEliteFlashFrames > 0 ? 0.0f : kTintStep * 3.0f);
         // Link and the enemies get the light of the actors, not the vertex colors of the scene. Make it darker too.
         play->envCtx.adjAmbientColor[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.35f);
         play->envCtx.adjLight1Color[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.5f);
@@ -644,6 +707,20 @@ static void SetSkyTintSegments() {
     gSPSegment(POLY_XLU_DISP++, 0x08, (uintptr_t)TintDisplayList(play, sWorldTint));
     gSPSegment(POLY_XLU_DISP++, 0x09, (uintptr_t)TintDisplayList(play, sSkyTint));
     CLOSE_DISPS(play->state.gfxCtx);
+}
+
+// From wave 30 the enemies hurt more (ArenaRules::DamageScale). Health_ChangeBy already took the damage of the game,
+// so this takes only the rest. Health_ChangeBy checks the death after this hook.
+static void ScaleDamage(int16_t amount) {
+    if (amount >= 0 || !InArenaScene(gPlayState) || sDead) {
+        return;
+    }
+    float scale = ArenaRules::DamageScale(sDirector.Wave());
+    if (scale <= 1.0f) {
+        return;
+    }
+    s16 extra = static_cast<s16>(amount * (scale - 1.0f) - 0.5f);
+    gSaveContext.health = std::max(0, gSaveContext.health + extra);
 }
 
 static void UpdateGates() {
@@ -894,6 +971,11 @@ static void RegisterArena() {
             ArenaShop::OnOpenText(textId, loadFromMessageTable);
         }
     });
+    gi->RegisterGameHook<GameInteractor::OnPlayerHealthChange>([](int16_t amount) {
+        if (IS_ARENA) {
+            ScaleDamage(amount);
+        }
+    });
     gi->RegisterGameHook<GameInteractor::OnPlayDrawBegin>([]() {
         if (IS_ARENA) {
             SetSkyTintSegments();
@@ -1033,6 +1115,9 @@ extern "C" void Arena_Draw(PlayState* play) {
     DrawTextLine(play->state.gfxCtx, line, OTRGetRectDimensionFromLeftEdge(24), 87, 0.9f, 255, 255, 255);
 
     if (sDirector.InPause()) {
+        if (ArenaRules::IsEliteWave(sDirector.Wave())) {
+            DrawCenteredLine(play->state.gfxCtx, sEliteText[TextLanguage()], 40, 2.0f, 255, 60, 40);
+        }
         snprintf(line, sizeof(line), "%s %d", waveText, sDirector.Wave());
         DrawCenteredLine(play->state.gfxCtx, line, 70, 2.5f, 255, 200, 50);
         snprintf(line, sizeof(line), "%d", sDirector.PauseSecondsLeft());
