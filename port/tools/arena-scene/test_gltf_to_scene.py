@@ -333,6 +333,21 @@ class ArenaSceneTests(unittest.TestCase):
                 if math.hypot(x, z) < 450:
                     self.assertEqual(y, 0)
 
+    def test_gates_in_arena_cpp_match_the_scene(self):
+        source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "soh", "soh", "Enhancements",
+                              "arena", "Arena.cpp")
+        with open(source) as f:
+            table = re.search(r"sColiseumGates\[\] = \{(.*?)\n\};", f.read(), re.S).group(1)
+        number = r"(-?[\d.]+)f"
+        rows = re.findall(r"\{ \{ %s, %s \}, 0x([0-9A-F]+), \{ %s, %s \} \}" % ((number,) * 2 + (number,) * 2), table)
+        cpp = [((int(float(a)), int(float(b))), int(y, 16), (int(float(c)), int(float(d)))) for a, b, y, c, d in rows]
+        self.assertEqual(cpp, self.make.gate_positions())
+
+    def test_gate_bars_are_a_display_list_out_of_the_room(self):
+        self.assertIn("arena_scene_dl_gate_bars_dl", self.files)
+        room = self.files["arena_scene_room_0_dl"].decode("utf-8")
+        self.assertNotIn("gate_bars", room)
+
     def test_medallions_come_from_the_archive_of_the_player(self):
         # The repository has no game assets: the scene has only the paths of the medallion textures.
         dl = ET.fromstring(self.files["arena_scene_room_0_dl"].decode("utf-8"))

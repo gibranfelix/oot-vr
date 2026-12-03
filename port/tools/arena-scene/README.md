@@ -23,7 +23,7 @@ textures come from numbers in `make_arena_scene.py`.
 | Floor | Radius 13 m (520 units) | The place of the fight. Enemies spawn 11 m (440 units) or less from the center. |
 | Dais and bronze ring | Radius 6.2 m | Shows the center to the player. The shop stands on the dais. |
 | Inner wall | Height 3.2 m, 24 sides | Closes the floor. Its collision goes up to 12 m, so that Link cannot go on the stands. |
-| Gates | 6 | Dark passages with bars. They have no function. |
+| Gates | 6 | The enemies come out of a random gate (`sColiseumGates` in `Arena.cpp`). The bars are the display list `arena_scene_dl_gate_bars_dl`, out of the room. ARENA draws them in each gate, and moves them down into the floor when an enemy comes out. |
 | Pillars and braziers | 12, one at each side of a gate | ARENA spawns a flame in each brazier (`sColiseumFlames` in `Arena.cpp`). |
 | Banners | 6, between the gates | One for each temple, in the color of its medallion. They help the player to know the direction. |
 | Stands and outer wall | Up to 10.8 m | Only drawn. |
@@ -46,6 +46,9 @@ color of that segment. `Arena.cpp` sets the two segments each frame:
 | 4 to 6 | 2 | Dusk |
 | 7 to 9 | 3 | Night |
 | 10 and more | 4 | Blood moon |
+
+Each sky phase also changes the music, and the fog takes the color of the
+sky. Embers go up from the braziers.
 
 ## Change the scene
 

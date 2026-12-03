@@ -424,14 +424,39 @@ def gate(recess, trim, left, right, inward):
     # The lintel, a little in front of the wall. The pillars at the two sides of the gate are its posts.
     c = add(add(left, scale(along, GATE_WIDTH / 2)), scale(inward, 0.08))
     trim.box((c[0], 0.0, c[2]), along, out, GATE_WIDTH / 2 + 0.3, 0.2, h, h + 0.4, TRIM_REPEAT)
-    # The bars, in the passage.
-    bar_plane = add(left, scale(out, 0.35))
+    # The bars are not in the room: ARENA draws them in each gate, and moves them down when an enemy comes out.
+
+
+# The bars of a gate are this far behind the front of the wall, in the passage.
+BARS_DEPTH = 0.35
+# An enemy comes out of a gate at this distance from the front of the wall, between the two pillars of the gate.
+GATE_SPAWN_DISTANCE = 1.0
+
+
+def gate_bars(bars):
+    """The bars of one gate, at the origin: x along the gate, +z to the center of the arena, y up from the floor."""
+    along, inward = (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)
+    iron = (0.30, 0.28, 0.27)
     for k in range(1, 7):
-        c = add(bar_plane, scale(along, GATE_WIDTH * k / 7))
-        recess.box(c, along, out, 0.04, 0.04, 0.0, h, 1.0, tint=(0.30, 0.28, 0.27))
+        c = (-GATE_WIDTH / 2 + GATE_WIDTH * k / 7, 0.0, 0.0)
+        bars.box(c, along, inward, 0.04, 0.04, 0.0, GATE_HEIGHT, 1.0, tint=iron, skip_back=False)
     for y in (0.9, 2.0):
-        c = add(bar_plane, scale(along, GATE_WIDTH / 2))
-        recess.box(c, along, out, GATE_WIDTH / 2, 0.04, y, y + 0.08, 1.0, tint=(0.30, 0.28, 0.27))
+        bars.box((0.0, 0.0, 0.0), along, inward, GATE_WIDTH / 2, 0.04, y, y + 0.08, 1.0, tint=iron, skip_back=False)
+
+
+def gate_positions(units_per_meter=40.0):
+    """For each gate: the position of its bars, the yaw of the gate (0 to 0xFFFF, to the center), and the point where
+    an enemy comes out. In units of the game."""
+    out = []
+    apothem = R * math.cos(STEP / 2)
+    for side in GATE_SIDES:
+        mid = side * STEP
+        bars = polar(apothem + BARS_DEPTH, mid)
+        spawn = polar(apothem - GATE_SPAWN_DISTANCE, mid)
+        yaw = int(round((mid + math.pi) / (2 * math.pi) * 0x10000)) & 0xFFFF
+        out.append((tuple(int(round(v * units_per_meter)) for v in (bars[0], bars[2])), yaw,
+                    tuple(int(round(v * units_per_meter)) for v in (spawn[0], spawn[2]))))
+    return out
 
 
 def pillar_angles():
@@ -679,6 +704,7 @@ def build_meshes():
     stands = Mesh("vis_stands", m["trim"])
     merlons = Mesh("vis_merlons", m["trim"])
     recess = Mesh("vis_gates", m["iron"])
+    bars = Mesh("dl_gate_bars", m["iron"], shade=False)
     brazier = Mesh("vis_braziers", m["iron"])
     embers = Mesh("vis_embers", m["embers"], shade=False)
     banners = [Mesh("vis_banner_" + name, m["banner_" + name]) for name, _, _ in TEMPLES]
@@ -687,11 +713,13 @@ def build_meshes():
 
     floor_parts(floor, dais, inlay)
     wall_parts(wall, trim_vis, recess, wall_col)
+    gate_bars(bars)
     pillar_parts(trim, brazier, embers)
     banner_parts(banners, medallions)
     stand_parts(stands, merlons)
     sky_parts(sky)
-    return [floor, dais, inlay, wall, wall_col, trim, trim_vis, stands, merlons, recess, brazier, embers] + banners + \
+    return [floor, dais, inlay, wall, wall_col, trim, trim_vis, stands, merlons, recess, bars, brazier, embers] + \
+        banners + \
         medallions + [sky]
 
 
@@ -775,6 +803,9 @@ def make(out_dir):
 
 if __name__ == "__main__":
     print(make(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "scene")))
-    # sArenaFlames in Arena.cpp must have these positions.
+    # sColiseumGates in Arena.cpp must have these values.
+    for (bx, bz), yaw, (sx, sz) in gate_positions():
+        print("    { { %d.0f, %d.0f }, 0x%04X, { %d.0f, %d.0f } }," % (bx, bz, yaw, sx, sz))
+    # sColiseumFlames in Arena.cpp must have these positions.
     for p in flame_positions():
         print("    { %d.0f, %d.0f, %d.0f }," % p)

@@ -476,6 +476,35 @@ Point PickSpawnPoint(Point center, float radius, Point link, float minDistance, 
     return best;
 }
 
+// Selects the gate where the next enemy comes out. All the gates can come, so the player cannot know the gate. The
+// gate that is nearest to Link and the gates nearer than minDistance do not come, so an enemy does not come out next
+// to Link. random returns values in [0, 1).
+template <typename Random>
+int PickGate(const Point* gates, int count, Point link, float minDistance, Random& random) {
+    int nearest = 0;
+    for (int i = 1; i < count; i++) {
+        if (DistanceBetween(gates[i], link) < DistanceBetween(gates[nearest], link)) {
+            nearest = i;
+        }
+    }
+    int candidates[16];
+    int n = 0;
+    for (int i = 0; i < count && n < 16; i++) {
+        if (i != nearest && DistanceBetween(gates[i], link) >= minDistance) {
+            candidates[n++] = i;
+        }
+    }
+    if (n == 0) {
+        for (int i = 0; i < count && n < 16; i++) {
+            if (i != nearest || count == 1) {
+                candidates[n++] = i;
+            }
+        }
+    }
+    int pick = static_cast<int>(random() * n);
+    return candidates[pick < n ? pick : n - 1];
+}
+
 // Moves a point that is outside the circle back to the edge of the circle.
 inline Point KeepInside(Point center, float radius, Point point) {
     float distance = DistanceBetween(point, center);

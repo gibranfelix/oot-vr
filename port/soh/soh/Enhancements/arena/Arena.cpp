@@ -36,6 +36,13 @@ Gfx* KaleidoScope_QuadTextureIA8(Gfx* gfx, void* texture, s16 width, s16 height,
 int16_t OTRGetRectDimensionFromLeftEdge(float v);
 }
 
+// A gate where enemies come out: the position of its bars, its yaw to the center, and the point where an enemy comes out.
+struct ArenaGate {
+    ArenaRules::Point bars;
+    u16 yaw;
+    ArenaRules::Point spawn;
+};
+
 // A closed scene for the waves. All positions are in the coordinates of the scene.
 struct ArenaScene {
     s16 sceneNum;
@@ -61,6 +68,11 @@ struct ArenaScene {
     // The light of the scene changes with the waves (ArenaRules::SkyPhaseOfWave). The display lists of the scene call
     // segment 8 for the tint of the scene and segment 9 for the tint of the sky (make_arena_scene.py).
     bool skyPhases;
+    // The enemies come out of these gates. nullptr: the enemies spawn in the circle of the arena, in smoke.
+    const ArenaGate* gates;
+    int gateCount;
+    // The display list of the bars of one gate, at the origin.
+    const char* gateBarsDL;
 };
 
 // The braziers on the pillars of the Coliseum. make_arena_scene.py prints these positions (port/tools/arena-scene).
@@ -71,17 +83,28 @@ static const Vec3f sColiseumFlames[] = {
     { -466.0f, 200.0f, -193.0f }, { -466.0f, 200.0f, 193.0f }, { -400.0f, 200.0f, 307.0f },
 };
 
+// The six gates of the Coliseum. make_arena_scene.py prints these values (port/tools/arena-scene).
+static const ArenaGate sColiseumGates[] = {
+    { { 0.0f, 530.0f }, 0x8000, { 0.0f, 476.0f } },     { { 459.0f, 265.0f }, 0xAAAB, { 412.0f, 238.0f } },
+    { { 459.0f, -265.0f }, 0xD555, { 412.0f, -238.0f } }, { { 0.0f, -530.0f }, 0x0000, { 0.0f, -476.0f } },
+    { { -459.0f, -265.0f }, 0x2AAB, { -412.0f, -238.0f } }, { { -459.0f, 265.0f }, 0x5555, { -412.0f, 238.0f } },
+};
+
 // The tint of the scene and of the sky in each sky phase, in the order of ArenaRules::SkyPhase. White keeps the colors
 // of the scene: the sunset.
 struct SkyTint {
     Color_RGB8 world;
     Color_RGB8 sky;
+    // The music of the waves in this phase.
+    u16 music;
+    // Added to the near distance of the fog of the scene: a negative value gives more fog.
+    s16 fogNear;
 };
 static const SkyTint sSkyTints[ArenaRules::kSkyPhases] = {
-    { { 255, 255, 255 }, { 255, 255, 255 } }, // Sunset
-    { { 205, 195, 235 }, { 170, 150, 225 } }, // Dusk
-    { { 120, 135, 200 }, { 60, 72, 140 } },   // Night
-    { { 215, 120, 115 }, { 230, 80, 70 } },   // Blood moon
+    { { 255, 255, 255 }, { 255, 255, 255 }, NA_BGM_MINI_BOSS, 0 },         // Sunset
+    { { 205, 195, 235 }, { 170, 150, 225 }, NA_BGM_MINI_BOSS, -8 },        // Dusk
+    { { 120, 135, 200 }, { 60, 72, 140 }, NA_BGM_BOSS, -20 },              // Night
+    { { 215, 120, 115 }, { 230, 80, 70 }, NA_BGM_GANONDORF_BOSS, -20 },    // Blood moon
 };
 
 // Phantom Ganon: the room is about 300 units from the center to the paintings (z_en_fhg.c). The boss spawns the
@@ -128,7 +151,10 @@ static const ArenaScene sArenaScenes[] = {
       sColiseumFlames,
       ARRAY_COUNT(sColiseumFlames),
       true,
-      true },
+      true,
+      sColiseumGates,
+      ARRAY_COUNT(sColiseumGates),
+      "__OTR__scenes/shared/arena_scene/arena_scene_dl_gate_bars_dl" },
 };
 
 struct ArenaEnemy {
@@ -204,10 +230,14 @@ static const s16 kGanonExtraAmbient = 70;
 static const s16 kGanonExtraLight = 50;
 
 static bool sLinkPlaced = false;
+// The music that ARENA plays now. NA_BGM_DISABLED: none yet.
+static u16 sMusic = NA_BGM_DISABLED;
+// How far the bars of each gate are down, from 0 (closed) to 1 (open), and the frames that the gate stays open.
+static f32 sGateOpen[8] = {};
+static int sGateOpenFrames[8] = {};
 // The tint of the scene and of the sky now, from 0 to 255. It goes to the tint of the sky phase of the wave.
 static f32 sWorldTint[3] = { 255.0f, 255.0f, 255.0f };
 static f32 sSkyTint[3] = { 255.0f, 255.0f, 255.0f };
-static bool sMusicStarted = false;
 static bool sDead = false;
 static int sDeathWave = 0;
 static char sDeathTime[32] = "";
@@ -230,12 +260,16 @@ static void ResetRun() {
     ArenaShop::Reset();
     sWaveEnemies.clear();
     sLinkPlaced = false;
-    sMusicStarted = false;
     sDead = false;
     sDeathWave = 0;
     sDeathTime[0] = '\0';
     for (int i = 0; i < 3; i++) {
         sWorldTint[i] = sSkyTint[i] = 255.0f;
+    }
+    sMusic = NA_BGM_DISABLED;
+    for (int i = 0; i < ARRAY_COUNT(sGateOpen); i++) {
+        sGateOpen[i] = 0.0f;
+        sGateOpenFrames[i] = 0;
     }
 }
 
@@ -245,6 +279,8 @@ static void RestartWave() {
     ArenaShop::SceneLoaded();
     sWaveEnemies.clear();
     sLinkPlaced = false;
+    // The scene loaded again and the music stopped.
+    sMusic = NA_BGM_DISABLED;
 }
 
 static int CountAliveEnemies() {
@@ -270,6 +306,12 @@ static bool IsInArena(const ArenaEnemy& enemy) {
     return sArena->sceneNum != SCENE_GANON_BOSS || (enemy.id != ACTOR_EN_DODOJR && enemy.id != ACTOR_EN_TP);
 }
 
+// A gate stays open 2 seconds after its last enemy, and its bars move in a quarter of a second.
+static constexpr int kGateOpenFrames = 40;
+static constexpr f32 kGateStep = 1.0f / 5.0f;
+// The bars of a gate are 112 units high (make_arena_scene.py). They go down a little more, into the floor.
+static constexpr f32 kGateBarsDrop = 118.0f;
+
 static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request) {
     const EnemyLevel& level = sLevels[request.level];
     std::array<const ArenaEnemy*, 16> choices;
@@ -283,9 +325,21 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
     Player* player = GET_PLAYER(play);
 
     auto random = []() { return Rand_ZeroOne(); };
-    ArenaRules::Point point = ArenaRules::PickSpawnPoint(ArenaCenter(), sArena->spawnRadius,
-                                                         { player->actor.world.pos.x, player->actor.world.pos.z },
-                                                         sArena->minSpawnDistance, sArena->maxSpawnDistance, random);
+    ArenaRules::Point link = { player->actor.world.pos.x, player->actor.world.pos.z };
+    int gate = -1;
+    ArenaRules::Point point;
+    if (sArena->gates != nullptr) {
+        ArenaRules::Point spawns[ARRAY_COUNT(sGateOpen)];
+        int count = std::min(sArena->gateCount, static_cast<int>(ARRAY_COUNT(sGateOpen)));
+        for (int i = 0; i < count; i++) {
+            spawns[i] = sArena->gates[i].spawn;
+        }
+        gate = ArenaRules::PickGate(spawns, count, link, sArena->minSpawnDistance, random);
+        point = spawns[gate];
+    } else {
+        point = ArenaRules::PickSpawnPoint(ArenaCenter(), sArena->spawnRadius, link, sArena->minSpawnDistance,
+                                           sArena->maxSpawnDistance, random);
+    }
 
     // No floor, or a floor far above the arena: the director asks again in the next frame.
     f32 floorY = FloorBelow(play, point.x, point.z);
@@ -294,12 +348,28 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
     }
 
     Vec3f pos = { point.x, floorY + enemy.height, point.z };
-    s16 yaw = Math_Vec3f_Yaw(&pos, &player->actor.world.pos);
+    // An enemy from a gate looks to the center. It walks out of the gate, and does not jump on Link at once.
+    s16 yaw = gate >= 0 ? static_cast<s16>(sArena->gates[gate].yaw) : Math_Vec3f_Yaw(&pos, &player->actor.world.pos);
     Actor* actor = Actor_Spawn(&play->actorCtx, play, enemy.id, pos.x, pos.y, pos.z, 0, yaw, 0, enemy.params);
     if (actor == NULL) {
         return false;
     }
     sWaveEnemies[actor] = request;
+
+    if (gate >= 0) {
+        // The bars go down into the floor, with a sound, and some dust at the gate.
+        if (sGateOpen[gate] < 0.5f) {
+            Audio_PlayActorSound2(actor, NA_SE_EV_METALGATE_OPEN);
+        }
+        sGateOpenFrames[gate] = kGateOpenFrames;
+        for (int i = 0; i < 4; i++) {
+            Vec3f dustPos = { pos.x + Rand_CenteredFloat(60.0f), floorY + 5.0f, pos.z + Rand_CenteredFloat(60.0f) };
+            Vec3f dustVel = { 0.0f, 1.0f, 0.0f };
+            Vec3f dustAccel = { 0.0f, 0.1f, 0.0f };
+            func_800286CC(play, &dustPos, &dustVel, &dustAccel, 100, 30);
+        }
+        return true;
+    }
 
     // Smoke and a sound at the enemy, so the player sees and hears where it comes.
     Vec3f zero = { 0.0f, 0.0f, 0.0f };
@@ -310,6 +380,8 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
 }
 
 static void UpdateSkyTint(PlayState* play);
+static void UpdateGates();
+static void SpawnEmbers(PlayState* play);
 
 static void PlaceLink(PlayState* play) {
     Player* player = GET_PLAYER(play);
@@ -460,10 +532,20 @@ static void OnPlayerUpdate() {
     }
     ArenaShop::Update(play);
 
-    if (!sMusicStarted && !sDirector.InPause() && !sDirector.InShop()) {
-        Audio_QueueSeqCmd(SEQ_PLAYER_BGM_MAIN << 24 | NA_BGM_MINI_BOSS);
-        sMusicStarted = true;
+    // The music: the shop music in the shop, and the music of the sky phase in a wave. The pause keeps the music.
+    u16 music = sMusic;
+    if (sDirector.InShop()) {
+        music = NA_BGM_SHOP;
+    } else if (!sDirector.InPause()) {
+        music = sArena->skyPhases ? sSkyTints[ArenaRules::SkyPhaseOfWave(sDirector.Wave())].music : NA_BGM_MINI_BOSS;
     }
+    if (music != sMusic) {
+        Audio_QueueSeqCmd(SEQ_PLAYER_BGM_MAIN << 24 | music);
+        sMusic = music;
+    }
+
+    UpdateGates();
+    SpawnEmbers(play);
 }
 
 // The rubble of the Ganon fight: the piles where Ganondorf rises, and the rubble that Ganon breaks. It is in the way
@@ -536,7 +618,11 @@ static void UpdateSkyTint(PlayState* play) {
         // Link and the enemies get the light of the actors, not the vertex colors of the scene. Make it darker too.
         play->envCtx.adjAmbientColor[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.35f);
         play->envCtx.adjLight1Color[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.5f);
+        // The fog takes the tint of the sky, so the far stands go into the color of the sky.
+        f32 fog = play->envCtx.lightSettings.fogColor[i];
+        play->envCtx.adjFogColor[i] = static_cast<s16>(fog * (sSkyTint[i] / 255.0f) - fog);
     }
+    Math_StepToS(&play->envCtx.adjFogNear, target.fogNear, 1);
 }
 
 static Gfx* TintDisplayList(PlayState* play, const f32 tint[3]) {
@@ -557,6 +643,49 @@ static void SetSkyTintSegments() {
     gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)TintDisplayList(play, sSkyTint));
     gSPSegment(POLY_XLU_DISP++, 0x08, (uintptr_t)TintDisplayList(play, sWorldTint));
     gSPSegment(POLY_XLU_DISP++, 0x09, (uintptr_t)TintDisplayList(play, sSkyTint));
+    CLOSE_DISPS(play->state.gfxCtx);
+}
+
+static void UpdateGates() {
+    if (sArena->gates == nullptr) {
+        return;
+    }
+    for (int i = 0; i < sArena->gateCount && i < static_cast<int>(ARRAY_COUNT(sGateOpen)); i++) {
+        if (sGateOpenFrames[i] > 0) {
+            sGateOpenFrames[i]--;
+        }
+        Math_StepToF(&sGateOpen[i], sGateOpenFrames[i] > 0 ? 1.0f : 0.0f, kGateStep);
+    }
+}
+
+// Embers go up from the braziers. Each frame, at most one ember: the effects of the game are small sprites.
+static void SpawnEmbers(PlayState* play) {
+    if (sArena->flameCount == 0 || (play->gameplayFrames % 3) != 0) {
+        return;
+    }
+    const Vec3f& flame = sArena->flames[static_cast<int>(Rand_ZeroOne() * sArena->flameCount) % sArena->flameCount];
+    Vec3f pos = { flame.x + Rand_CenteredFloat(12.0f), flame.y + 10.0f, flame.z + Rand_CenteredFloat(12.0f) };
+    Vec3f velocity = { Rand_CenteredFloat(0.6f), 1.2f + Rand_ZeroOne(), Rand_CenteredFloat(0.6f) };
+    Vec3f accel = { 0.0f, 0.02f, 0.0f };
+    Color_RGBA8 prim = { 255, 220, 120, 255 };
+    Color_RGBA8 env = { 255, 90, 0, 0 };
+    EffectSsKiraKira_SpawnSmall(play, &pos, &velocity, &accel, &prim, &env);
+}
+
+static void DrawGateBars() {
+    PlayState* play = gPlayState;
+    if (!InArenaScene(play) || sArena->gates == nullptr) {
+        return;
+    }
+    Gfx_SetupDL_25Opa(play->state.gfxCtx);
+    OPEN_DISPS(play->state.gfxCtx);
+    for (int i = 0; i < sArena->gateCount && i < static_cast<int>(ARRAY_COUNT(sGateOpen)); i++) {
+        const ArenaGate& gate = sArena->gates[i];
+        Matrix_Translate(gate.bars.x, sArena->center.y - sGateOpen[i] * kGateBarsDrop, gate.bars.z, MTXMODE_NEW);
+        Matrix_RotateY(gate.yaw * (static_cast<f32>(M_PI) / 32768.0f), MTXMODE_APPLY);
+        gSPMatrix(POLY_OPA_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPDisplayList(POLY_OPA_DISP++, (Gfx*)sArena->gateBarsDL);
+    }
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
@@ -773,6 +902,7 @@ static void RegisterArena() {
     gi->RegisterGameHook<GameInteractor::OnPlayDrawEnd>([]() {
         if (IS_ARENA) {
             DrawGanonFireRing();
+            DrawGateBars();
             if (InArenaScene(gPlayState)) {
                 ArenaShop::Draw(gPlayState);
             }
