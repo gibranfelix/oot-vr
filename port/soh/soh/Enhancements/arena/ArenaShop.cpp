@@ -32,7 +32,7 @@ void Randomizer_DrawDoubleDefense(PlayState* play, GetItemEntry* getItemEntry);
 using ArenaRules::ShopItem;
 
 // kItemScale: the scale of the shop items (EnGirlA).
-static constexpr f32 kItemHeight = 70.0f;
+static constexpr f32 kItemHeight = 95.0f;
 static constexpr f32 kItemScale = 0.25f;
 
 // Double Defense has no GID. DrawShopItem uses the randomizer model.
