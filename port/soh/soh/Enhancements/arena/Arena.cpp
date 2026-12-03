@@ -309,6 +309,8 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
     return true;
 }
 
+static void UpdateSkyTint(PlayState* play);
+
 static void PlaceLink(PlayState* play) {
     Player* player = GET_PLAYER(play);
     f32 floorY = FloorBelow(play, sArena->linkStart.x, sArena->linkStart.z);
@@ -551,10 +553,10 @@ static void SetSkyTintSegments() {
         return;
     }
     OPEN_DISPS(play->state.gfxCtx);
-    gSPSegment(POLY_OPA_DISP++, 0x08, TintDisplayList(play, sWorldTint));
-    gSPSegment(POLY_OPA_DISP++, 0x09, TintDisplayList(play, sSkyTint));
-    gSPSegment(POLY_XLU_DISP++, 0x08, TintDisplayList(play, sWorldTint));
-    gSPSegment(POLY_XLU_DISP++, 0x09, TintDisplayList(play, sSkyTint));
+    gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)TintDisplayList(play, sWorldTint));
+    gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)TintDisplayList(play, sSkyTint));
+    gSPSegment(POLY_XLU_DISP++, 0x08, (uintptr_t)TintDisplayList(play, sWorldTint));
+    gSPSegment(POLY_XLU_DISP++, 0x09, (uintptr_t)TintDisplayList(play, sSkyTint));
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
