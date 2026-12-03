@@ -21,16 +21,31 @@ textures come from numbers in `make_arena_scene.py`.
 | Part | Size | Purpose |
 |---|---|---|
 | Floor | Radius 13 m (520 units) | The place of the fight. Enemies spawn 11 m (440 units) or less from the center. |
-| Dais and bronze ring | Radius 3.2 m | Shows the center to the player. |
+| Dais and bronze ring | Radius 6.2 m | Shows the center to the player. The shop stands on the dais. |
 | Inner wall | Height 3.2 m, 24 sides | Closes the floor. Its collision goes up to 12 m, so that Link cannot go on the stands. |
-| Gates | North, east, south, west | Dark passages with bars. They show where the enemies come from. They have no function. |
-| Pillars and braziers | 12 | ARENA spawns a flame in each brazier (`sColiseumFlames` in `Arena.cpp`). |
-| Banners | 8 | Red and blue. They help the player to know the direction. |
+| Gates | 6 | Dark passages with bars. They have no function. |
+| Pillars and braziers | 12, one at each side of a gate | ARENA spawns a flame in each brazier (`sColiseumFlames` in `Arena.cpp`). |
+| Banners | 6, between the gates | One for each temple, in the color of its medallion. They help the player to know the direction. |
 | Stands and outer wall | Up to 10.8 m | Only drawn. |
 | Sky | Radius 60 m | A dome with sunset colors, the sun, and stars. It gets no light. |
 
 The sun is low in the west. The script bakes the shadow of the walls and the
 stands into the vertex colors, so the west part of the floor is dark.
+
+The medallion on each banner is the texture of the game in `oot.o2r`, for
+example `textures/icon_item_24_static/gQuestIconMedallionForestTex`. The scene
+has only the path. The HTML preview shows a white square in its place.
+
+The light changes with the waves. Each material of the scene calls segment 8
+(the scene) or segment 9 (the sky), and multiplies its color by the primitive
+color of that segment. `Arena.cpp` sets the two segments each frame:
+
+| Waves | Hardest enemy level | Sky phase |
+|---|---|---|
+| 1 to 3 | 1 | Sunset |
+| 4 to 6 | 2 | Dusk |
+| 7 to 9 | 3 | Night |
+| 10 and more | 4 | Blood moon |
 
 ## Change the scene
 
@@ -75,6 +90,9 @@ Use only new geometry and new textures. Do not use data from the game.
 - A texture is a PNG file. Its width and its height are powers of two. Its
   width times its height is 2048 pixels or fewer, for example 32 x 64.
 - A texture of 32 pixels can repeat fewer than 32 times across one triangle.
+- A material can have the extras `tintSegment` (8 to 15) and `gameTexture`
+  (`path`, `width`, `height`) of an RGBA32 texture in `oot.o2r`. Read the
+  documentation at the top of `gltf_to_scene.py`.
 - A material with the extension `KHR_materials_unlit` gets no light. In
   Blender, use the "Background" shader. Use it for the sky and for things that
   glow.

@@ -26,7 +26,8 @@ def find_texture(scene_dir, resource_path):
     for file_name in os.listdir(scene_dir):
         if file_name.startswith(base + ".") and file_name.endswith(".png"):
             return os.path.join(scene_dir, file_name)
-    raise FileNotFoundError("No PNG file for the texture " + resource_path)
+    # A texture from the archive of the player (oot.o2r) is not in the scene directory.
+    return None
 
 
 def scene_data(scene_dir, name):
@@ -43,9 +44,11 @@ def scene_data(scene_dir, name):
         for cmd in read_xml(scene_dir, polygon.get("MeshOpa")):
             if cmd.tag == "SetTextureImage":
                 path = find_texture(scene_dir, cmd.get("Path"))
-                with open(path, "rb") as f:
-                    png = base64.b64encode(f.read()).decode()
-                current = {"texture": "data:image/png;base64," + png, "positions": [], "uvs": [], "colors": []}
+                texture = None
+                if path:
+                    with open(path, "rb") as f:
+                        texture = "data:image/png;base64," + base64.b64encode(f.read()).decode()
+                current = {"texture": texture, "positions": [], "uvs": [], "colors": []}
                 groups.append(current)
             elif cmd.tag == "SetTileSize":
                 texture_size = ((int(cmd.get("Lrs")) >> 2) + 1, (int(cmd.get("Lrt")) >> 2) + 1)

@@ -497,14 +497,12 @@ struct ShopLayout {
     std::vector<Point> stalls[kStallCount];
 };
 
-// facing: yaw of Link in radians. Yaw 0 looks to +z. Left of Link is +x.
-inline ShopLayout ShopPositions(Point center, float radius, Point link, float facing, const int counts[kStallCount]) {
+// The stalls on a ring around anchor. facing: the front of the ring, as a yaw in radians. Yaw 0 looks to +z.
+inline ShopLayout ShopPositionsAround(Point anchor, float ring, float facing, const int counts[kStallCount]) {
     constexpr float kPi = 3.14159265f;
     // Angle of each stall from the front, in the order of ShopStall.
     constexpr float kStallAngles[kStallCount] = { kPi / 2.0f, -kPi / 2.0f, kPi };
 
-    float ring = kShopRingRadius < radius ? kShopRingRadius : radius;
-    Point anchor = KeepInside(center, radius - ring, link);
     auto at = [&anchor, facing](float angle, float distance) {
         return Point{ anchor.x + distance * std::sin(facing + angle), anchor.z + distance * std::cos(facing + angle) };
     };
@@ -520,6 +518,35 @@ inline ShopLayout ShopPositions(Point center, float radius, Point link, float fa
         }
     }
     return layout;
+}
+
+// The shop around Link. facing: yaw of Link in radians. Yaw 0 looks to +z. Left of Link is +x.
+inline ShopLayout ShopPositions(Point center, float radius, Point link, float facing, const int counts[kStallCount]) {
+    float ring = kShopRingRadius < radius ? kShopRingRadius : radius;
+    return ShopPositionsAround(KeepInside(center, radius - ring, link), ring, facing, counts);
+}
+
+// The shop in the center of the arena. The front of the ring looks to Link, so the start scrub stands between the
+// center and Link, and the gear stall is on the far side.
+inline ShopLayout ShopPositionsAtCenter(Point center, Point link, const int counts[kStallCount]) {
+    float dx = link.x - center.x;
+    float dz = link.z - center.z;
+    float facing = (dx == 0.0f && dz == 0.0f) ? 0.0f : std::atan2(dx, dz);
+    return ShopPositionsAround(center, kShopRingRadius, facing, counts);
+}
+
+// The sky of the Coliseum changes with the hardest enemies of the wave: sunset (level 1), dusk (level 2), night
+// (level 3), and the blood moon (level 4).
+enum SkyPhase { kSkySunset, kSkyDusk, kSkyNight, kSkyBloodMoon, kSkyPhases };
+
+inline int SkyPhaseOfWave(int wave) {
+    WaveSpec spec = GetWave(wave);
+    for (int level = kLevels - 1; level > 0; level--) {
+        if (spec.count[level] > 0) {
+            return level;
+        }
+    }
+    return kSkySunset;
 }
 
 } // namespace ArenaRules

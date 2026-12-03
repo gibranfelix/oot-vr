@@ -639,6 +639,34 @@ static void StartScrubIsInFrontAndStallsAreAroundLink() {
     EXPECT(gear.z < -150.0f && std::fabs(gear.x) < 1.0f);
 }
 
+// The shop of the Coliseum: the ring is around the center, and its front looks to Link.
+static void ShopAtCenterIsAroundTheCenterAndFacesLink() {
+    const Point center{ 0.0f, 0.0f };
+    const int counts[kStallCount] = { 1, 1, 1 };
+    ShopLayout layout = ShopPositionsAtCenter(center, Point{ -400.0f, 0.0f }, counts);
+    EXPECT(layout.start.x < -100.0f && std::fabs(layout.start.z) < 1.0f);
+    Point gear = layout.stalls[static_cast<int>(ShopStall::Gear)][0];
+    EXPECT(gear.x > 150.0f && std::fabs(gear.z) < 1.0f);
+    for (int stall = 0; stall < kStallCount; stall++) {
+        EXPECT(std::fabs(DistanceBetween(layout.stalls[stall][0], center) - kShopRingRadius) < 1.0f);
+    }
+    // Link at the center: the ring stays around the center.
+    ShopLayout same = ShopPositionsAtCenter(center, center, counts);
+    EXPECT(std::fabs(DistanceBetween(same.stalls[0][0], center) - kShopRingRadius) < 1.0f);
+}
+
+// The sky follows the hardest enemy level of the wave.
+static void SkyPhaseFollowsTheHardestLevel() {
+    EXPECT(SkyPhaseOfWave(1) == kSkySunset);
+    EXPECT(SkyPhaseOfWave(3) == kSkySunset);
+    EXPECT(SkyPhaseOfWave(4) == kSkyDusk);
+    EXPECT(SkyPhaseOfWave(6) == kSkyDusk);
+    EXPECT(SkyPhaseOfWave(7) == kSkyNight);
+    EXPECT(SkyPhaseOfWave(9) == kSkyNight);
+    EXPECT(SkyPhaseOfWave(10) == kSkyBloodMoon);
+    EXPECT(SkyPhaseOfWave(40) == kSkyBloodMoon);
+}
+
 int main() {
     CurveIsTheCurveOfTheIssue();
     WaveHasThreePlusNEnemiesUpTo25();
@@ -680,6 +708,8 @@ int main() {
     EachItemHasItsRowInTheTable();
     ScrubsAreInTheArenaAndNotOnTopOfEachOther();
     StartScrubIsInFrontAndStallsAreAroundLink();
+    ShopAtCenterIsAroundTheCenterAndFacesLink();
+    SkyPhaseFollowsTheHardestLevel();
     if (sFailures == 0) {
         std::printf("All ArenaRules tests passed.\n");
     }

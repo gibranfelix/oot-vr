@@ -10,6 +10,12 @@ The glTF file can have:
   name that starts with "vis_" is only drawn.
 - Materials with a base color factor and a base color texture (PNG, power-of-two size, 4 KB or smaller in RGBA16). A
   material with the extension KHR_materials_unlit gets no light: its color is the vertex color times the material color.
+  Material extras:
+  - "tintSegment": a segment from 8 to 15. The material calls the display list of that segment, and multiplies its
+    color by the primitive color. The game sets the segment each frame, so it can change the color of the scene.
+  - "gameTexture": {"path", "width", "height"}. An RGBA32 texture from the archive of the player (oot.o2r), for
+    example "textures/icon_item_24_static/gQuestIconMedallionForestTex". The texture is not in soh.o2r. Its pixels
+    with a low alpha are not drawn. The UVs from 0 to 1 cover the texture one time.
 - One directional light (KHR_lights_punctual). It lights Link and the enemies, and the script bakes it into the vertex
   colors of the room.
 - One node with the name "spawn". It gives the start position and the direction of Link.
@@ -208,12 +214,22 @@ def png_size(path):
 
 
 class Material:
-    def __init__(self, name, color, texture_path, unlit=False):
+    def __init__(self, name, color, texture_path, unlit=False, tint_segment=None, game_texture=None):
         self.name = name
         self.color = color
         self.texture_path = texture_path
         self.unlit = unlit
+        self.tint_segment = tint_segment
+        self.game_texture = game_texture["path"] if game_texture else None
         self.width = self.height = 0
+        if tint_segment is not None and not 8 <= tint_segment <= 15:
+            raise SceneError("Material %s: tintSegment must be from 8 to 15" % name)
+        if game_texture:
+            if texture_path:
+                raise SceneError("Material %s has a texture and a gameTexture" % name)
+            self.width, self.height = int(game_texture["width"]), int(game_texture["height"])
+            if self.width * self.height * 4 > TMEM_BYTES:
+                raise SceneError("Material %s: the gameTexture is too large for TMEM in RGBA32" % name)
         if texture_path:
             self.width, self.height = png_size(texture_path)
             for size in (self.width, self.height):
@@ -262,7 +278,9 @@ def load_scene(path, units_per_meter=DEFAULT_UNITS_PER_METER):
         tex = pbr.get("baseColorTexture")
         texture_path = gltf.image_path(tex["index"]) if tex else None
         unlit = "KHR_materials_unlit" in mat.get("extensions", {})
-        materials.append(Material(safe_name(mat.get("name"), "mat%d" % i), color, texture_path, unlit))
+        extras = mat.get("extras", {})
+        materials.append(Material(safe_name(mat.get("name"), "mat%d" % i), color, texture_path, unlit,
+                                  extras.get("tintSegment"), extras.get("gameTexture")))
     default_material = Material("default", (1.0, 1.0, 1.0, 1.0), None)
 
     scene_index = doc.get("scene", 0)
@@ -379,6 +397,9 @@ def baked_color(scene, triangle, vertex, normal):
 def tex_coords(triangle):
     """S and T in 10.5 fixed point. Each triangle moves its UVs by whole repeats, so large floors stay in range."""
     mat = triangle.material
+    if mat.game_texture:
+        # One copy of the texture, clamped at its edges.
+        return [(to_s16(uv[0] * mat.width * 32, "S"), to_s16(uv[1] * mat.height * 32, "T")) for uv in triangle.uvs]
     if not mat.texture_path:
         return [(0, 0)] * 3
     du = math.floor(min(uv[0] for uv in triangle.uvs))
@@ -421,26 +442,51 @@ def el(parent, tag, **attrs):
 
 
 def material_commands(dl, mat, texture_resource):
+    cutout = mat.game_texture is not None
     el(dl, "PipeSync")
     el(dl, "ClearGeometryMode", G_LIGHTING=1, G_TEXTURE_GEN=1)
     el(dl, "SetGeometryMode", G_ZBUFFER=1, G_SHADE=1, G_FOG=1, G_CULL_BACK=1, G_SHADING_SMOOTH=1)
-    # Cycle 1: the texture times the vertex color, or only the vertex color. Cycle 2 keeps the result of cycle 1.
+    # Cycle 1: the texture times the vertex color, or only the vertex color. Cycle 2 keeps the result of cycle 1, or
+    # multiplies it by the primitive color of the tint segment.
     first = ("G_CCMUX_TEXEL0", "G_CCMUX_0", "G_CCMUX_SHADE", "G_CCMUX_0") if texture_resource else \
         ("G_CCMUX_0", "G_CCMUX_0", "G_CCMUX_0", "G_CCMUX_SHADE")
+    second = ("G_CCMUX_COMBINED", "G_CCMUX_0", "G_CCMUX_PRIMITIVE", "G_CCMUX_0") if mat.tint_segment is not None \
+        else ("G_CCMUX_0", "G_CCMUX_0", "G_CCMUX_0", "G_CCMUX_COMBINED")
+    # The alpha is 1, or the alpha of the texture for a cutout.
+    alpha = "G_ACMUX_TEXEL0" if cutout else "G_ACMUX_1"
     el(dl, "SetCombineLERP", A0=first[0], B0=first[1], C0=first[2], D0=first[3], Aa0="G_ACMUX_0", Ab0="G_ACMUX_0",
-       Ac0="G_ACMUX_0", Ad0="G_ACMUX_1", A1="G_CCMUX_0", B1="G_CCMUX_0", C1="G_CCMUX_0", D1="G_CCMUX_COMBINED",
+       Ac0="G_ACMUX_0", Ad0=alpha, A1=second[0], B1=second[1], C1=second[2], D1=second[3],
        Aa1="G_ACMUX_0", Ab1="G_ACMUX_0", Ac1="G_ACMUX_0", Ad1="G_ACMUX_COMBINED")
     el(dl, "SetOtherMode", Cmd="G_SETOTHERMODE_H", Sft=4, Length=20, G_AD_NOISE=1, G_CD_MAGICSQ=1, G_CK_NONE=1,
        G_TC_FILT=1, G_TF_BILERP=1, G_TT_NONE=1, G_TL_TILE=1, G_TD_CLAMP=1, G_TP_PERSP=1, G_CYC_2CYCLE=1,
        G_PM_NPRIMITIVE=1)
-    el(dl, "SetOtherMode", Cmd="G_SETOTHERMODE_L", Sft=0, Length=32, G_AC_NONE=1, G_ZS_PIXEL=1,
-       G_RM_FOG_SHADE_A=1, G_RM_AA_ZB_OPA_SURF2=1)
+    if cutout:
+        el(dl, "SetOtherMode", Cmd="G_SETOTHERMODE_L", Sft=0, Length=32, G_AC_NONE=1, G_ZS_PIXEL=1,
+           G_RM_FOG_SHADE_A=1, G_RM_AA_ZB_TEX_EDGE2=1)
+    else:
+        el(dl, "SetOtherMode", Cmd="G_SETOTHERMODE_L", Sft=0, Length=32, G_AC_NONE=1, G_ZS_PIXEL=1,
+           G_RM_FOG_SHADE_A=1, G_RM_AA_ZB_OPA_SURF2=1)
+    if mat.tint_segment is not None:
+        el(dl, "CallDisplayList", Path=">0x%08X" % (mat.tint_segment << 24))
     if not texture_resource:
         el(dl, "Texture", S=65535, T=65535, Level=0, Tile=0, On=0)
         return
     w, h = mat.width, mat.height
-    words_per_line = max(1, w * 2 // 8)
     el(dl, "Texture", S=65535, T=65535, Level=0, Tile=0, On=1)
+    if cutout:
+        # gDPLoadTextureBlock for an RGBA32 texture, clamped. The size does not have to be a power of two.
+        words_per_line = max(1, w * 4 // 8)
+        el(dl, "SetTextureImage", Path=texture_resource, Format="G_IM_FMT_RGBA", Size="G_IM_SIZ_32b", Width=1)
+        el(dl, "SetTile", Format="G_IM_FMT_RGBA", Size="G_IM_SIZ_32b", Line=0, TMem=0, Tile=7, Palette=0,
+           Cms0="G_TX_CLAMP", Cms1="G_TX_NOMIRROR", Cmt0="G_TX_CLAMP", Cmt1="G_TX_NOMIRROR", MaskS=0, ShiftS=0,
+           MaskT=0, ShiftT=0)
+        el(dl, "LoadBlock", Tile=7, Uls=0, Ult=0, Lrs=w * h - 1, Dxt=(2048 + words_per_line - 1) // words_per_line)
+        el(dl, "SetTile", Format="G_IM_FMT_RGBA", Size="G_IM_SIZ_32b", Line=(w * 4 + 7) >> 3, TMem=0, Tile=0,
+           Palette=0, Cms0="G_TX_CLAMP", Cms1="G_TX_NOMIRROR", Cmt0="G_TX_CLAMP", Cmt1="G_TX_NOMIRROR", MaskS=0,
+           ShiftS=0, MaskT=0, ShiftT=0)
+        el(dl, "SetTileSize", T=0, Uls=0, Ult=0, Lrs=(w - 1) << 2, Lrt=(h - 1) << 2)
+        return
+    words_per_line = max(1, w * 2 // 8)
     el(dl, "SetTextureImage", Path=texture_resource, Format="G_IM_FMT_RGBA", Size="G_IM_SIZ_16b_LOAD_BLOCK", Width=1)
     el(dl, "SetTile", Format="G_IM_FMT_RGBA", Size="G_IM_SIZ_16b_LOAD_BLOCK", Line=0, TMem=0, Tile=7, Palette=0,
        Cms0="G_TX_WRAP", Cms1="G_TX_NOMIRROR", Cmt0="G_TX_WRAP", Cmt1="G_TX_NOMIRROR", MaskS=0, ShiftS=0, MaskT=0,
@@ -466,7 +512,7 @@ def build_files(scene, name, resource_dir):
         by_material.setdefault(tri.material, []).append(tri)
     vtx_count = 0
     for mat, tris in by_material.items():
-        texture_resource = None
+        texture_resource = mat.game_texture
         if mat.texture_path:
             texture_resource = prefix + name + "_tex_" + mat.name
             textures[name + "_tex_" + mat.name + ".rgb5a1.png"] = mat.texture_path

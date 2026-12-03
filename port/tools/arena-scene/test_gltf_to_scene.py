@@ -254,6 +254,26 @@ class ConversionTests(unittest.TestCase):
                 # Ambient 0.4 and a white sun from above at intensity 1: 0.5 * 1.4 = 0.7.
                 self.assertEqual(red, {"178"})
 
+    def test_tint_segment_and_game_texture(self):
+        game = {"path": "textures/icon_item_24_static/gQuestIconMedallionForestTex", "width": 24, "height": 24}
+        path = make_gltf(self.dir, [FLOOR[:5] + (False,)])
+        with open(path) as f:
+            doc = json.load(f)
+        doc["materials"][1]["extras"] = {"tintSegment": 8, "gameTexture": game}
+        with open(path, "w") as f:
+            json.dump(doc, f)
+        _, files, textures = self.convert(path)
+        dl = ET.fromstring(files["test_scene_room_0_dl"].decode("utf-8"))
+        self.assertEqual(textures, {})
+        self.assertEqual([c.get("Path") for c in dl.iter("CallDisplayList")], [">0x08000000"])
+        image = next(dl.iter("SetTextureImage"))
+        self.assertEqual((image.get("Path"), image.get("Size")), (game["path"], "G_IM_SIZ_32b"))
+        self.assertTrue(any(m.get("G_RM_AA_ZB_TEX_EDGE2") for m in dl.iter("SetOtherMode")))
+        combine = next(dl.iter("SetCombineLERP"))
+        self.assertEqual((combine.get("C1"), combine.get("Ad0")), ("G_CCMUX_PRIMITIVE", "G_ACMUX_TEXEL0"))
+        size = next(dl.iter("SetTileSize"))
+        self.assertEqual((size.get("Lrs"), size.get("Lrt")), (str(23 << 2), str(23 << 2)))
+
     def test_texture_file_name_tells_the_format_to_the_build(self):
         _, _, textures = self.convert(make_gltf(self.dir, [FLOOR]))
         self.assertEqual(list(textures), ["test_scene_tex_stone.rgb5a1.png"])
@@ -313,6 +333,20 @@ class ArenaSceneTests(unittest.TestCase):
                 if math.hypot(x, z) < 450:
                     self.assertEqual(y, 0)
 
+    def test_medallions_come_from_the_archive_of_the_player(self):
+        # The repository has no game assets: the scene has only the paths of the medallion textures.
+        dl = ET.fromstring(self.files["arena_scene_room_0_dl"].decode("utf-8"))
+        paths = {c.get("Path") for c in dl.iter("SetTextureImage")}
+        medallions = {p for p in paths if p.startswith("textures/icon_item_24_static/")}
+        self.assertEqual(len(medallions), 6)
+        self.assertFalse(any("Medallion" in name for name in self.textures))
+
+    def test_every_material_calls_a_tint_segment_except_the_embers(self):
+        dl = ET.fromstring(self.files["arena_scene_room_0_dl"].decode("utf-8"))
+        calls = [c.get("Path") for c in dl.iter("CallDisplayList")]
+        self.assertEqual(calls.count(">0x09000000"), 1)
+        self.assertEqual(len(calls), len(list(dl.iter("SetCombineLERP"))) - 1)
+
     def test_link_starts_on_the_floor_and_looks_north(self):
         entry = next(ET.fromstring(self.files["arena_scene"].decode("utf-8")).iter("StartPositionEntry"))
         self.assertEqual((entry.get("PosX"), entry.get("PosY"), entry.get("PosZ"), entry.get("RotY")),
@@ -323,7 +357,8 @@ class ArenaSceneTests(unittest.TestCase):
                               "arena", "Arena.cpp")
         with open(source) as f:
             table = re.search(r"sColiseumFlames\[\] = \{(.*?)\};", f.read(), re.S).group(1)
-        cpp = [tuple(int(float(v)) for v in m) for m in re.findall(r"\{ (-?[\d.]+)f, (-?[\d.]+)f, (-?[\d.]+)f \}", table)]
+        cpp = [tuple(int(float(v)) for v in m)
+               for m in re.findall(r"\{ (-?[\d.]+)f, (-?[\d.]+)f, (-?[\d.]+)f \}", table)]
         self.assertEqual(cpp, self.make.flame_positions())
 
 
