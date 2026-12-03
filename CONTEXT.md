@@ -161,6 +161,11 @@ scene in the quest menu: Phantom Ganon, Ganon, or Coliseum. Like Boss Rush,
 the game does not save an ARENA file. When Link dies, the game goes back to the
 file select.
 
+## Sky phase
+
+The light of the Coliseum in a wave: sunset, dusk, night, or blood moon. The
+hardest enemy level of the wave selects it.
+
 ## Run
 
 One ARENA game, from the start to the death of Link. Rupees and items do not

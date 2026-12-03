@@ -56,14 +56,32 @@ struct ArenaScene {
     // The flames that ARENA spawns when the scene loads, for example in the braziers of the scene.
     const Vec3f* flames;
     int flameCount;
+    // The shop stands around the center, and not around Link.
+    bool shopAtCenter;
+    // The light of the scene changes with the waves (ArenaRules::SkyPhaseOfWave). The display lists of the scene call
+    // segment 8 for the tint of the scene and segment 9 for the tint of the sky (make_arena_scene.py).
+    bool skyPhases;
 };
 
 // The braziers on the pillars of the Coliseum. make_arena_scene.py prints these positions (port/tools/arena-scene).
 static const Vec3f sColiseumFlames[] = {
-    { -66.0f, 200.0f, 500.0f },  { 66.0f, 200.0f, 500.0f },   { 353.0f, 200.0f, 353.0f },
-    { 500.0f, 200.0f, 66.0f },   { 500.0f, 200.0f, -66.0f },  { 353.0f, 200.0f, -353.0f },
-    { 66.0f, 200.0f, -500.0f },  { -66.0f, 200.0f, -500.0f }, { -353.0f, 200.0f, -353.0f },
-    { -500.0f, 200.0f, -66.0f }, { -500.0f, 200.0f, 66.0f },  { -353.0f, 200.0f, 353.0f },
+    { -66.0f, 200.0f, 500.0f },  { 66.0f, 200.0f, 500.0f },    { 400.0f, 200.0f, 307.0f },
+    { 466.0f, 200.0f, 193.0f },  { 466.0f, 200.0f, -193.0f },  { 400.0f, 200.0f, -307.0f },
+    { 66.0f, 200.0f, -500.0f },  { -66.0f, 200.0f, -500.0f },  { -400.0f, 200.0f, -307.0f },
+    { -466.0f, 200.0f, -193.0f }, { -466.0f, 200.0f, 193.0f }, { -400.0f, 200.0f, 307.0f },
+};
+
+// The tint of the scene and of the sky in each sky phase, in the order of ArenaRules::SkyPhase. White keeps the colors
+// of the scene: the sunset.
+struct SkyTint {
+    Color_RGB8 world;
+    Color_RGB8 sky;
+};
+static const SkyTint sSkyTints[ArenaRules::kSkyPhases] = {
+    { { 255, 255, 255 }, { 255, 255, 255 } }, // Sunset
+    { { 205, 195, 235 }, { 170, 150, 225 } }, // Dusk
+    { { 120, 135, 200 }, { 60, 72, 140 } },   // Night
+    { { 215, 120, 115 }, { 230, 80, 70 } },   // Blood moon
 };
 
 // Phantom Ganon: the room is about 300 units from the center to the paintings (z_en_fhg.c). The boss spawns the
@@ -94,7 +112,8 @@ static const ArenaScene sArenaScenes[] = {
       nullptr },
     // The Coliseum of issue #170 (port/tools/arena-scene): a round floor with a radius of 520 units, a wall of 128
     // units, and pillars that come 32 units out of the wall. The enemies spawn 440 units or less from the center, away
-    // from the pillars. The scene uses the slot of the debug scene SCENE_TESTROOM.
+    // from the pillars. The shop stands on the dais in the center. The scene uses the slot of the debug scene
+    // SCENE_TESTROOM.
     { SCENE_TESTROOM,
       ENTR_TESTROOM_0,
       { 0.0f, 0.0f, 0.0f },
@@ -107,7 +126,9 @@ static const ArenaScene sArenaScenes[] = {
       "Coliseum",
       "scenes/shared/arena_scene/arena_scene",
       sColiseumFlames,
-      ARRAY_COUNT(sColiseumFlames) },
+      ARRAY_COUNT(sColiseumFlames),
+      true,
+      true },
 };
 
 struct ArenaEnemy {
@@ -183,6 +204,9 @@ static const s16 kGanonExtraAmbient = 70;
 static const s16 kGanonExtraLight = 50;
 
 static bool sLinkPlaced = false;
+// The tint of the scene and of the sky now, from 0 to 255. It goes to the tint of the sky phase of the wave.
+static f32 sWorldTint[3] = { 255.0f, 255.0f, 255.0f };
+static f32 sSkyTint[3] = { 255.0f, 255.0f, 255.0f };
 static bool sMusicStarted = false;
 static bool sDead = false;
 static int sDeathWave = 0;
@@ -210,6 +234,9 @@ static void ResetRun() {
     sDead = false;
     sDeathWave = 0;
     sDeathTime[0] = '\0';
+    for (int i = 0; i < 3; i++) {
+        sWorldTint[i] = sSkyTint[i] = 255.0f;
+    }
 }
 
 // The scene loaded again, for example after a void-out. The actors of the wave are gone: the wave starts again.
@@ -317,9 +344,14 @@ static void OpenShop(PlayState* play) {
         counts[stall] = static_cast<int>(plan.stalls[stall].size());
     }
     Player* player = GET_PLAYER(play);
-    f32 facing = player->actor.shape.rot.y * (static_cast<f32>(M_PI) / 32768.0f);
-    ArenaRules::ShopLayout layout = ArenaRules::ShopPositions(
-        ArenaCenter(), sArena->spawnRadius, { player->actor.world.pos.x, player->actor.world.pos.z }, facing, counts);
+    ArenaRules::Point link = { player->actor.world.pos.x, player->actor.world.pos.z };
+    ArenaRules::ShopLayout layout;
+    if (sArena->shopAtCenter) {
+        layout = ArenaRules::ShopPositionsAtCenter(ArenaCenter(), link, counts);
+    } else {
+        f32 facing = player->actor.shape.rot.y * (static_cast<f32>(M_PI) / 32768.0f);
+        layout = ArenaRules::ShopPositions(ArenaCenter(), sArena->spawnRadius, link, facing, counts);
+    }
 
     auto toPlace = [play, player](const ArenaRules::Point& point) {
         f32 floorY = FloorBelow(play, point.x, point.z);
@@ -369,6 +401,10 @@ static void OnPlayerUpdate() {
             play->envCtx.adjAmbientColor[i] = kGanonExtraAmbient;
             play->envCtx.adjLight1Color[i] = kGanonExtraLight;
         }
+    }
+
+    if (sArena->skyPhases) {
+        UpdateSkyTint(play);
     }
 
     // Stalchildren die in the day (IS_DAY in z_en_skb.c). ARENA keeps the night.
@@ -485,6 +521,43 @@ static void OnActorDestroy(Actor* actor) {
 }
 
 // Draws the fire ring of Ganon (BossGanon2 draw of the ring, z_boss_ganon2.c), so the player sees the boundary.
+// The change from one sky phase to the next takes about 4 seconds.
+static constexpr f32 kTintStep = 255.0f / (4.0f * 20.0f);
+
+static void UpdateSkyTint(PlayState* play) {
+    const SkyTint& target = sSkyTints[ArenaRules::SkyPhaseOfWave(sDirector.Wave())];
+    const u8 world[3] = { target.world.r, target.world.g, target.world.b };
+    const u8 sky[3] = { target.sky.r, target.sky.g, target.sky.b };
+    for (int i = 0; i < 3; i++) {
+        Math_StepToF(&sWorldTint[i], world[i], kTintStep);
+        Math_StepToF(&sSkyTint[i], sky[i], kTintStep);
+        // Link and the enemies get the light of the actors, not the vertex colors of the scene. Make it darker too.
+        play->envCtx.adjAmbientColor[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.35f);
+        play->envCtx.adjLight1Color[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.5f);
+    }
+}
+
+static Gfx* TintDisplayList(PlayState* play, const f32 tint[3]) {
+    Gfx* dl = static_cast<Gfx*>(Graph_Alloc(play->state.gfxCtx, 2 * sizeof(Gfx)));
+    gDPSetPrimColor(&dl[0], 0, 0, static_cast<u8>(tint[0]), static_cast<u8>(tint[1]), static_cast<u8>(tint[2]), 255);
+    gSPEndDisplayList(&dl[1]);
+    return dl;
+}
+
+// The display lists of the scene call segments 8 and 9 before each material. Set them before the room draws.
+static void SetSkyTintSegments() {
+    PlayState* play = gPlayState;
+    if (!InArenaScene(play) || !sArena->skyPhases) {
+        return;
+    }
+    OPEN_DISPS(play->state.gfxCtx);
+    gSPSegment(POLY_OPA_DISP++, 0x08, TintDisplayList(play, sWorldTint));
+    gSPSegment(POLY_OPA_DISP++, 0x09, TintDisplayList(play, sSkyTint));
+    gSPSegment(POLY_XLU_DISP++, 0x08, TintDisplayList(play, sWorldTint));
+    gSPSegment(POLY_XLU_DISP++, 0x09, TintDisplayList(play, sSkyTint));
+    CLOSE_DISPS(play->state.gfxCtx);
+}
+
 static void DrawGanonFireRing() {
     PlayState* play = gPlayState;
     if (!InArenaScene(play) || sArena->sceneNum != SCENE_GANON_BOSS) {
@@ -688,6 +761,11 @@ static void RegisterArena() {
     gi->RegisterGameHook<GameInteractor::OnOpenText>([](uint16_t* textId, bool* loadFromMessageTable) {
         if (IS_ARENA) {
             ArenaShop::OnOpenText(textId, loadFromMessageTable);
+        }
+    });
+    gi->RegisterGameHook<GameInteractor::OnPlayDrawBegin>([]() {
+        if (IS_ARENA) {
+            SetSkyTintSegments();
         }
     });
     gi->RegisterGameHook<GameInteractor::OnPlayDrawEnd>([]() {

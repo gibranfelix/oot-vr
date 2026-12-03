@@ -6,9 +6,10 @@ Open the glTF file in Blender to change the scene. Then convert it with gltf_to_
 
 The parts of the scene, from the center to the outside:
 - The floor: sandstone slabs, a dark stone dais in the center, and a bronze ring around the dais.
-- The inner wall: 24 sides, with four barred gates (north, east, south, and west).
-- Twelve pillars on the inner wall. Each pillar has a brazier with embers.
-- Eight banners between the pillars.
+- The inner wall: 24 sides, with six barred gates.
+- Twelve pillars, one at each side of a gate. Each pillar has a brazier with embers.
+- Six banners between the gates, one for each temple, in the color of its medallion. The medallion on the banner is
+  the texture of the game in oot.o2r, which the player makes. This repository has only its path.
 - The stands: five steps up to the outer wall. The outer wall has merlons.
 - The sky: a dome with the colors of a sunset, the sun, and a few stars.
 
@@ -35,10 +36,11 @@ COPING_OVERHANG = 0.15
 LEDGE_DEPTH = 0.6
 # The collision of the inner wall goes higher than the wall, so that Link cannot jump on the stands.
 WALL_COLLISION_HEIGHT = 12.0
-DAIS_RADIUS = 2.6
-RING_RADIUS = 3.2
+# The shop of ARENA stands on the dais, on a ring of 5 m (kShopRingRadius in ArenaRules.h).
+DAIS_RADIUS = 5.6
+RING_RADIUS = 6.2
 # The radii of the rings of floor vertices. More rings give a smoother baked shadow.
-FLOOR_RINGS = [0.0, 1.3, DAIS_RADIUS, RING_RADIUS, 4.6, 6.0, 7.5, 9.0, 10.5, 11.8, R]
+FLOOR_RINGS = [0.0, 1.8, 3.6, DAIS_RADIUS, RING_RADIUS, 7.4, 8.6, 9.8, 11.0, 12.0, R]
 STAND_STEPS = 5
 STAND_DEPTH = 1.2
 STAND_RISE = 0.8
@@ -47,7 +49,7 @@ MERLON_HEIGHT = 0.8
 GATE_WIDTH = 2.4
 GATE_HEIGHT = 2.8
 GATE_DEPTH = 1.6
-GATE_SIDES = (0, 6, 12, 18)  # The sides with a gate: south (+Z), east (+X), north (-Z), west (-X).
+GATE_SIDES = (0, 4, 8, 12, 16, 20)  # The sides with a gate. Side 0 is south (+Z), behind Link. Side 12 is north.
 PILLAR_WIDTH = 0.9
 PILLAR_DEPTH = 0.8
 PILLAR_HEIGHT = 4.4
@@ -298,8 +300,8 @@ def trim_texture(path):
     write_png(path, 32, 32, pixel)
 
 
-def banner_texture(path, field, emblem):
-    """A banner: a field color, a gold border, and a round emblem with a star. 32 x 64 pixels."""
+def banner_texture(path, field):
+    """A banner: a field color with folds, a gold border, and a light disc for the medallion. 32 x 64 pixels."""
     noise = noise_grid(1707, 32, 64, 5)
     gold = (226, 182, 78)
 
@@ -310,16 +312,13 @@ def banner_texture(path, field, emblem):
         elif x in (0, 31) or y == 0:
             c = tuple(v // 2 for v in field)
         else:
-            dx, dy = x - 15.5, y - 30.0
-            d = math.hypot(dx, dy)
-            a = math.atan2(dy, dx)
-            star = 6.0 + 3.0 * math.cos(5 * a)
-            if 9.0 <= d < 10.5:
+            d = math.hypot(x - 15.5, y - BANNER_DISC_Y)
+            fold = int(8 * math.sin(x * 0.45))
+            if d < 11.5:
+                c = tuple(min(255, v + 60) for v in field)
+            elif d < 13.0:
                 c = gold
-            elif d < star:
-                c = emblem
             else:
-                fold = int(8 * math.sin(x * 0.45))
                 c = tuple(v + fold for v in field)
         return tuple(clamp8(v + n) for v in c) + (255,)
 
@@ -438,7 +437,7 @@ def gate(recess, trim, left, right, inward):
 def pillar_angles():
     angles = []
     for side in GATE_SIDES:
-        angles += [corner_angle(side), corner_angle(side + 1), (side + 3) * STEP]
+        angles += [corner_angle(side), corner_angle(side + 1)]
     return sorted(angles)
 
 
@@ -494,25 +493,52 @@ def brazier_at(brazier, embers, base):
                                                                   (1.0, 0.42, 0.1)])
 
 
-def banner_parts(banners):
-    """A banner on each side between two pillars: sides 2 and 4 after each gate."""
-    k = 0
-    for side in GATE_SIDES:
-        for offset in (2, 4):
-            i = side + offset
-            mid = i * STEP
-            inward = (-math.sin(mid), 0.0, -math.cos(mid))
-            right = (math.cos(mid), 0.0, -math.sin(mid))
-            c = polar(R * math.cos(STEP / 2) - 0.06, mid)
-            w, top, bottom, tip = 0.6, WALL_HEIGHT - 0.1, 0.7, 0.35
-            l, rr = add(c, scale(right, -w)), add(c, scale(right, w))
-            pts = [(rr[0], top, rr[2]), (l[0], top, l[2]), (l[0], bottom, l[2]), (c[0], bottom - tip, c[2]),
-                   (rr[0], bottom, rr[2])]
-            # The texture shows the banner from its left edge (u = 0) to its right edge (u = 1), top at v = 0.
-            span = top - (bottom - tip)
-            uvs = [(1.0, 0.0), (0.0, 0.0), (0.0, (top - bottom) / span), (0.5, 1.0), (1.0, (top - bottom) / span)]
-            banners[k % 2].polygon(pts, inward, uvs)
-            k += 1
+# The temples, in the order of the banners from the north-east, clockwise from above. Each one has the color of its
+# banner and the texture of its medallion in oot.o2r.
+TEMPLES = [
+    ("forest", (34, 104, 48), "gQuestIconMedallionForestTex"),
+    ("fire", (156, 38, 28), "gQuestIconMedallionFireTex"),
+    ("water", (34, 72, 160), "gQuestIconMedallionWaterTex"),
+    ("spirit", (184, 98, 30), "gQuestIconMedallionSpiritTex"),
+    ("shadow", (88, 46, 118), "gQuestIconMedallionShadowTex"),
+    ("light", (190, 160, 60), "gQuestIconMedallionLightTex"),
+]
+# The center of the disc on the banner texture, in pixels from the top.
+BANNER_DISC_Y = 26.0
+BANNER_TOP = WALL_HEIGHT - 0.1
+BANNER_BOTTOM = 0.7
+BANNER_TIP = 0.35
+BANNER_HALF_WIDTH = 0.75
+MEDALLION_HALF_SIZE = 0.5
+
+
+def banner_sides():
+    """The side in the middle between two gates, in the order of TEMPLES: north-east (side 10) and then clockwise from
+    above. The forest banner and the light banner are at the two sides of the north gate, in front of Link."""
+    return [10, 6, 2, 22, 18, 14]
+
+
+def banner_parts(banners, medallions):
+    for side, banner, medallion in zip(banner_sides(), banners, medallions):
+        mid = side * STEP
+        inward = (-math.sin(mid), 0.0, -math.cos(mid))
+        right = (math.cos(mid), 0.0, -math.sin(mid))
+        c = polar(R * math.cos(STEP / 2) - 0.06, mid)
+        w, top, bottom, tip = BANNER_HALF_WIDTH, BANNER_TOP, BANNER_BOTTOM, BANNER_TIP
+        l, rr = add(c, scale(right, -w)), add(c, scale(right, w))
+        pts = [(rr[0], top, rr[2]), (l[0], top, l[2]), (l[0], bottom, l[2]), (c[0], bottom - tip, c[2]),
+               (rr[0], bottom, rr[2])]
+        # The texture shows the banner from its left edge (u = 0) to its right edge (u = 1), top at v = 0.
+        span = top - (bottom - tip)
+        uvs = [(1.0, 0.0), (0.0, 0.0), (0.0, (top - bottom) / span), (0.5, 1.0), (1.0, (top - bottom) / span)]
+        banner.polygon(pts, inward, uvs)
+        # The medallion: a square a little in front of the disc of the banner.
+        y = top - span * BANNER_DISC_Y / 64.0
+        m = add(c, scale(inward, 0.03))
+        h = MEDALLION_HALF_SIZE
+        ml, mr = add(m, scale(right, -h)), add(m, scale(right, h))
+        medallion.polygon([(mr[0], y + h, mr[2]), (ml[0], y + h, ml[2]), (ml[0], y - h, ml[2]),
+                           (mr[0], y - h, mr[2])], inward, [(1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0)])
 
 
 def stand_parts(stands, merlons):
@@ -614,24 +640,35 @@ def rotation_from_z(d):
     return [axis[0] * s, axis[1] * s, 0.0, math.cos(angle / 2)]
 
 
-# Each material: the name, the texture file (or None), the base color, and unlit.
-MATERIALS = [
-    ("floor", "floor.png", None, False),
-    ("dais", "dais.png", None, False),
-    ("inlay", "trim.png", None, False),
-    ("wall", "wall.png", None, False),
-    ("trim", "trim.png", None, False),
-    ("stands", "trim.png", None, False),
-    ("banner_red", "banner_red.png", None, False),
-    ("banner_blue", "banner_blue.png", None, False),
-    ("iron", None, [1.0, 1.0, 1.0, 1.0], False),
-    ("embers", None, [1.0, 1.0, 1.0, 1.0], True),
-    ("sky", None, [1.0, 1.0, 1.0, 1.0], True),
-]
+# The segment of the display list that sets the tint of the coliseum, and the tint of the sky. ARENA sets the two
+# segments each frame (Arena.cpp), so the light changes with the waves.
+WORLD_TINT_SEGMENT = 8
+SKY_TINT_SEGMENT = 9
+
+
+def materials():
+    """Each material: the name, the texture file (or None), the base color, unlit, and the glTF extras."""
+    world = {"tintSegment": WORLD_TINT_SEGMENT}
+    out = [
+        ("floor", "floor.png", None, False, world),
+        ("dais", "dais.png", None, False, world),
+        ("inlay", "trim.png", None, False, world),
+        ("wall", "wall.png", None, False, world),
+        ("trim", "trim.png", None, False, world),
+        ("iron", None, [1.0, 1.0, 1.0, 1.0], False, world),
+        ("embers", None, [1.0, 1.0, 1.0, 1.0], True, {}),
+        ("sky", None, [1.0, 1.0, 1.0, 1.0], True, {"tintSegment": SKY_TINT_SEGMENT}),
+    ]
+    for name, _, _ in TEMPLES:
+        out.append(("banner_" + name, "banner_%s.png" % name, None, False, world))
+    for name, _, texture in TEMPLES:
+        game_texture = {"path": "textures/icon_item_24_static/" + texture, "width": 24, "height": 24}
+        out.append(("medallion_" + name, None, None, False, dict(world, gameTexture=game_texture)))
+    return out
 
 
 def build_meshes():
-    m = {name: i for i, (name, _, _, _) in enumerate(MATERIALS)}
+    m = {mat[0]: i for i, mat in enumerate(materials())}
     floor = Mesh("floor", m["floor"])
     dais = Mesh("dais", m["dais"])
     inlay = Mesh("inlay", m["inlay"])
@@ -639,22 +676,23 @@ def build_meshes():
     wall_col = Mesh("col_wall", m["wall"], shade=False)
     trim = Mesh("trim", m["trim"])
     trim_vis = Mesh("vis_trim", m["trim"])
-    stands = Mesh("vis_stands", m["stands"])
-    merlons = Mesh("vis_merlons", m["stands"])
+    stands = Mesh("vis_stands", m["trim"])
+    merlons = Mesh("vis_merlons", m["trim"])
     recess = Mesh("vis_gates", m["iron"])
     brazier = Mesh("vis_braziers", m["iron"])
     embers = Mesh("vis_embers", m["embers"], shade=False)
-    banners = [Mesh("vis_banners_red", m["banner_red"]), Mesh("vis_banners_blue", m["banner_blue"])]
+    banners = [Mesh("vis_banner_" + name, m["banner_" + name]) for name, _, _ in TEMPLES]
+    medallions = [Mesh("vis_medallion_" + name, m["medallion_" + name]) for name, _, _ in TEMPLES]
     sky = Mesh("vis_sky", m["sky"], shade=False)
 
     floor_parts(floor, dais, inlay)
     wall_parts(wall, trim_vis, recess, wall_col)
     pillar_parts(trim, brazier, embers)
-    banner_parts(banners)
+    banner_parts(banners, medallions)
     stand_parts(stands, merlons)
     sky_parts(sky)
     return [floor, dais, inlay, wall, wall_col, trim, trim_vis, stands, merlons, recess, brazier, embers] + banners + \
-        [sky]
+        medallions + [sky]
 
 
 def make_textures(out_dir):
@@ -662,17 +700,17 @@ def make_textures(out_dir):
     dais_texture(os.path.join(out_dir, "dais.png"))
     wall_texture(os.path.join(out_dir, "wall.png"))
     trim_texture(os.path.join(out_dir, "trim.png"))
-    banner_texture(os.path.join(out_dir, "banner_red.png"), (150, 34, 30), (236, 214, 150))
-    banner_texture(os.path.join(out_dir, "banner_blue.png"), (36, 62, 140), (236, 214, 150))
+    for name, color, _ in TEMPLES:
+        banner_texture(os.path.join(out_dir, "banner_%s.png" % name), color)
 
 
 def make(out_dir):
     os.makedirs(out_dir, exist_ok=True)
     make_textures(out_dir)
 
-    images = sorted({tex for _, tex, _, _ in MATERIALS if tex})
-    materials = []
-    for name, tex, color, unlit in MATERIALS:
+    images = sorted({mat[1] for mat in materials() if mat[1]})
+    gltf_materials = []
+    for name, tex, color, unlit, extras in materials():
         pbr = {"metallicFactor": 0.0}
         if tex:
             pbr["baseColorTexture"] = {"index": images.index(tex)}
@@ -681,7 +719,9 @@ def make(out_dir):
         mat = {"name": name, "pbrMetallicRoughness": pbr}
         if unlit:
             mat["extensions"] = {"KHR_materials_unlit": {}}
-        materials.append(mat)
+        if extras:
+            mat["extras"] = extras
+        gltf_materials.append(mat)
 
     buf = GltfBuffer()
     meshes, nodes = [], []
@@ -718,7 +758,7 @@ def make(out_dir):
         }],
         "nodes": nodes,
         "meshes": meshes,
-        "materials": materials,
+        "materials": gltf_materials,
         "textures": [{"source": i} for i in range(len(images))],
         "images": [{"uri": tex} for tex in images],
         "extensions": {"KHR_lights_punctual": {"lights": [{"name": "sun", "type": "directional",
