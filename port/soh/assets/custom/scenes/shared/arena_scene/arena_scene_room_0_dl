@@ -1184,7 +1184,7 @@
 	<SetOtherMode Cmd="G_SETOTHERMODE_L" Sft="0" Length="32" G_AC_NONE="1" G_ZS_PIXEL="1" G_RM_FOG_SHADE_A="1" G_RM_AA_ZB_OPA_SURF2="1" />
 	<CallDisplayList Path="&gt;0x08000000" />
 	<Texture S="65535" T="65535" Level="0" Tile="0" On="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_129" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_129" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="0" V01="8" V02="9" Flag0="0" V10="0" V11="9" V12="1" Flag1="0" />
@@ -1192,245 +1192,82 @@
 	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
 	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
 	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
-	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_130" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
+	<Triangles2 V00="18" V01="26" V02="27" Flag0="0" V10="18" V11="27" V12="19" Flag1="0" />
 	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_131" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_130" VertexBufferIndex="0" VertexOffset="0" Count="30" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
+	<Triangles2 V00="12" V01="11" V02="10" Flag0="0" V10="12" V11="10" V12="13" Flag1="0" />
+	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
+	<Triangles2 V00="18" V01="19" V02="15" Flag0="0" V10="18" V11="15" V12="14" Flag1="0" />
 	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_132" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_133" VertexBufferIndex="0" VertexOffset="0" Count="30" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="20" V01="28" V02="29" Flag0="0" V10="20" V11="29" V12="21" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_134" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_135" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_136" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_137" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_138" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<Triangles2 V00="28" V01="27" V02="26" Flag0="0" V10="28" V11="26" V12="29" Flag1="0" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_131" VertexBufferIndex="0" VertexOffset="0" Count="31" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
 	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
 	<Triangles2 V00="16" V01="15" V02="14" Flag0="0" V10="16" V11="14" V12="17" Flag1="0" />
 	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="23" V02="19" Flag0="0" V10="22" V11="19" V12="18" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_139" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_140" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_141" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_142" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_143" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<Triangles2 V00="17" V01="14" V02="13" Flag0="0" V10="17" V11="13" V12="22" Flag1="0" />
+	<Triangles2 V00="23" V01="24" V02="25" Flag0="0" V10="23" V11="25" V12="26" Flag1="0" />
+	<Triangles2 V00="27" V01="28" V02="29" Flag0="0" V10="27" V11="29" V12="30" Flag1="0" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_132" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="3" V01="2" V02="8" Flag0="0" V10="3" V11="8" V12="9" Flag1="0" />
 	<Triangles2 V00="10" V01="11" V02="12" Flag0="0" V10="10" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="18" V01="10" V02="13" Flag0="0" V10="18" V11="13" V12="19" Flag1="0" />
+	<Triangles2 V00="11" V01="14" V02="15" Flag0="0" V10="11" V11="15" V12="12" Flag1="0" />
+	<Triangles2 V00="14" V01="16" V02="17" Flag0="0" V10="14" V11="17" V12="15" Flag1="0" />
+	<Triangles2 V00="16" V01="18" V02="19" Flag0="0" V10="16" V11="19" V12="17" Flag1="0" />
 	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_144" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="8" V02="11" Flag0="0" V10="16" V11="11" V12="17" Flag1="0" />
-	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
-	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
-	<Triangles2 V00="30" V01="22" V02="25" Flag0="0" V10="30" V11="25" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_145" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="4" V02="7" Flag0="0" V10="12" V11="7" V12="13" Flag1="0" />
-	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
-	<Triangles2 V00="26" V01="18" V02="21" Flag0="0" V10="26" V11="21" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_146" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="0" V02="3" Flag0="0" V10="8" V11="3" V12="9" Flag1="0" />
-	<Triangles2 V00="10" V01="11" V02="12" Flag0="0" V10="10" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="14" V02="17" Flag0="0" V10="22" V11="17" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_147" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="3" V02="2" Flag0="0" V10="4" V11="2" V12="5" Flag1="0" />
-	<Triangles2 V00="6" V01="7" V02="8" Flag0="0" V10="6" V11="8" V12="9" Flag1="0" />
-	<Triangles2 V00="5" V01="2" V02="1" Flag0="0" V10="5" V11="1" V12="10" Flag1="0" />
-	<Triangles2 V00="11" V01="12" V02="13" Flag0="0" V10="11" V11="13" V12="14" Flag1="0" />
-	<Triangles2 V00="15" V01="16" V02="17" Flag0="0" V10="15" V11="17" V12="18" Flag1="0" />
-	<Triangles2 V00="19" V01="11" V02="14" Flag0="0" V10="19" V11="14" V12="20" Flag1="0" />
-	<Triangles2 V00="21" V01="22" V02="23" Flag0="0" V10="21" V11="23" V12="24" Flag1="0" />
-	<Triangles2 V00="25" V01="26" V02="27" Flag0="0" V10="25" V11="27" V12="28" Flag1="0" />
-	<Triangle1 V00="29" V01="30" V02="31" Flag0="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_148" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="3" V11="4" V12="5" Flag1="0" />
-	<Triangles2 V00="3" V01="5" V02="6" Flag0="0" V10="7" V11="8" V12="9" Flag1="0" />
-	<Triangles2 V00="7" V01="9" V02="10" Flag0="0" V10="11" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="11" V01="13" V02="14" Flag0="0" V10="15" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="15" V01="17" V02="18" Flag0="0" V10="19" V11="11" V12="14" Flag1="0" />
-	<Triangles2 V00="19" V01="14" V02="20" Flag0="0" V10="21" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="21" V01="23" V02="24" Flag0="0" V10="25" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="29" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_149" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="3" V11="4" V12="5" Flag1="0" />
-	<Triangles2 V00="3" V01="5" V02="6" Flag0="0" V10="7" V11="8" V12="9" Flag1="0" />
-	<Triangles2 V00="7" V01="9" V02="10" Flag0="0" V10="11" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="11" V01="13" V02="14" Flag0="0" V10="15" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="15" V01="17" V02="18" Flag0="0" V10="19" V11="11" V12="14" Flag1="0" />
-	<Triangles2 V00="19" V01="14" V02="20" Flag0="0" V10="21" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="21" V01="23" V02="24" Flag0="0" V10="25" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="29" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_150" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="3" V11="4" V12="5" Flag1="0" />
-	<Triangles2 V00="3" V01="5" V02="6" Flag0="0" V10="7" V11="8" V12="9" Flag1="0" />
-	<Triangles2 V00="7" V01="9" V02="10" Flag0="0" V10="11" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="11" V01="13" V02="14" Flag0="0" V10="15" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="15" V01="17" V02="18" Flag0="0" V10="19" V11="11" V12="14" Flag1="0" />
-	<Triangles2 V00="19" V01="14" V02="20" Flag0="0" V10="21" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="21" V01="23" V02="24" Flag0="0" V10="25" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="29" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_151" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="3" V11="4" V12="5" Flag1="0" />
-	<Triangles2 V00="3" V01="5" V02="6" Flag0="0" V10="7" V11="8" V12="9" Flag1="0" />
-	<Triangles2 V00="7" V01="9" V02="10" Flag0="0" V10="11" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="11" V01="13" V02="14" Flag0="0" V10="15" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="15" V01="17" V02="18" Flag0="0" V10="11" V11="19" V12="20" Flag1="0" />
-	<Triangles2 V00="11" V01="20" V02="12" Flag0="0" V10="21" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="21" V01="23" V02="24" Flag0="0" V10="12" V11="20" V12="25" Flag1="0" />
-	<Triangles2 V00="12" V01="25" V02="13" Flag0="0" V10="26" V11="27" V12="28" Flag1="0" />
-	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="27" V11="30" V12="31" Flag1="0" />
-	<Triangle1 V00="27" V01="31" V02="28" Flag0="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_152" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="9" V01="12" V02="13" Flag0="0" V10="9" V11="13" V12="10" Flag1="0" />
-	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
-	<Triangles2 V00="23" V01="26" V02="27" Flag0="0" V10="23" V11="27" V12="24" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_153" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_133" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="5" V01="8" V02="9" Flag0="0" V10="5" V11="9" V12="6" Flag1="0" />
-	<Triangles2 V00="10" V01="11" V02="12" Flag0="0" V10="10" V11="12" V12="13" Flag1="0" />
+	<Triangles2 V00="8" V01="10" V02="11" Flag0="0" V10="8" V11="11" V12="9" Flag1="0" />
+	<Triangles2 V00="10" V01="12" V02="13" Flag0="0" V10="10" V11="13" V12="11" Flag1="0" />
 	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
 	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="19" V01="22" V02="23" Flag0="0" V10="19" V11="23" V12="20" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
+	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
+	<Triangles2 V00="26" V01="4" V02="7" Flag0="0" V10="26" V11="7" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_154" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_134" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
-	<Triangles2 V00="6" V01="7" V02="8" Flag0="0" V10="6" V11="8" V12="9" Flag1="0" />
-	<Triangles2 V00="10" V01="11" V02="12" Flag0="0" V10="10" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="15" V01="18" V02="19" Flag0="0" V10="15" V11="19" V12="16" Flag1="0" />
+	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
+	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
+	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
+	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
 	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_155" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<Triangles2 V00="25" V01="28" V02="29" Flag0="0" V10="25" V11="29" V12="26" Flag1="0" />
+	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_135" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
+	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
+	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
+	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
+	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
+	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
+	<Triangles2 V00="21" V01="24" V02="25" Flag0="0" V10="21" V11="25" V12="22" Flag1="0" />
+	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
+	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_136" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
+	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
+	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
+	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
+	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
+	<Triangles2 V00="17" V01="20" V02="21" Flag0="0" V10="17" V11="21" V12="18" Flag1="0" />
+	<Triangles2 V00="20" V01="22" V02="23" Flag0="0" V10="20" V11="23" V12="21" Flag1="0" />
+	<Triangles2 V00="22" V01="24" V02="25" Flag0="0" V10="22" V11="25" V12="23" Flag1="0" />
+	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_137" VertexBufferIndex="0" VertexOffset="0" Count="30" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -1440,7 +1277,7 @@
 	<Triangles2 V00="18" V01="20" V02="21" Flag0="0" V10="18" V11="21" V12="19" Flag1="0" />
 	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_156" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_138" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -1451,7 +1288,7 @@
 	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
 	<Triangles2 V00="30" V01="8" V02="11" Flag0="0" V10="30" V11="11" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_157" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_139" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1463,7 +1300,7 @@
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
 	<Triangles2 V00="25" V01="28" V02="29" Flag0="0" V10="25" V11="29" V12="26" Flag1="0" />
 	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_158" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_140" VertexBufferIndex="0" VertexOffset="0" Count="30" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -1473,7 +1310,7 @@
 	<Triangles2 V00="21" V01="24" V02="25" Flag0="0" V10="21" V11="25" V12="22" Flag1="0" />
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_159" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_141" VertexBufferIndex="0" VertexOffset="0" Count="30" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -1483,60 +1320,7 @@
 	<Triangles2 V00="20" V01="22" V02="23" Flag0="0" V10="20" V11="23" V12="21" Flag1="0" />
 	<Triangles2 V00="22" V01="24" V02="25" Flag0="0" V10="22" V11="25" V12="23" Flag1="0" />
 	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_160" VertexBufferIndex="0" VertexOffset="0" Count="30" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="13" V01="16" V02="17" Flag0="0" V10="13" V11="17" V12="14" Flag1="0" />
-	<Triangles2 V00="16" V01="18" V02="19" Flag0="0" V10="16" V11="19" V12="17" Flag1="0" />
-	<Triangles2 V00="18" V01="20" V02="21" Flag0="0" V10="18" V11="21" V12="19" Flag1="0" />
-	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
-	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_161" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="9" V01="12" V02="13" Flag0="0" V10="9" V11="13" V12="10" Flag1="0" />
-	<Triangles2 V00="12" V01="14" V02="15" Flag0="0" V10="12" V11="15" V12="13" Flag1="0" />
-	<Triangles2 V00="14" V01="16" V02="17" Flag0="0" V10="14" V11="17" V12="15" Flag1="0" />
-	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="23" V02="24" Flag0="0" V10="22" V11="24" V12="25" Flag1="0" />
-	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
-	<Triangles2 V00="30" V01="8" V02="11" Flag0="0" V10="30" V11="11" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_162" VertexBufferIndex="0" VertexOffset="0" Count="32" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
-	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
-	<Triangles2 V00="6" V01="8" V02="9" Flag0="0" V10="6" V11="9" V12="7" Flag1="0" />
-	<Triangles2 V00="10" V01="11" V02="12" Flag0="0" V10="10" V11="12" V12="13" Flag1="0" />
-	<Triangles2 V00="14" V01="15" V02="16" Flag0="0" V10="14" V11="16" V12="17" Flag1="0" />
-	<Triangles2 V00="18" V01="19" V02="20" Flag0="0" V10="18" V11="20" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="0" V02="3" Flag0="0" V10="22" V11="3" V12="23" Flag1="0" />
-	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
-	<Triangles2 V00="25" V01="28" V02="29" Flag0="0" V10="25" V11="29" V12="26" Flag1="0" />
-	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_163" VertexBufferIndex="0" VertexOffset="0" Count="30" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
-	<Triangles2 V00="21" V01="24" V02="25" Flag0="0" V10="21" V11="25" V12="22" Flag1="0" />
-	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
-	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_164" VertexBufferIndex="0" VertexOffset="0" Count="30" />
-	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
-	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
-	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
-	<Triangles2 V00="12" V01="13" V02="14" Flag0="0" V10="12" V11="14" V12="15" Flag1="0" />
-	<Triangles2 V00="16" V01="17" V02="18" Flag0="0" V10="16" V11="18" V12="19" Flag1="0" />
-	<Triangles2 V00="17" V01="20" V02="21" Flag0="0" V10="17" V11="21" V12="18" Flag1="0" />
-	<Triangles2 V00="20" V01="22" V02="23" Flag0="0" V10="20" V11="23" V12="21" Flag1="0" />
-	<Triangles2 V00="22" V01="24" V02="25" Flag0="0" V10="22" V11="25" V12="23" Flag1="0" />
-	<Triangles2 V00="26" V01="27" V02="28" Flag0="0" V10="26" V11="28" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_165" VertexBufferIndex="0" VertexOffset="0" Count="12" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_142" VertexBufferIndex="0" VertexOffset="0" Count="12" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -1547,7 +1331,7 @@
 	<SetOtherMode Cmd="G_SETOTHERMODE_H" Sft="4" Length="20" G_AD_NOISE="1" G_CD_MAGICSQ="1" G_CK_NONE="1" G_TC_FILT="1" G_TF_BILERP="1" G_TT_NONE="1" G_TL_TILE="1" G_TD_CLAMP="1" G_TP_PERSP="1" G_CYC_2CYCLE="1" G_PM_NPRIMITIVE="1" />
 	<SetOtherMode Cmd="G_SETOTHERMODE_L" Sft="0" Length="32" G_AC_NONE="1" G_ZS_PIXEL="1" G_RM_FOG_SHADE_A="1" G_RM_AA_ZB_OPA_SURF2="1" />
 	<Texture S="65535" T="65535" Level="0" Tile="0" On="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_166" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_143" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="0" V01="3" V02="4" Flag0="0" V10="0" V11="4" V12="5" Flag1="0" />
 	<Triangles2 V00="0" V01="5" V02="6" Flag0="0" V10="0" V11="6" V12="7" Flag1="0" />
@@ -1562,7 +1346,7 @@
 	<Triangles2 V00="18" V01="25" V02="26" Flag0="0" V10="18" V11="26" V12="19" Flag1="0" />
 	<Triangles2 V00="27" V01="28" V02="29" Flag0="0" V10="27" V11="29" V12="30" Flag1="0" />
 	<Triangle1 V00="27" V01="30" V02="31" Flag0="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_167" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_144" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="0" V01="3" V02="4" Flag0="0" V10="0" V11="4" V12="5" Flag1="0" />
 	<Triangles2 V00="0" V01="5" V02="6" Flag0="0" V10="7" V11="8" V12="9" Flag1="0" />
@@ -1576,7 +1360,7 @@
 	<Triangles2 V00="16" V01="24" V02="17" Flag0="0" V10="25" V11="26" V12="27" Flag1="0" />
 	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="25" V11="28" V12="29" Flag1="0" />
 	<Triangles2 V00="25" V01="29" V02="30" Flag0="0" V10="25" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_168" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_145" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="0" V01="3" V02="4" Flag0="0" V10="5" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="5" V01="7" V02="8" Flag0="0" V10="5" V11="8" V12="9" Flag1="0" />
@@ -1591,7 +1375,7 @@
 	<Triangles2 V00="23" V01="27" V02="28" Flag0="0" V10="23" V11="28" V12="29" Flag1="0" />
 	<Triangles2 V00="23" V01="29" V02="30" Flag0="0" V10="23" V11="30" V12="31" Flag1="0" />
 	<Triangle1 V00="23" V01="31" V02="24" Flag0="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_169" VertexBufferIndex="0" VertexOffset="0" Count="18" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_146" VertexBufferIndex="0" VertexOffset="0" Count="18" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="0" V01="3" V02="4" Flag0="0" V10="0" V11="4" V12="5" Flag1="0" />
 	<Triangles2 V00="0" V01="5" V02="6" Flag0="0" V10="0" V11="6" V12="7" Flag1="0" />
@@ -1613,7 +1397,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="2047" Dxt="256" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_16b" Line="8" TMem="0" Tile="0" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="5" ShiftS="0" MaskT="6" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="124" Lrt="252" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_170" VertexBufferIndex="0" VertexOffset="0" Count="5" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_147" VertexBufferIndex="0" VertexOffset="0" Count="5" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangle1 V00="0" V01="3" V02="4" Flag0="0" />
 	<PipeSync />
@@ -1629,7 +1413,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="2047" Dxt="256" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_16b" Line="8" TMem="0" Tile="0" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="5" ShiftS="0" MaskT="6" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="124" Lrt="252" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_171" VertexBufferIndex="0" VertexOffset="0" Count="5" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_148" VertexBufferIndex="0" VertexOffset="0" Count="5" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangle1 V00="0" V01="3" V02="4" Flag0="0" />
 	<PipeSync />
@@ -1645,7 +1429,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="2047" Dxt="256" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_16b" Line="8" TMem="0" Tile="0" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="5" ShiftS="0" MaskT="6" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="124" Lrt="252" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_172" VertexBufferIndex="0" VertexOffset="0" Count="5" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_149" VertexBufferIndex="0" VertexOffset="0" Count="5" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangle1 V00="0" V01="3" V02="4" Flag0="0" />
 	<PipeSync />
@@ -1661,7 +1445,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="2047" Dxt="256" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_16b" Line="8" TMem="0" Tile="0" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="5" ShiftS="0" MaskT="6" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="124" Lrt="252" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_173" VertexBufferIndex="0" VertexOffset="0" Count="5" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_150" VertexBufferIndex="0" VertexOffset="0" Count="5" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangle1 V00="0" V01="3" V02="4" Flag0="0" />
 	<PipeSync />
@@ -1677,7 +1461,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="2047" Dxt="256" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_16b" Line="8" TMem="0" Tile="0" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="5" ShiftS="0" MaskT="6" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="124" Lrt="252" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_174" VertexBufferIndex="0" VertexOffset="0" Count="5" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_151" VertexBufferIndex="0" VertexOffset="0" Count="5" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangle1 V00="0" V01="3" V02="4" Flag0="0" />
 	<PipeSync />
@@ -1693,7 +1477,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="2047" Dxt="256" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_16b" Line="8" TMem="0" Tile="0" Palette="0" Cms0="G_TX_WRAP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_WRAP" Cmt1="G_TX_NOMIRROR" MaskS="5" ShiftS="0" MaskT="6" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="124" Lrt="252" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_175" VertexBufferIndex="0" VertexOffset="0" Count="5" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_152" VertexBufferIndex="0" VertexOffset="0" Count="5" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangle1 V00="0" V01="3" V02="4" Flag0="0" />
 	<PipeSync />
@@ -1709,7 +1493,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="575" Dxt="171" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_32b" Line="12" TMem="0" Tile="0" Palette="0" Cms0="G_TX_CLAMP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_CLAMP" Cmt1="G_TX_NOMIRROR" MaskS="0" ShiftS="0" MaskT="0" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="92" Lrt="92" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_176" VertexBufferIndex="0" VertexOffset="0" Count="4" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_153" VertexBufferIndex="0" VertexOffset="0" Count="4" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<PipeSync />
 	<ClearGeometryMode G_LIGHTING="1" G_TEXTURE_GEN="1" />
@@ -1724,7 +1508,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="575" Dxt="171" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_32b" Line="12" TMem="0" Tile="0" Palette="0" Cms0="G_TX_CLAMP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_CLAMP" Cmt1="G_TX_NOMIRROR" MaskS="0" ShiftS="0" MaskT="0" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="92" Lrt="92" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_177" VertexBufferIndex="0" VertexOffset="0" Count="4" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_154" VertexBufferIndex="0" VertexOffset="0" Count="4" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<PipeSync />
 	<ClearGeometryMode G_LIGHTING="1" G_TEXTURE_GEN="1" />
@@ -1739,7 +1523,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="575" Dxt="171" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_32b" Line="12" TMem="0" Tile="0" Palette="0" Cms0="G_TX_CLAMP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_CLAMP" Cmt1="G_TX_NOMIRROR" MaskS="0" ShiftS="0" MaskT="0" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="92" Lrt="92" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_178" VertexBufferIndex="0" VertexOffset="0" Count="4" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_155" VertexBufferIndex="0" VertexOffset="0" Count="4" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<PipeSync />
 	<ClearGeometryMode G_LIGHTING="1" G_TEXTURE_GEN="1" />
@@ -1754,7 +1538,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="575" Dxt="171" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_32b" Line="12" TMem="0" Tile="0" Palette="0" Cms0="G_TX_CLAMP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_CLAMP" Cmt1="G_TX_NOMIRROR" MaskS="0" ShiftS="0" MaskT="0" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="92" Lrt="92" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_179" VertexBufferIndex="0" VertexOffset="0" Count="4" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_156" VertexBufferIndex="0" VertexOffset="0" Count="4" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<PipeSync />
 	<ClearGeometryMode G_LIGHTING="1" G_TEXTURE_GEN="1" />
@@ -1769,7 +1553,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="575" Dxt="171" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_32b" Line="12" TMem="0" Tile="0" Palette="0" Cms0="G_TX_CLAMP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_CLAMP" Cmt1="G_TX_NOMIRROR" MaskS="0" ShiftS="0" MaskT="0" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="92" Lrt="92" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_180" VertexBufferIndex="0" VertexOffset="0" Count="4" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_157" VertexBufferIndex="0" VertexOffset="0" Count="4" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<PipeSync />
 	<ClearGeometryMode G_LIGHTING="1" G_TEXTURE_GEN="1" />
@@ -1784,7 +1568,7 @@
 	<LoadBlock Tile="7" Uls="0" Ult="0" Lrs="575" Dxt="171" />
 	<SetTile Format="G_IM_FMT_RGBA" Size="G_IM_SIZ_32b" Line="12" TMem="0" Tile="0" Palette="0" Cms0="G_TX_CLAMP" Cms1="G_TX_NOMIRROR" Cmt0="G_TX_CLAMP" Cmt1="G_TX_NOMIRROR" MaskS="0" ShiftS="0" MaskT="0" ShiftT="0" />
 	<SetTileSize T="0" Uls="0" Ult="0" Lrs="92" Lrt="92" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_181" VertexBufferIndex="0" VertexOffset="0" Count="4" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_158" VertexBufferIndex="0" VertexOffset="0" Count="4" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<PipeSync />
 	<ClearGeometryMode G_LIGHTING="1" G_TEXTURE_GEN="1" />
@@ -1794,7 +1578,7 @@
 	<SetOtherMode Cmd="G_SETOTHERMODE_L" Sft="0" Length="32" G_AC_NONE="1" G_ZS_PIXEL="1" G_RM_FOG_SHADE_A="1" G_RM_AA_ZB_OPA_SURF2="1" />
 	<CallDisplayList Path="&gt;0x09000000" />
 	<Texture S="65535" T="65535" Level="0" Tile="0" On="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_182" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_159" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1810,7 +1594,7 @@
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_183" VertexBufferIndex="0" VertexOffset="0" Count="31" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_160" VertexBufferIndex="0" VertexOffset="0" Count="31" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1825,7 +1609,7 @@
 	<Triangles2 V00="23" V01="25" V02="26" Flag0="0" V10="23" V11="26" V12="24" Flag1="0" />
 	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="25" V11="28" V12="26" Flag1="0" />
 	<Triangles2 V00="27" V01="29" V02="30" Flag0="0" V10="27" V11="30" V12="28" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_184" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_161" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1841,7 +1625,7 @@
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_185" VertexBufferIndex="0" VertexOffset="0" Count="31" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_162" VertexBufferIndex="0" VertexOffset="0" Count="31" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1856,7 +1640,7 @@
 	<Triangles2 V00="23" V01="25" V02="26" Flag0="0" V10="23" V11="26" V12="24" Flag1="0" />
 	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="25" V11="28" V12="26" Flag1="0" />
 	<Triangles2 V00="27" V01="29" V02="30" Flag0="0" V10="27" V11="30" V12="28" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_186" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_163" VertexBufferIndex="0" VertexOffset="0" Count="30" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1871,7 +1655,7 @@
 	<Triangles2 V00="22" V01="24" V02="25" Flag0="0" V10="22" V11="25" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_187" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_164" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1887,7 +1671,7 @@
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_188" VertexBufferIndex="0" VertexOffset="0" Count="31" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_165" VertexBufferIndex="0" VertexOffset="0" Count="31" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1902,7 +1686,7 @@
 	<Triangles2 V00="23" V01="25" V02="26" Flag0="0" V10="23" V11="26" V12="24" Flag1="0" />
 	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="25" V11="28" V12="26" Flag1="0" />
 	<Triangles2 V00="27" V01="29" V02="30" Flag0="0" V10="27" V11="30" V12="28" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_189" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_166" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1918,7 +1702,7 @@
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_190" VertexBufferIndex="0" VertexOffset="0" Count="31" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_167" VertexBufferIndex="0" VertexOffset="0" Count="31" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1933,7 +1717,7 @@
 	<Triangles2 V00="23" V01="25" V02="26" Flag0="0" V10="23" V11="26" V12="24" Flag1="0" />
 	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="25" V11="28" V12="26" Flag1="0" />
 	<Triangles2 V00="27" V01="29" V02="30" Flag0="0" V10="27" V11="30" V12="28" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_191" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_168" VertexBufferIndex="0" VertexOffset="0" Count="30" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1948,7 +1732,7 @@
 	<Triangles2 V00="22" V01="24" V02="25" Flag0="0" V10="22" V11="25" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_192" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_169" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1964,7 +1748,7 @@
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_193" VertexBufferIndex="0" VertexOffset="0" Count="31" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_170" VertexBufferIndex="0" VertexOffset="0" Count="31" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1979,7 +1763,7 @@
 	<Triangles2 V00="23" V01="25" V02="26" Flag0="0" V10="23" V11="26" V12="24" Flag1="0" />
 	<Triangles2 V00="25" V01="27" V02="28" Flag0="0" V10="25" V11="28" V12="26" Flag1="0" />
 	<Triangles2 V00="27" V01="29" V02="30" Flag0="0" V10="27" V11="30" V12="28" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_194" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_171" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -1995,7 +1779,7 @@
 	<Triangles2 V00="24" V01="26" V02="27" Flag0="0" V10="24" V11="27" V12="25" Flag1="0" />
 	<Triangles2 V00="26" V01="28" V02="29" Flag0="0" V10="26" V11="29" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="30" V02="31" Flag0="0" V10="28" V11="31" V12="29" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_195" VertexBufferIndex="0" VertexOffset="0" Count="30" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_172" VertexBufferIndex="0" VertexOffset="0" Count="30" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="1" V01="4" V02="5" Flag0="0" V10="1" V11="5" V12="2" Flag1="0" />
 	<Triangles2 V00="4" V01="6" V02="7" Flag0="0" V10="4" V11="7" V12="5" Flag1="0" />
@@ -2012,7 +1796,7 @@
 	<Triangles2 V00="10" V01="29" V02="28" Flag0="0" V10="10" V11="0" V12="29" Flag1="0" />
 	<Triangles2 V00="10" V01="1" V02="0" Flag0="0" V10="10" V11="4" V12="1" Flag1="0" />
 	<Triangles2 V00="10" V01="6" V02="4" Flag0="0" V10="10" V11="8" V12="6" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_196" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_173" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="0" V01="3" V02="4" Flag0="0" V10="0" V11="4" V12="5" Flag1="0" />
 	<Triangles2 V00="0" V01="5" V02="6" Flag0="0" V10="0" V11="6" V12="7" Flag1="0" />
@@ -2024,7 +1808,7 @@
 	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_197" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_174" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -2033,7 +1817,7 @@
 	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_198" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_175" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -2042,7 +1826,7 @@
 	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_199" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_176" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />
@@ -2051,7 +1835,7 @@
 	<Triangles2 V00="20" V01="21" V02="22" Flag0="0" V10="20" V11="22" V12="23" Flag1="0" />
 	<Triangles2 V00="24" V01="25" V02="26" Flag0="0" V10="24" V11="26" V12="27" Flag1="0" />
 	<Triangles2 V00="28" V01="29" V02="30" Flag0="0" V10="28" V11="30" V12="31" Flag1="0" />
-	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_200" VertexBufferIndex="0" VertexOffset="0" Count="32" />
+	<LoadVertices Path="scenes/shared/arena_scene/arena_scene_room_0_vtx_177" VertexBufferIndex="0" VertexOffset="0" Count="32" />
 	<Triangles2 V00="0" V01="1" V02="2" Flag0="0" V10="0" V11="2" V12="3" Flag1="0" />
 	<Triangles2 V00="4" V01="5" V02="6" Flag0="0" V10="4" V11="6" V12="7" Flag1="0" />
 	<Triangles2 V00="8" V01="9" V02="10" Flag0="0" V10="8" V11="10" V12="11" Flag1="0" />

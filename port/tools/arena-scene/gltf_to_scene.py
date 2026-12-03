@@ -18,6 +18,8 @@ The glTF file can have:
     with a low alpha are not drawn. The UVs from 0 to 1 cover the texture one time.
 - One directional light (KHR_lights_punctual). It lights Link and the enemies, and the script bakes it into the vertex
   colors of the room.
+- Nodes with a name that starts with "dl_". Each one becomes its own display list, "<scene>_<node name>_dl", and is not
+  in the room. It has no collision. The game draws it with its own matrix, so model it at the origin.
 - One node with the name "spawn". It gives the start position and the direction of Link.
 - Scene extras: "ambient" ([r, g, b], 0 to 1), "fogColor" ([r, g, b], 0 to 1), "fogNear", and "fogFar".
 
@@ -250,6 +252,8 @@ class Triangle:
 class SceneData:
     def __init__(self):
         self.draw = []
+        # The display lists of the "dl_" nodes: {node name: [Triangle]}.
+        self.extra_dls = {}
         self.collide = []
         self.spawn = (0.0, 0.0, 0.0)
         self.spawn_yaw = 0
@@ -315,6 +319,13 @@ def load_scene(path, units_per_meter=DEFAULT_UNITS_PER_METER):
                 intensity = min(float(light.get("intensity", 1.0)), 1.0)
                 scene.light_color = tuple(c * intensity for c in light.get("color", [1.0, 1.0, 1.0]))
         if "mesh" in node:
+            if name.startswith("dl_"):
+                tris = scene.extra_dls.setdefault(safe_name(name, "dl"), [])
+                add_mesh(gltf, doc["meshes"][node["mesh"]], world, materials, default_material, scene, False, False,
+                         tris)
+                for child in node.get("children", []):
+                    visit(child, world)
+                return
             draw = not name.startswith("col_")
             collide = not name.startswith("vis_")
             add_mesh(gltf, doc["meshes"][node["mesh"]], world, materials, default_material, scene, draw, collide)
@@ -331,7 +342,7 @@ def load_scene(path, units_per_meter=DEFAULT_UNITS_PER_METER):
     return scene
 
 
-def add_mesh(gltf, mesh, world, materials, default_material, scene, draw, collide):
+def add_mesh(gltf, mesh, world, materials, default_material, scene, draw, collide, extra=None):
     flip = mat_determinant3(world) < 0.0
     for prim in mesh["primitives"]:
         if prim.get("mode", 4) != 4:
@@ -352,6 +363,8 @@ def add_mesh(gltf, mesh, world, materials, default_material, scene, draw, collid
                 tri = [tri[0], tri[2], tri[1]]
             triangle = Triangle([positions[i] for i in tri], [uvs[i] for i in tri], [colors[i] for i in tri],
                                 material)
+            if extra is not None:
+                extra.append(triangle)
             if draw:
                 scene.draw.append(triangle)
             if collide:
@@ -505,46 +518,53 @@ def build_files(scene, name, resource_dir):
     files = {}
     textures = {}
 
-    # Display list of the room.
-    dl = el(None, "DisplayList", Version=0)
-    by_material = {}
-    for tri in scene.draw:
-        by_material.setdefault(tri.material, []).append(tri)
-    vtx_count = 0
-    for mat, tris in by_material.items():
-        texture_resource = mat.game_texture
-        if mat.texture_path:
-            texture_resource = prefix + name + "_tex_" + mat.name
-            textures[name + "_tex_" + mat.name + ".rgb5a1.png"] = mat.texture_path
-        material_commands(dl, mat, texture_resource)
-        keyed = []
-        for tri in tris:
-            n = normalize(cross(sub(tri.positions[1], tri.positions[0]), sub(tri.positions[2], tri.positions[0])))
-            st = tex_coords(tri)
-            verts = []
-            for i in range(3):
-                pos = tuple(to_s16(c, "Position") for c in tri.positions[i])
-                color = tuple(to_u8(c) for c in baked_color(scene, tri, i, n))
-                verts.append(pos + st[i] + color)
-            keyed.append(verts)
-        for vertices, tris_idx in batches(keyed):
-            vtx_name = "%s_vtx_%d" % (room_name, vtx_count)
-            vtx_count += 1
-            vtx = el(None, "Vertex", Version=0)
-            for v in vertices:
-                el(vtx, "Vtx", X=v[0], Y=v[1], Z=v[2], S=v[3], T=v[4], R=v[5], G=v[6], B=v[7], A=v[8])
-            files[vtx_name] = xml_bytes(vtx)
-            el(dl, "LoadVertices", Path=prefix + vtx_name, VertexBufferIndex=0, VertexOffset=0, Count=len(vertices))
-            for i in range(0, len(tris_idx) - 1, 2):
-                a, b = tris_idx[i], tris_idx[i + 1]
-                el(dl, "Triangles2", V00=a[0], V01=a[1], V02=a[2], Flag0=0, V10=b[0], V11=b[1], V12=b[2], Flag1=0)
-            if len(tris_idx) % 2:
-                a = tris_idx[-1]
-                el(dl, "Triangle1", V00=a[0], V01=a[1], V02=a[2], Flag0=0)
-    el(dl, "PipeSync")
-    el(dl, "EndDisplayList")
+    def write_dl(triangles, dl_name, vtx_prefix):
+        dl = el(None, "DisplayList", Version=0)
+        by_material = {}
+        for tri in triangles:
+            by_material.setdefault(tri.material, []).append(tri)
+        vtx_count = 0
+        for mat, tris in by_material.items():
+            texture_resource = mat.game_texture
+            if mat.texture_path:
+                texture_resource = prefix + name + "_tex_" + mat.name
+                textures[name + "_tex_" + mat.name + ".rgb5a1.png"] = mat.texture_path
+            material_commands(dl, mat, texture_resource)
+            keyed = []
+            for tri in tris:
+                n = normalize(cross(sub(tri.positions[1], tri.positions[0]), sub(tri.positions[2], tri.positions[0])))
+                st = tex_coords(tri)
+                verts = []
+                for i in range(3):
+                    pos = tuple(to_s16(c, "Position") for c in tri.positions[i])
+                    color = tuple(to_u8(c) for c in baked_color(scene, tri, i, n))
+                    verts.append(pos + st[i] + color)
+                keyed.append(verts)
+            for vertices, tris_idx in batches(keyed):
+                vtx_name = "%s_vtx_%d" % (vtx_prefix, vtx_count)
+                vtx_count += 1
+                vtx = el(None, "Vertex", Version=0)
+                for v in vertices:
+                    el(vtx, "Vtx", X=v[0], Y=v[1], Z=v[2], S=v[3], T=v[4], R=v[5], G=v[6], B=v[7], A=v[8])
+                files[vtx_name] = xml_bytes(vtx)
+                el(dl, "LoadVertices", Path=prefix + vtx_name, VertexBufferIndex=0, VertexOffset=0,
+                   Count=len(vertices))
+                for i in range(0, len(tris_idx) - 1, 2):
+                    a, b = tris_idx[i], tris_idx[i + 1]
+                    el(dl, "Triangles2", V00=a[0], V01=a[1], V02=a[2], Flag0=0, V10=b[0], V11=b[1], V12=b[2],
+                       Flag1=0)
+                if len(tris_idx) % 2:
+                    a = tris_idx[-1]
+                    el(dl, "Triangle1", V00=a[0], V01=a[1], V02=a[2], Flag0=0)
+        el(dl, "PipeSync")
+        el(dl, "EndDisplayList")
+        files[dl_name] = xml_bytes(dl)
+
+    # Display list of the room, and the display lists of the "dl_" nodes.
     dl_name = room_name + "_dl"
-    files[dl_name] = xml_bytes(dl)
+    write_dl(scene.draw, dl_name, room_name)
+    for node_name, tris in scene.extra_dls.items():
+        write_dl(tris, "%s_%s_dl" % (name, node_name), "%s_%s" % (name, node_name))
 
     # Collision header.
     col_vertices = []

@@ -667,6 +667,34 @@ static void SkyPhaseFollowsTheHardestLevel() {
     EXPECT(SkyPhaseOfWave(40) == kSkyBloodMoon);
 }
 
+// The gates of the Coliseum: six points on a circle of 476 units.
+static void GateIsRandomButNotNextToLink() {
+    Point gates[6];
+    for (int i = 0; i < 6; i++) {
+        float a = i * 3.14159265f / 3.0f;
+        gates[i] = Point{ 476.0f * std::sin(a), 476.0f * std::cos(a) };
+    }
+    // Link near gate 0: gate 0 never comes. The other gates all come.
+    Point link{ 0.0f, 400.0f };
+    int seen[6] = {};
+    for (int k = 0; k < 600; k++) {
+        float value = (k % 600) / 600.0f;
+        auto random = [value]() { return value; };
+        seen[PickGate(gates, 6, link, 160.0f, random)]++;
+    }
+    EXPECT(seen[0] == 0);
+    for (int i = 1; i < 6; i++) {
+        EXPECT(seen[i] > 0);
+    }
+    // Link a little north of the center: gate 3 (north) is the nearest, and it does not come.
+    auto zero = []() { return 0.0f; };
+    EXPECT(PickGate(gates, 6, Point{ 0.0f, -10.0f }, 160.0f, zero) != 3);
+    // A random value near 1 stays in the list.
+    auto almostOne = []() { return 0.9999f; };
+    int last = PickGate(gates, 6, link, 160.0f, almostOne);
+    EXPECT(last >= 1 && last < 6);
+}
+
 int main() {
     CurveIsTheCurveOfTheIssue();
     WaveHasThreePlusNEnemiesUpTo25();
@@ -710,6 +738,7 @@ int main() {
     StartScrubIsInFrontAndStallsAreAroundLink();
     ShopAtCenterIsAroundTheCenterAndFacesLink();
     SkyPhaseFollowsTheHardestLevel();
+    GateIsRandomButNotNextToLink();
     if (sFailures == 0) {
         std::printf("All ArenaRules tests passed.\n");
     }
