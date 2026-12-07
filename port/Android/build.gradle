@@ -2,8 +2,10 @@
 
 buildscript {
     repositories {
-        mavenCentral()
+        // SOH [Quest] google() first. Then Gradle does not ask Maven Central for the Android
+        // packages. Fewer requests to Maven Central give fewer "429 Too Many Requests" errors in CI.
         google()
+        mavenCentral()
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.10.1'
@@ -15,8 +17,9 @@ buildscript {
 
 allprojects {
     repositories {
-        mavenCentral()
+        // SOH [Quest] google() first, as in buildscript.
         google()
+        mavenCentral()
     }
 }
 

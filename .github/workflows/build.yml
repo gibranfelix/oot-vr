@@ -29,6 +29,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
 
       - name: Run the unit tests
         working-directory: port/Android
