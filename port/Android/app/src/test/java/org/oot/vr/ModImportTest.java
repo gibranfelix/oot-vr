@@ -3,12 +3,14 @@ package org.oot.vr;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.zip.ZipEntry;
@@ -103,6 +105,19 @@ public class ModImportTest {
         assertEquals(2, r.added);
         assertEquals("a", new String(Files.readAllBytes(new File(mods, "hd/1080p/x.o2r").toPath()), "UTF-8"));
         assertEquals("b", new String(Files.readAllBytes(new File(mods, "hd/720p/x.o2r").toPath()), "UTF-8"));
+    }
+
+    @Test
+    public void aZipWithANameThatIsNotUtf8GivesAnIOException() throws IOException {
+        // Some zip tools on Windows write the names in the code page of the PC, without the UTF-8 flag.
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ZipOutputStream out = new ZipOutputStream(bytes, Charset.forName("IBM437"))) {
+            out.putNextEntry(new ZipEntry("L\u00e9ame.txt"));
+            out.closeEntry();
+        }
+        File mods = tmp.newFolder("mods");
+        assertThrows(IOException.class,
+            () -> ModImport.importFile("es.zip", new ByteArrayInputStream(bytes.toByteArray()), mods));
     }
 
     @Test

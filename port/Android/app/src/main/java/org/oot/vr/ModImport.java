@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipException;
 import java.util.zip.ZipInputStream;
 
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry;
@@ -174,12 +175,26 @@ final class ModImport {
     private static void importZip(InputStream in, File target, List<String> skip, Result r) throws IOException {
         ZipInputStream zip = new ZipInputStream(in);
         ZipEntry entry;
-        while ((entry = zip.getNextEntry()) != null) {
+        while ((entry = nextEntry(zip)) != null) {
             String path = modPath(entry.getName(), entry.isDirectory());
             if (path != null && !skipped(path, skip)) {
                 FileOps.copy(zip, new File(target, path), Long.MAX_VALUE);
                 r.added++;
             }
+        }
+    }
+
+    /**
+     * ZipInputStream stops with an IllegalArgumentException when a name is not UTF-8. Some zip tools
+     * on Windows write the names in another code page. The callers catch only an IOException.
+     */
+    private static ZipEntry nextEntry(ZipInputStream zip) throws IOException {
+        try {
+            return zip.getNextEntry();
+        } catch (IllegalArgumentException e) {
+            ZipException bad = new ZipException("A name in the zip is not UTF-8");
+            bad.initCause(e);
+            throw bad;
         }
     }
 }
