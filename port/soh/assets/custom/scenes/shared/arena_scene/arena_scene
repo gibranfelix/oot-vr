@@ -14,7 +14,7 @@
 	<SetSkyboxSettings Unknown="0" SkyboxId="0" Weather="0" Indoors="1" />
 	<SetCameraSettings CameraMovement="0" WorldMapArea="0" />
 	<SetLightingSettings>
-		<LightingSetting AmbientColorR="115" AmbientColorG="115" AmbientColorB="128" Light1DirX="48" Light1DirY="96" Light1DirZ="67" Light1ColorR="153" Light1ColorG="145" Light1ColorB="130" Light2DirX="-48" Light2DirY="-96" Light2DirZ="-67" Light2ColorR="0" Light2ColorG="0" Light2ColorB="0" FogColorR="13" FogColorG="13" FogColorB="20" FogNear="996" FogFar="12800" />
+		<LightingSetting AmbientColorR="128" AmbientColorG="115" AmbientColorB="128" Light1DirX="-97" Light1DirY="75" Light1DirZ="-35" Light1ColorR="184" Light1ColorG="158" Light1ColorB="121" Light2DirX="97" Light2DirY="-75" Light2DirZ="35" Light2ColorR="0" Light2ColorG="0" Light2ColorB="0" FogColorR="254" FogColorG="165" FogColorB="111" FogNear="996" FogFar="12800" />
 	</SetLightingSettings>
 	<EndMarker />
 </Room>

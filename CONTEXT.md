@@ -157,9 +157,26 @@ It has no end.
 ## ARENA
 
 A quest type with waves of enemies in one closed scene. The player selects the
-scene in the quest menu: Phantom Ganon, Ganon, or Test Room. Like Boss Rush,
+scene in the quest menu: Phantom Ganon, Ganon, or Coliseum. Like Boss Rush,
 the game does not save an ARENA file. When Link dies, the game goes back to the
 file select.
+
+## Elite wave
+
+Each fifth wave of ARENA. All its enemies are Hyper. From wave 10 it has named
+enemies of level 4: Dark Link and the Iron Knuckles. Each elite wave from
+wave 25 has one more enemy of level 4. An elite wave gives 3 times the wave
+bonus.
+
+## Ambush
+
+A wave where the enemies come from all the gates at the same time. Elite waves
+and all the waves from wave 35 are ambushes.
+
+## Sky phase
+
+The light of the Coliseum in a wave: sunset, dusk, night, or blood moon. The
+hardest enemy level of the wave selects it.
 
 ## Run
 
