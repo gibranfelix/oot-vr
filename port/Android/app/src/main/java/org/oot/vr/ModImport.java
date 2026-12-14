@@ -7,12 +7,11 @@ import java.nio.channels.SeekableByteChannel;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipException;
-import java.util.zip.ZipInputStream;
 
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry;
 import org.apache.commons.compress.archivers.sevenz.SevenZFile;
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
+import org.apache.commons.compress.archivers.zip.ZipArchiveInputStream;
 
 /**
  * Add Mods: copies .o2r and .otr files into mods/. A .zip or a .7z goes into mods/<archive name>/
@@ -172,29 +171,21 @@ final class ModImport {
         return path;
     }
 
+    /**
+     * Some zip tools on Windows write the names in the code page of the PC, without the UTF-8 flag.
+     * java.util.zip stops at such a name. ZipArchiveInputStream uses the UTF-8 name of the Unicode
+     * extra field if the zip has one. Otherwise it puts "?" for each byte that is not UTF-8. Windows
+     * and FAT disks do not accept "?" in a name, so the import uses "_".
+     */
     private static void importZip(InputStream in, File target, List<String> skip, Result r) throws IOException {
-        ZipInputStream zip = new ZipInputStream(in);
-        ZipEntry entry;
-        while ((entry = nextEntry(zip)) != null) {
-            String path = modPath(entry.getName(), entry.isDirectory());
+        ZipArchiveInputStream zip = new ZipArchiveInputStream(in, "UTF-8", true);
+        ZipArchiveEntry entry;
+        while ((entry = zip.getNextEntry()) != null) {
+            String path = modPath(entry.getName().replace('?', '_'), entry.isDirectory());
             if (path != null && !skipped(path, skip)) {
                 FileOps.copy(zip, new File(target, path), Long.MAX_VALUE);
                 r.added++;
             }
-        }
-    }
-
-    /**
-     * ZipInputStream stops with an IllegalArgumentException when a name is not UTF-8. Some zip tools
-     * on Windows write the names in another code page. The callers catch only an IOException.
-     */
-    private static ZipEntry nextEntry(ZipInputStream zip) throws IOException {
-        try {
-            return zip.getNextEntry();
-        } catch (IllegalArgumentException e) {
-            ZipException bad = new ZipException("A name in the zip is not UTF-8");
-            bad.initCause(e);
-            throw bad;
         }
     }
 }
