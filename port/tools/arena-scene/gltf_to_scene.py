@@ -19,7 +19,9 @@ The glTF file can have:
 - One directional light (KHR_lights_punctual). It lights Link and the enemies, and the script bakes it into the vertex
   colors of the room.
 - Nodes with a name that starts with "dl_". Each one becomes its own display list, "<scene>_<node name>_dl", and is not
-  in the room. It has no collision. The game draws it with its own matrix, so model it at the origin.
+  in the room. It has no collision. The game draws it with its own matrix, so model it at the origin. If its materials
+  have a tintSegment, the game must set that segment again before it draws the display list: the actors draw before
+  it and use segment 8 for their own textures.
 - One node with the name "spawn". It gives the start position and the direction of Link.
 - Scene extras: "ambient" ([r, g, b], 0 to 1), "fogColor" ([r, g, b], 0 to 1), "fogNear", and "fogFar".
 

@@ -756,6 +756,10 @@ static void DrawGateBars() {
     }
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     OPEN_DISPS(play->state.gfxCtx);
+    // The bars call the tint segments 8 and 9, like the room. The actors draw before the bars and use segment 8 for
+    // their own textures (the eyes of Link, for example), so set the segments again.
+    gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)TintDisplayList(play, sWorldTint));
+    gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)TintDisplayList(play, sSkyTint));
     for (int i = 0; i < sArena->gateCount && i < static_cast<int>(ARRAY_COUNT(sGateOpen)); i++) {
         const ArenaGate& gate = sArena->gates[i];
         Matrix_Translate(gate.bars.x, sArena->center.y - sGateOpen[i] * kGateBarsDrop, gate.bars.z, MTXMODE_NEW);
