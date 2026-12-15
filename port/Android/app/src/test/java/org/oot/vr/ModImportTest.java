@@ -3,7 +3,6 @@ package org.oot.vr;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -18,6 +17,8 @@ import java.util.zip.ZipOutputStream;
 
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry;
 import org.apache.commons.compress.archivers.sevenz.SevenZOutputFile;
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
+import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;
 import org.apache.commons.compress.utils.SeekableInMemoryByteChannel;
 import org.junit.Rule;
 import org.junit.Test;
@@ -108,16 +109,43 @@ public class ModImportTest {
     }
 
     @Test
-    public void aZipWithANameThatIsNotUtf8GivesAnIOException() throws IOException {
+    public void aZipWithANameThatIsNotUtf8IsAdded() throws IOException {
         // Some zip tools on Windows write the names in the code page of the PC, without the UTF-8 flag.
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (ZipOutputStream out = new ZipOutputStream(bytes, Charset.forName("IBM437"))) {
             out.putNextEntry(new ZipEntry("L\u00e9ame.txt"));
             out.closeEntry();
+            out.putNextEntry(new ZipEntry("Espa\u00f1ol/font_es.o2r"));
+            out.write("font".getBytes("UTF-8"));
+            out.closeEntry();
+            out.putNextEntry(new ZipEntry("text_es.o2r"));
+            out.write("text".getBytes("UTF-8"));
+            out.closeEntry();
         }
         File mods = tmp.newFolder("mods");
-        assertThrows(IOException.class,
-            () -> ModImport.importFile("es.zip", new ByteArrayInputStream(bytes.toByteArray()), mods));
+        ModImport.Result r = ModImport.importFile("es.zip", new ByteArrayInputStream(bytes.toByteArray()), mods);
+        assertEquals(2, r.added);
+        assertEquals("font", new String(Files.readAllBytes(
+            new File(mods, "es/Espa_ol/font_es.o2r").toPath()), "UTF-8"));
+        assertEquals("text", new String(Files.readAllBytes(new File(mods, "es/text_es.o2r").toPath()), "UTF-8"));
+    }
+
+    @Test
+    public void aZipWithAUnicodePathFieldUsesThatName() throws IOException {
+        // Some zip tools write the name in the code page, and the name in UTF-8 in an extra field.
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ZipArchiveOutputStream out = new ZipArchiveOutputStream(bytes)) {
+            out.setEncoding("IBM437");
+            out.setUseLanguageEncodingFlag(false);
+            out.setCreateUnicodeExtraFields(ZipArchiveOutputStream.UnicodeExtraFieldPolicy.ALWAYS);
+            out.putArchiveEntry(new ZipArchiveEntry("Espa\u00f1ol/font_es.o2r"));
+            out.write("font".getBytes("UTF-8"));
+            out.closeArchiveEntry();
+        }
+        File mods = tmp.newFolder("mods");
+        ModImport.Result r = ModImport.importFile("es.zip", new ByteArrayInputStream(bytes.toByteArray()), mods);
+        assertEquals(1, r.added);
+        assertTrue(new File(mods, "es/Espa\u00f1ol/font_es.o2r").isFile());
     }
 
     @Test
