@@ -24,7 +24,7 @@ textures come from numbers in `make_arena_scene.py`.
 | Dais and bronze ring | Radius 6.2 m | Shows the center to the player. The shop stands on the dais. |
 | Inner wall | Height 3.2 m, 24 sides | Closes the floor. Its collision goes up to 12 m, so that Link cannot go on the stands. |
 | Gates | 6 | The enemies come out of a random gate (`sColiseumGates` in `Arena.cpp`). The bars are the display list `arena_scene_dl_gate_bars_dl`, out of the room. ARENA draws them in each gate, and moves them down into the floor when an enemy comes out. |
-| Pillars and braziers | 12, one at each side of a gate | ARENA spawns a flame in each brazier (`sColiseumFlames` in `Arena.cpp`). |
+| Pillars and braziers | 12, one at each side of a gate | ARENA spawns a flame in each brazier (`sColiseumFlames` in `Arena.cpp`). Each third flame is blue, an ice flame. A Keese that flies into a flame becomes a Fire Keese or an Ice Keese. |
 | Banners | 6, between the gates | One for each temple, in the color of its medallion. They help the player to know the direction. |
 | Stands and outer wall | Up to 10.8 m | Only drawn. |
 | Sky | Radius 60 m | A dome with sunset colors, the sun, and stars. It gets no light. |

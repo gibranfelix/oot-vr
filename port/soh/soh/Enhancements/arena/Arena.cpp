@@ -24,6 +24,7 @@ extern "C" {
 #include "src/overlays/actors/ovl_Demo_Gj/z_demo_gj.h"
 #include "src/overlays/actors/ovl_Door_Shutter/z_door_shutter.h"
 #include "src/overlays/actors/ovl_En_GeldB/z_en_geldb.h"
+#include "src/overlays/actors/ovl_En_Firefly/z_en_firefly.h"
 #include "overlays/ovl_Boss_Ganon2/ovl_Boss_Ganon2.h"
 #include "textures/icon_item_nes_static/icon_item_nes_static.h"
 #include "textures/icon_item_ger_static/icon_item_ger_static.h"
@@ -241,6 +242,9 @@ static int sGateOpenFrames[8] = {};
 static int sAmbushGate = 0;
 // The frames of the red flash of the sky at the start of an elite wave.
 static int sEliteFlashFrames = 0;
+// The Keese that fly to a brazier, and the frames that they still look for it.
+static std::unordered_map<Actor*, int> sTorchKeese;
+static constexpr int kTorchSeekFrames = 8 * 20;
 // The tint of the scene and of the sky now, from 0 to 255. It goes to the tint of the sky phase of the wave.
 static f32 sWorldTint[3] = { 255.0f, 255.0f, 255.0f };
 static f32 sSkyTint[3] = { 255.0f, 255.0f, 255.0f };
@@ -273,6 +277,7 @@ static void ResetRun() {
         sWorldTint[i] = sSkyTint[i] = 255.0f;
     }
     sMusic = NA_BGM_DISABLED;
+    sTorchKeese.clear();
     sAmbushGate = 0;
     sEliteFlashFrames = 0;
     for (int i = 0; i < ARRAY_COUNT(sGateOpen); i++) {
@@ -289,6 +294,7 @@ static void RestartWave() {
     sLinkPlaced = false;
     // The scene loaded again and the music stopped.
     sMusic = NA_BGM_DISABLED;
+    sTorchKeese.clear();
 }
 
 static int CountAliveEnemies() {
@@ -319,6 +325,21 @@ static constexpr int kGateOpenFrames = 40;
 static constexpr f32 kGateStep = 1.0f / 5.0f;
 // The bars of a gate are 112 units high (make_arena_scene.py). They go down a little more, into the floor.
 static constexpr f32 kGateBarsDrop = 118.0f;
+
+// Enemies that wait in one place: Redeads and Gibdos stand still, and Baby Dodongos and Tailpasarans wait in the
+// floor. At a gate they are not a danger, so they come up in the arena, nearer to the center, in smoke.
+static bool SpawnsInside(const ArenaEnemy& enemy) {
+    return enemy.id == ACTOR_EN_RD || enemy.id == ACTOR_EN_TP || enemy.id == ACTOR_EN_DODOJR;
+}
+
+// The part of the spawn circle where the enemies that wait in one place come up.
+static constexpr f32 kInsideSpawnScale = 0.6f;
+
+// Each third brazier has an ice flame. A Keese that flies into a flame takes its element (UpdateTorchKeese).
+static bool IsIceFlame(int index) {
+    return index % 3 == 2;
+}
+
 
 // The frames that the gates stay open in an ambush, and of the red flash of an elite wave.
 static constexpr int kAmbushOpenFrames = 100;
@@ -365,7 +386,7 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
     ArenaRules::Point link = { player->actor.world.pos.x, player->actor.world.pos.z };
     int gate = -1;
     ArenaRules::Point point;
-    if (sArena->gates != nullptr) {
+    if (sArena->gates != nullptr && !SpawnsInside(enemy)) {
         ArenaRules::Point spawns[ARRAY_COUNT(sGateOpen)];
         int count = std::min(sArena->gateCount, static_cast<int>(ARRAY_COUNT(sGateOpen)));
         for (int i = 0; i < count; i++) {
@@ -388,7 +409,8 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
         }
         point = spawns[gate];
     } else {
-        point = ArenaRules::PickSpawnPoint(ArenaCenter(), sArena->spawnRadius, link, sArena->minSpawnDistance,
+        f32 radius = sArena->gates != nullptr ? sArena->spawnRadius * kInsideSpawnScale : sArena->spawnRadius;
+        point = ArenaRules::PickSpawnPoint(ArenaCenter(), radius, link, sArena->minSpawnDistance,
                                            sArena->maxSpawnDistance, random);
     }
 
@@ -406,6 +428,11 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
         return false;
     }
     sWaveEnemies[actor] = request;
+    // Half of the normal Keese fly to a brazier first, if the scene has braziers.
+    if (enemy.id == ACTOR_EN_FIREFLY && actor->params == KEESE_NORMAL_FLY && sArena->flameCount > 0 &&
+        Rand_ZeroOne() < 0.5f) {
+        sTorchKeese[actor] = kTorchSeekFrames;
+    }
 
     if (gate >= 0) {
         // The bars go down into the floor, with a sound, and some dust at the gate.
@@ -453,7 +480,8 @@ static void PlaceLink(PlayState* play) {
     // The flame of a torch (z_en_light.c), with its light and its sound. It uses only gameplay_keep.
     for (int i = 0; i < sArena->flameCount; i++) {
         const Vec3f& pos = sArena->flames[i];
-        Actor_Spawn(&play->actorCtx, play, ACTOR_EN_LIGHT, pos.x, pos.y, pos.z, 0, 0, 0, 0);
+        // Params 2: the blue flame of the table of z_en_light.c.
+        Actor_Spawn(&play->actorCtx, play, ACTOR_EN_LIGHT, pos.x, pos.y, pos.z, 0, 0, 0, IsIceFlame(i) ? 2 : 0);
     }
 }
 
@@ -633,9 +661,57 @@ static void OnActorInit(void* refActor) {
     }
 }
 
+// A Keese flies to the nearest brazier, as it flies to a lit torch in the game (EnFirefly_SeekTorch). In a fire flame
+// it becomes a Fire Keese (EnFirefly_Ignite), and in an ice flame an Ice Keese.
+static void UpdateTorchKeese(Actor* actor) {
+    auto entry = sTorchKeese.find(actor);
+    if (entry == sTorchKeese.end()) {
+        return;
+    }
+    EnFirefly* keese = reinterpret_cast<EnFirefly*>(actor);
+    if (actor->update == NULL || keese->onFire || actor->params != KEESE_NORMAL_FLY || --entry->second <= 0) {
+        sTorchKeese.erase(entry);
+        return;
+    }
+    int nearest = 0;
+    f32 nearestDistance = 0.0f;
+    for (int i = 0; i < sArena->flameCount; i++) {
+        Vec3f pos = sArena->flames[i];
+        f32 distance = Math_Vec3f_DistXYZ(&actor->world.pos, &pos);
+        if (i == 0 || distance < nearestDistance) {
+            nearest = i;
+            nearestDistance = distance;
+        }
+    }
+    Vec3f flame = sArena->flames[nearest];
+    flame.y += 15.0f;
+    keese->maxAltitude = std::max(keese->maxAltitude, flame.y + 20.0f);
+    if (Math_Vec3f_DistXYZ(&actor->world.pos, &flame) < 30.0f) {
+        if (IsIceFlame(nearest)) {
+            actor->params = KEESE_ICE_FLY;
+            keese->collider.elements[0].info.toucher.effect = 2; // Ice
+            keese->auraType = 2;                                 // KEESE_AURA_ICE
+            actor->naviEnemyId = 0x56;                           // Ice Keese
+        } else {
+            actor->params = KEESE_FIRE_FLY;
+            keese->collider.elements[0].info.toucher.effect = 1; // Fire
+            keese->auraType = 1;                                 // KEESE_AURA_FIRE
+            keese->onFire = true;
+            actor->naviEnemyId = 0x11; // Fire Keese
+        }
+        sTorchKeese.erase(entry);
+        return;
+    }
+    Math_ScaledStepToS(&actor->shape.rot.y, Math_Vec3f_Yaw(&actor->world.pos, &flame), 0x300);
+    Math_ScaledStepToS(&actor->shape.rot.x, Math_Vec3f_Pitch(&actor->world.pos, &flame) + 0x1554, 0x100);
+}
+
 static void OnActorUpdate(void* refActor) {
     Actor* actor = static_cast<Actor*>(refActor);
     ArenaShop::OnActorUpdate(actor);
+    if (actor->id == ACTOR_EN_FIREFLY && InArenaScene(gPlayState)) {
+        UpdateTorchKeese(actor);
+    }
     auto entry = sWaveEnemies.find(actor);
     if (entry == sWaveEnemies.end() || !entry->second.hyper) {
         return;
@@ -650,6 +726,7 @@ static void OnActorUpdate(void* refActor) {
 // actors without Actor_Kill: those enemies give no rupees.
 static void OnActorDestroy(Actor* actor) {
     ArenaShop::OnActorDestroy(actor);
+    sTorchKeese.erase(actor);
     auto entry = sWaveEnemies.find(actor);
     if (entry == sWaveEnemies.end()) {
         return;
