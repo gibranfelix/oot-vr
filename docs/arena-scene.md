@@ -5,13 +5,18 @@
 from `oot.o2r`. This document gives the result of
 [#168](https://github.com/gibranfelix/oot-vr/issues/168).
 
+**Status:** the ARENA scene of this research is the Coliseum
+([#170](https://github.com/gibranfelix/oot-vr/issues/170)). The tools and the
+parts of the scene are in
+[`port/tools/arena-scene/README.md`](../port/tools/arena-scene/README.md).
+
 | Question of #168 | Answer | Section |
 |---|---|---|
 | Can the `soh.o2r` build make a scene? | Yes, with no change to the build. | [How the build adds the files](#how-the-build-adds-the-files) |
 | Which data does a scene need? | A scene file, room files, a collision header, display lists, vertices, and textures. | [Data of a scene](#data-of-a-scene) |
-| Which tool makes the geometry? | Blender, and a new script that writes the XML files. We did not write the script. | [Tools](#tools) |
+| Which tool makes the geometry? | Blender, and a new script that writes the XML files: `port/tools/arena-scene/gltf_to_scene.py`. | [Tools](#tools) |
 | Does the scene need a scene ID and an entrance? | Yes. Use the scene ID of a debug scene. | [Scene ID and entrance](#scene-id-and-entrance) |
-| Does the scene work in VR? | The scale and the lights are not a problem. We did not test the performance on the headset. | [VR](#vr) |
+| Does the scene work in VR? | The scale and the lights are not a problem. The frame time on the headset is in the budget. | [VR](#vr) |
 
 ## How the game loads a scene
 
@@ -93,7 +98,7 @@ that exports a full scene in these formats.
 |---|---|---|
 | Fast64 for Blender, the fork of the Ship of Harkinian community | Display lists and skeletons in XML | We did not test it. We did not find documentation for a scene or a collision header. |
 | Fast64 for Blender, the main version | A scene in C for the decompilation | The game cannot read C. A converter is necessary. |
-| A new script in this repository, for example `tools/arena-scene/` | All the XML files of the scene | We did not write it. |
+| A new script in this repository: `port/tools/arena-scene/` | All the XML files of the scene | Done in #170. |
 
 We recommend the new script. Use this procedure:
 
@@ -157,16 +162,22 @@ Adult Link has a height of 68 units (`docs/architecture.md`). Thus, one meter
 is approximately 40 units in the world of adult Link. The VR layer calculates
 the world scale from the eye height of Link. A new scene does not change it.
 
+When this research started, ARENA used two scenes of the game:
+
 | ARENA scene | Radius | Radius in meters | Source |
 |---|---|---|---|
-| Phantom Ganon | Approximately 300 units | Approximately 7.5 m | `z_en_fhg.c`, comment in `Arena.cpp` |
-| Ganon | 784 units, the fire ring | Approximately 20 m | `z_boss_ganon2.c`, comment in `Arena.cpp` |
+| Phantom Ganon | Approximately 300 units | Approximately 7.5 m | `z_en_fhg.c` |
+| Ganon | 784 units, the fire ring | Approximately 20 m | `z_boss_ganon2.c` |
+
+The Coliseum has a radius of 520 units (13 m), between the two. ARENA does not
+use the two scenes of the game now.
 
 ### Lights
 
 `SetLightingSettings` sets the ambient light, two directional lights, and the
-fog. In the Ganon scene, `Arena.cpp` adds an ambient light because the fight
-is dark. A new scene can have the correct light in its data.
+fog. A new scene can have the correct light in its data. The Coliseum also
+changes its light with the waves (the sky phases in
+`port/tools/arena-scene/README.md`).
 
 ### Enemies
 
@@ -180,19 +191,16 @@ This rule is not true while the scene loads. Do not put enemies in
 
 ### Performance
 
-We did not measure the performance on the headset. A simple ARENA scene has
-fewer triangles than most scenes of the game. Measure the frame time on the
-headset with the first version of the scene.
+The Coliseum has approximately 2,800 triangles. On the headset, the frame time
+was 10.8 ms on average and 15.1 ms at the maximum, in waves 4 to 10 (the
+`[VR] Perf` log line). The budget at 72 Hz is 13.9 ms.
 
 ## Limits
 
-- No tool exports the scene. A new script must make the XML files.
-- We did not load a scene that is XML in all of its files.
 - ARENA uses the scene ID of a debug scene. The game has no free scene IDs.
 
-## Next step
+## Result
 
-Make a test scene before the design: a flat floor, four walls, and one light.
-This test shows the full chain: Blender, the script, `soh.o2r`, and the
-headset. [#170](https://github.com/gibranfelix/oot-vr/issues/170) has the
-test scene and the design.
+[#170](https://github.com/gibranfelix/oot-vr/issues/170) made a test scene, and
+then the Coliseum. The full chain works: the script, `soh.o2r`, and the
+headset.
