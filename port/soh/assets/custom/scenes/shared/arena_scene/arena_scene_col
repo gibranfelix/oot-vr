@@ -1,77 +1,557 @@
-<CollisionHeader Version="0" MinBoundsX="-480" MinBoundsY="0" MinBoundsZ="-480" MaxBoundsX="480" MaxBoundsY="160" MaxBoundsZ="480">
-	<Vertex X="-480" Y="0" Z="-480" />
-	<Vertex X="-480" Y="0" Z="-320" />
-	<Vertex X="-320" Y="0" Z="-320" />
-	<Vertex X="-320" Y="0" Z="-480" />
-	<Vertex X="-160" Y="0" Z="-320" />
-	<Vertex X="-160" Y="0" Z="-480" />
-	<Vertex X="0" Y="0" Z="-320" />
-	<Vertex X="0" Y="0" Z="-480" />
-	<Vertex X="160" Y="0" Z="-320" />
-	<Vertex X="160" Y="0" Z="-480" />
-	<Vertex X="320" Y="0" Z="-320" />
-	<Vertex X="320" Y="0" Z="-480" />
-	<Vertex X="480" Y="0" Z="-320" />
-	<Vertex X="480" Y="0" Z="-480" />
-	<Vertex X="-480" Y="0" Z="-160" />
-	<Vertex X="-320" Y="0" Z="-160" />
-	<Vertex X="-160" Y="0" Z="-160" />
-	<Vertex X="0" Y="0" Z="-160" />
-	<Vertex X="160" Y="0" Z="-160" />
-	<Vertex X="320" Y="0" Z="-160" />
-	<Vertex X="480" Y="0" Z="-160" />
-	<Vertex X="-480" Y="0" Z="0" />
-	<Vertex X="-320" Y="0" Z="0" />
-	<Vertex X="-160" Y="0" Z="0" />
+<CollisionHeader Version="0" MinBoundsX="-516" MinBoundsY="0" MinBoundsZ="-535" MaxBoundsX="516" MaxBoundsY="480" MaxBoundsZ="535">
+	<Vertex X="-32" Y="0" Z="246" />
+	<Vertex X="-39" Y="0" Z="293" />
+	<Vertex X="39" Y="0" Z="293" />
+	<Vertex X="32" Y="0" Z="246" />
+	<Vertex X="113" Y="0" Z="273" />
+	<Vertex X="95" Y="0" Z="229" />
+	<Vertex X="180" Y="0" Z="235" />
+	<Vertex X="151" Y="0" Z="197" />
+	<Vertex X="235" Y="0" Z="180" />
+	<Vertex X="197" Y="0" Z="151" />
+	<Vertex X="273" Y="0" Z="113" />
+	<Vertex X="229" Y="0" Z="95" />
+	<Vertex X="293" Y="0" Z="39" />
+	<Vertex X="246" Y="0" Z="32" />
+	<Vertex X="293" Y="0" Z="-39" />
+	<Vertex X="246" Y="0" Z="-32" />
+	<Vertex X="273" Y="0" Z="-113" />
+	<Vertex X="229" Y="0" Z="-95" />
+	<Vertex X="235" Y="0" Z="-180" />
+	<Vertex X="197" Y="0" Z="-151" />
+	<Vertex X="180" Y="0" Z="-235" />
+	<Vertex X="151" Y="0" Z="-197" />
+	<Vertex X="113" Y="0" Z="-273" />
+	<Vertex X="95" Y="0" Z="-229" />
+	<Vertex X="39" Y="0" Z="-293" />
+	<Vertex X="32" Y="0" Z="-246" />
+	<Vertex X="-39" Y="0" Z="-293" />
+	<Vertex X="-32" Y="0" Z="-246" />
+	<Vertex X="-113" Y="0" Z="-273" />
+	<Vertex X="-95" Y="0" Z="-229" />
+	<Vertex X="-180" Y="0" Z="-235" />
+	<Vertex X="-151" Y="0" Z="-197" />
+	<Vertex X="-235" Y="0" Z="-180" />
+	<Vertex X="-197" Y="0" Z="-151" />
+	<Vertex X="-273" Y="0" Z="-113" />
+	<Vertex X="-229" Y="0" Z="-95" />
+	<Vertex X="-293" Y="0" Z="-39" />
+	<Vertex X="-246" Y="0" Z="-32" />
+	<Vertex X="-293" Y="0" Z="39" />
+	<Vertex X="-246" Y="0" Z="32" />
+	<Vertex X="-273" Y="0" Z="113" />
+	<Vertex X="-229" Y="0" Z="95" />
+	<Vertex X="-235" Y="0" Z="180" />
+	<Vertex X="-197" Y="0" Z="151" />
+	<Vertex X="-180" Y="0" Z="235" />
+	<Vertex X="-151" Y="0" Z="197" />
+	<Vertex X="-113" Y="0" Z="273" />
+	<Vertex X="-95" Y="0" Z="229" />
+	<Vertex X="-45" Y="0" Z="341" />
+	<Vertex X="45" Y="0" Z="341" />
+	<Vertex X="132" Y="0" Z="318" />
+	<Vertex X="209" Y="0" Z="273" />
+	<Vertex X="273" Y="0" Z="209" />
+	<Vertex X="318" Y="0" Z="132" />
+	<Vertex X="341" Y="0" Z="45" />
+	<Vertex X="341" Y="0" Z="-45" />
+	<Vertex X="318" Y="0" Z="-132" />
+	<Vertex X="273" Y="0" Z="-209" />
+	<Vertex X="209" Y="0" Z="-273" />
+	<Vertex X="132" Y="0" Z="-318" />
+	<Vertex X="45" Y="0" Z="-341" />
+	<Vertex X="-45" Y="0" Z="-341" />
+	<Vertex X="-132" Y="0" Z="-318" />
+	<Vertex X="-209" Y="0" Z="-273" />
+	<Vertex X="-273" Y="0" Z="-209" />
+	<Vertex X="-318" Y="0" Z="-132" />
+	<Vertex X="-341" Y="0" Z="-45" />
+	<Vertex X="-341" Y="0" Z="45" />
+	<Vertex X="-318" Y="0" Z="132" />
+	<Vertex X="-273" Y="0" Z="209" />
+	<Vertex X="-209" Y="0" Z="273" />
+	<Vertex X="-132" Y="0" Z="318" />
+	<Vertex X="-51" Y="0" Z="389" />
+	<Vertex X="51" Y="0" Z="389" />
+	<Vertex X="150" Y="0" Z="362" />
+	<Vertex X="239" Y="0" Z="311" />
+	<Vertex X="311" Y="0" Z="239" />
+	<Vertex X="362" Y="0" Z="150" />
+	<Vertex X="389" Y="0" Z="51" />
+	<Vertex X="389" Y="0" Z="-51" />
+	<Vertex X="362" Y="0" Z="-150" />
+	<Vertex X="311" Y="0" Z="-239" />
+	<Vertex X="239" Y="0" Z="-311" />
+	<Vertex X="150" Y="0" Z="-362" />
+	<Vertex X="51" Y="0" Z="-389" />
+	<Vertex X="-51" Y="0" Z="-389" />
+	<Vertex X="-150" Y="0" Z="-362" />
+	<Vertex X="-239" Y="0" Z="-311" />
+	<Vertex X="-311" Y="0" Z="-239" />
+	<Vertex X="-362" Y="0" Z="-150" />
+	<Vertex X="-389" Y="0" Z="-51" />
+	<Vertex X="-389" Y="0" Z="51" />
+	<Vertex X="-362" Y="0" Z="150" />
+	<Vertex X="-311" Y="0" Z="239" />
+	<Vertex X="-239" Y="0" Z="311" />
+	<Vertex X="-150" Y="0" Z="362" />
+	<Vertex X="-57" Y="0" Z="436" />
+	<Vertex X="57" Y="0" Z="436" />
+	<Vertex X="168" Y="0" Z="407" />
+	<Vertex X="268" Y="0" Z="349" />
+	<Vertex X="349" Y="0" Z="268" />
+	<Vertex X="407" Y="0" Z="168" />
+	<Vertex X="436" Y="0" Z="57" />
+	<Vertex X="436" Y="0" Z="-57" />
+	<Vertex X="407" Y="0" Z="-168" />
+	<Vertex X="349" Y="0" Z="-268" />
+	<Vertex X="268" Y="0" Z="-349" />
+	<Vertex X="168" Y="0" Z="-407" />
+	<Vertex X="57" Y="0" Z="-436" />
+	<Vertex X="-57" Y="0" Z="-436" />
+	<Vertex X="-168" Y="0" Z="-407" />
+	<Vertex X="-268" Y="0" Z="-349" />
+	<Vertex X="-349" Y="0" Z="-268" />
+	<Vertex X="-407" Y="0" Z="-168" />
+	<Vertex X="-436" Y="0" Z="-57" />
+	<Vertex X="-436" Y="0" Z="57" />
+	<Vertex X="-407" Y="0" Z="168" />
+	<Vertex X="-349" Y="0" Z="268" />
+	<Vertex X="-268" Y="0" Z="349" />
+	<Vertex X="-168" Y="0" Z="407" />
+	<Vertex X="-63" Y="0" Z="476" />
+	<Vertex X="63" Y="0" Z="476" />
+	<Vertex X="184" Y="0" Z="443" />
+	<Vertex X="292" Y="0" Z="381" />
+	<Vertex X="381" Y="0" Z="292" />
+	<Vertex X="443" Y="0" Z="184" />
+	<Vertex X="476" Y="0" Z="63" />
+	<Vertex X="476" Y="0" Z="-63" />
+	<Vertex X="443" Y="0" Z="-184" />
+	<Vertex X="381" Y="0" Z="-292" />
+	<Vertex X="292" Y="0" Z="-381" />
+	<Vertex X="184" Y="0" Z="-443" />
+	<Vertex X="63" Y="0" Z="-476" />
+	<Vertex X="-63" Y="0" Z="-476" />
+	<Vertex X="-184" Y="0" Z="-443" />
+	<Vertex X="-292" Y="0" Z="-381" />
+	<Vertex X="-381" Y="0" Z="-292" />
+	<Vertex X="-443" Y="0" Z="-184" />
+	<Vertex X="-476" Y="0" Z="-63" />
+	<Vertex X="-476" Y="0" Z="63" />
+	<Vertex X="-443" Y="0" Z="184" />
+	<Vertex X="-381" Y="0" Z="292" />
+	<Vertex X="-292" Y="0" Z="381" />
+	<Vertex X="-184" Y="0" Z="443" />
+	<Vertex X="-68" Y="0" Z="516" />
+	<Vertex X="68" Y="0" Z="516" />
+	<Vertex X="199" Y="0" Z="480" />
+	<Vertex X="317" Y="0" Z="413" />
+	<Vertex X="413" Y="0" Z="317" />
+	<Vertex X="480" Y="0" Z="199" />
+	<Vertex X="516" Y="0" Z="68" />
+	<Vertex X="516" Y="0" Z="-68" />
+	<Vertex X="480" Y="0" Z="-199" />
+	<Vertex X="413" Y="0" Z="-317" />
+	<Vertex X="317" Y="0" Z="-413" />
+	<Vertex X="199" Y="0" Z="-480" />
+	<Vertex X="68" Y="0" Z="-516" />
+	<Vertex X="-68" Y="0" Z="-516" />
+	<Vertex X="-199" Y="0" Z="-480" />
+	<Vertex X="-317" Y="0" Z="-413" />
+	<Vertex X="-413" Y="0" Z="-317" />
+	<Vertex X="-480" Y="0" Z="-199" />
+	<Vertex X="-516" Y="0" Z="-68" />
+	<Vertex X="-516" Y="0" Z="68" />
+	<Vertex X="-480" Y="0" Z="199" />
+	<Vertex X="-413" Y="0" Z="317" />
+	<Vertex X="-317" Y="0" Z="413" />
+	<Vertex X="-199" Y="0" Z="480" />
+	<Vertex X="-9" Y="0" Z="71" />
+	<Vertex X="9" Y="0" Z="71" />
 	<Vertex X="0" Y="0" Z="0" />
-	<Vertex X="160" Y="0" Z="0" />
-	<Vertex X="320" Y="0" Z="0" />
-	<Vertex X="480" Y="0" Z="0" />
-	<Vertex X="-480" Y="0" Z="160" />
-	<Vertex X="-320" Y="0" Z="160" />
-	<Vertex X="-160" Y="0" Z="160" />
-	<Vertex X="0" Y="0" Z="160" />
-	<Vertex X="160" Y="0" Z="160" />
-	<Vertex X="320" Y="0" Z="160" />
-	<Vertex X="480" Y="0" Z="160" />
-	<Vertex X="-480" Y="0" Z="320" />
-	<Vertex X="-320" Y="0" Z="320" />
-	<Vertex X="-160" Y="0" Z="320" />
-	<Vertex X="0" Y="0" Z="320" />
-	<Vertex X="160" Y="0" Z="320" />
-	<Vertex X="320" Y="0" Z="320" />
-	<Vertex X="480" Y="0" Z="320" />
-	<Vertex X="-480" Y="0" Z="480" />
-	<Vertex X="-320" Y="0" Z="480" />
-	<Vertex X="-160" Y="0" Z="480" />
-	<Vertex X="0" Y="0" Z="480" />
-	<Vertex X="160" Y="0" Z="480" />
-	<Vertex X="320" Y="0" Z="480" />
-	<Vertex X="480" Y="0" Z="480" />
-	<Vertex X="-320" Y="160" Z="-480" />
-	<Vertex X="-480" Y="160" Z="-480" />
-	<Vertex X="-160" Y="160" Z="-480" />
-	<Vertex X="0" Y="160" Z="-480" />
-	<Vertex X="160" Y="160" Z="-480" />
-	<Vertex X="320" Y="160" Z="-480" />
-	<Vertex X="480" Y="160" Z="-480" />
-	<Vertex X="320" Y="160" Z="480" />
-	<Vertex X="480" Y="160" Z="480" />
-	<Vertex X="160" Y="160" Z="480" />
-	<Vertex X="0" Y="160" Z="480" />
-	<Vertex X="-160" Y="160" Z="480" />
-	<Vertex X="-320" Y="160" Z="480" />
-	<Vertex X="-480" Y="160" Z="480" />
-	<Vertex X="-480" Y="160" Z="320" />
-	<Vertex X="-480" Y="160" Z="160" />
-	<Vertex X="-480" Y="160" Z="0" />
-	<Vertex X="-480" Y="160" Z="-160" />
-	<Vertex X="-480" Y="160" Z="-320" />
-	<Vertex X="480" Y="160" Z="-320" />
-	<Vertex X="480" Y="160" Z="-160" />
-	<Vertex X="480" Y="160" Z="0" />
-	<Vertex X="480" Y="160" Z="160" />
-	<Vertex X="480" Y="160" Z="320" />
+	<Vertex X="28" Y="0" Z="67" />
+	<Vertex X="44" Y="0" Z="57" />
+	<Vertex X="57" Y="0" Z="44" />
+	<Vertex X="67" Y="0" Z="28" />
+	<Vertex X="71" Y="0" Z="9" />
+	<Vertex X="71" Y="0" Z="-9" />
+	<Vertex X="67" Y="0" Z="-28" />
+	<Vertex X="57" Y="0" Z="-44" />
+	<Vertex X="44" Y="0" Z="-57" />
+	<Vertex X="28" Y="0" Z="-67" />
+	<Vertex X="9" Y="0" Z="-71" />
+	<Vertex X="-9" Y="0" Z="-71" />
+	<Vertex X="-28" Y="0" Z="-67" />
+	<Vertex X="-44" Y="0" Z="-57" />
+	<Vertex X="-57" Y="0" Z="-44" />
+	<Vertex X="-67" Y="0" Z="-28" />
+	<Vertex X="-71" Y="0" Z="-9" />
+	<Vertex X="-71" Y="0" Z="9" />
+	<Vertex X="-67" Y="0" Z="28" />
+	<Vertex X="-57" Y="0" Z="44" />
+	<Vertex X="-44" Y="0" Z="57" />
+	<Vertex X="-28" Y="0" Z="67" />
+	<Vertex X="-19" Y="0" Z="143" />
+	<Vertex X="19" Y="0" Z="143" />
+	<Vertex X="55" Y="0" Z="133" />
+	<Vertex X="88" Y="0" Z="114" />
+	<Vertex X="114" Y="0" Z="88" />
+	<Vertex X="133" Y="0" Z="55" />
+	<Vertex X="143" Y="0" Z="19" />
+	<Vertex X="143" Y="0" Z="-19" />
+	<Vertex X="133" Y="0" Z="-55" />
+	<Vertex X="114" Y="0" Z="-88" />
+	<Vertex X="88" Y="0" Z="-114" />
+	<Vertex X="55" Y="0" Z="-133" />
+	<Vertex X="19" Y="0" Z="-143" />
+	<Vertex X="-19" Y="0" Z="-143" />
+	<Vertex X="-55" Y="0" Z="-133" />
+	<Vertex X="-88" Y="0" Z="-114" />
+	<Vertex X="-114" Y="0" Z="-88" />
+	<Vertex X="-133" Y="0" Z="-55" />
+	<Vertex X="-143" Y="0" Z="-19" />
+	<Vertex X="-143" Y="0" Z="19" />
+	<Vertex X="-133" Y="0" Z="55" />
+	<Vertex X="-114" Y="0" Z="88" />
+	<Vertex X="-88" Y="0" Z="114" />
+	<Vertex X="-55" Y="0" Z="133" />
+	<Vertex X="-29" Y="0" Z="222" />
+	<Vertex X="29" Y="0" Z="222" />
+	<Vertex X="86" Y="0" Z="207" />
+	<Vertex X="136" Y="0" Z="178" />
+	<Vertex X="178" Y="0" Z="136" />
+	<Vertex X="207" Y="0" Z="86" />
+	<Vertex X="222" Y="0" Z="29" />
+	<Vertex X="222" Y="0" Z="-29" />
+	<Vertex X="207" Y="0" Z="-86" />
+	<Vertex X="178" Y="0" Z="-136" />
+	<Vertex X="136" Y="0" Z="-178" />
+	<Vertex X="86" Y="0" Z="-207" />
+	<Vertex X="29" Y="0" Z="-222" />
+	<Vertex X="-29" Y="0" Z="-222" />
+	<Vertex X="-86" Y="0" Z="-207" />
+	<Vertex X="-136" Y="0" Z="-178" />
+	<Vertex X="-178" Y="0" Z="-136" />
+	<Vertex X="-207" Y="0" Z="-86" />
+	<Vertex X="-222" Y="0" Z="-29" />
+	<Vertex X="-222" Y="0" Z="29" />
+	<Vertex X="-207" Y="0" Z="86" />
+	<Vertex X="-178" Y="0" Z="136" />
+	<Vertex X="-136" Y="0" Z="178" />
+	<Vertex X="-86" Y="0" Z="207" />
+	<Vertex X="-68" Y="480" Z="516" />
+	<Vertex X="68" Y="480" Z="516" />
+	<Vertex X="199" Y="480" Z="480" />
+	<Vertex X="317" Y="480" Z="413" />
+	<Vertex X="413" Y="480" Z="317" />
+	<Vertex X="480" Y="480" Z="199" />
+	<Vertex X="516" Y="480" Z="68" />
+	<Vertex X="516" Y="480" Z="-68" />
+	<Vertex X="480" Y="480" Z="-199" />
+	<Vertex X="413" Y="480" Z="-317" />
+	<Vertex X="317" Y="480" Z="-413" />
+	<Vertex X="199" Y="480" Z="-480" />
+	<Vertex X="68" Y="480" Z="-516" />
+	<Vertex X="-68" Y="480" Z="-516" />
+	<Vertex X="-199" Y="480" Z="-480" />
+	<Vertex X="-317" Y="480" Z="-413" />
+	<Vertex X="-413" Y="480" Z="-317" />
+	<Vertex X="-480" Y="480" Z="-199" />
+	<Vertex X="-516" Y="480" Z="-68" />
+	<Vertex X="-516" Y="480" Z="68" />
+	<Vertex X="-480" Y="480" Z="199" />
+	<Vertex X="-413" Y="480" Z="317" />
+	<Vertex X="-317" Y="480" Z="413" />
+	<Vertex X="-199" Y="480" Z="480" />
+	<Vertex X="-80" Y="176" Z="470" />
+	<Vertex X="-44" Y="176" Z="474" />
+	<Vertex X="-44" Y="0" Z="474" />
+	<Vertex X="-80" Y="0" Z="470" />
+	<Vertex X="-52" Y="176" Z="530" />
+	<Vertex X="-52" Y="0" Z="530" />
+	<Vertex X="-87" Y="176" Z="525" />
+	<Vertex X="-87" Y="0" Z="525" />
+	<Vertex X="-83" Y="14" Z="465" />
+	<Vertex X="-40" Y="14" Z="471" />
+	<Vertex X="-40" Y="0" Z="471" />
+	<Vertex X="-83" Y="0" Z="465" />
+	<Vertex X="-48" Y="14" Z="534" />
+	<Vertex X="-48" Y="0" Z="534" />
+	<Vertex X="-92" Y="14" Z="529" />
+	<Vertex X="-92" Y="0" Z="529" />
+	<Vertex X="-84" Y="186" Z="464" />
+	<Vertex X="-39" Y="186" Z="470" />
+	<Vertex X="-39" Y="176" Z="470" />
+	<Vertex X="-84" Y="176" Z="464" />
+	<Vertex X="-47" Y="186" Z="535" />
+	<Vertex X="-47" Y="176" Z="535" />
+	<Vertex X="-93" Y="186" Z="529" />
+	<Vertex X="-93" Y="176" Z="529" />
+	<Vertex X="44" Y="176" Z="474" />
+	<Vertex X="80" Y="176" Z="470" />
+	<Vertex X="80" Y="0" Z="470" />
+	<Vertex X="44" Y="0" Z="474" />
+	<Vertex X="87" Y="176" Z="525" />
+	<Vertex X="87" Y="0" Z="525" />
+	<Vertex X="52" Y="176" Z="530" />
+	<Vertex X="52" Y="0" Z="530" />
+	<Vertex X="40" Y="14" Z="471" />
+	<Vertex X="83" Y="14" Z="465" />
+	<Vertex X="83" Y="0" Z="465" />
+	<Vertex X="40" Y="0" Z="471" />
+	<Vertex X="92" Y="14" Z="529" />
+	<Vertex X="92" Y="0" Z="529" />
+	<Vertex X="48" Y="14" Z="534" />
+	<Vertex X="48" Y="0" Z="534" />
+	<Vertex X="39" Y="186" Z="470" />
+	<Vertex X="84" Y="186" Z="464" />
+	<Vertex X="84" Y="176" Z="464" />
+	<Vertex X="39" Y="176" Z="470" />
+	<Vertex X="93" Y="186" Z="529" />
+	<Vertex X="93" Y="176" Z="529" />
+	<Vertex X="47" Y="186" Z="535" />
+	<Vertex X="47" Y="176" Z="535" />
+	<Vertex X="367" Y="176" Z="304" />
+	<Vertex X="389" Y="176" Z="275" />
+	<Vertex X="389" Y="0" Z="275" />
+	<Vertex X="367" Y="0" Z="304" />
+	<Vertex X="433" Y="176" Z="310" />
+	<Vertex X="433" Y="0" Z="310" />
+	<Vertex X="411" Y="176" Z="338" />
+	<Vertex X="411" Y="0" Z="338" />
+	<Vertex X="361" Y="14" Z="305" />
+	<Vertex X="388" Y="14" Z="270" />
+	<Vertex X="388" Y="0" Z="270" />
+	<Vertex X="361" Y="0" Z="305" />
+	<Vertex X="439" Y="14" Z="309" />
+	<Vertex X="439" Y="0" Z="309" />
+	<Vertex X="412" Y="14" Z="344" />
+	<Vertex X="412" Y="0" Z="344" />
+	<Vertex X="360" Y="186" Z="305" />
+	<Vertex X="388" Y="186" Z="269" />
+	<Vertex X="388" Y="176" Z="269" />
+	<Vertex X="360" Y="176" Z="305" />
+	<Vertex X="440" Y="186" Z="309" />
+	<Vertex X="440" Y="176" Z="309" />
+	<Vertex X="412" Y="186" Z="345" />
+	<Vertex X="412" Y="176" Z="345" />
+	<Vertex X="433" Y="176" Z="199" />
+	<Vertex X="447" Y="176" Z="166" />
+	<Vertex X="447" Y="0" Z="166" />
+	<Vertex X="433" Y="0" Z="199" />
+	<Vertex X="498" Y="176" Z="187" />
+	<Vertex X="498" Y="0" Z="187" />
+	<Vertex X="485" Y="176" Z="220" />
+	<Vertex X="485" Y="0" Z="220" />
+	<Vertex X="428" Y="14" Z="201" />
+	<Vertex X="444" Y="14" Z="160" />
+	<Vertex X="444" Y="0" Z="160" />
+	<Vertex X="428" Y="0" Z="201" />
+	<Vertex X="504" Y="14" Z="185" />
+	<Vertex X="504" Y="0" Z="185" />
+	<Vertex X="487" Y="14" Z="225" />
+	<Vertex X="487" Y="0" Z="225" />
+	<Vertex X="427" Y="186" Z="201" />
+	<Vertex X="444" Y="186" Z="159" />
+	<Vertex X="444" Y="176" Z="159" />
+	<Vertex X="427" Y="176" Z="201" />
+	<Vertex X="505" Y="186" Z="184" />
+	<Vertex X="505" Y="176" Z="184" />
+	<Vertex X="487" Y="186" Z="226" />
+	<Vertex X="487" Y="176" Z="226" />
+	<Vertex X="447" Y="176" Z="-166" />
+	<Vertex X="433" Y="176" Z="-199" />
+	<Vertex X="433" Y="0" Z="-199" />
+	<Vertex X="447" Y="0" Z="-166" />
+	<Vertex X="485" Y="176" Z="-220" />
+	<Vertex X="485" Y="0" Z="-220" />
+	<Vertex X="498" Y="176" Z="-187" />
+	<Vertex X="498" Y="0" Z="-187" />
+	<Vertex X="444" Y="14" Z="-160" />
+	<Vertex X="428" Y="14" Z="-201" />
+	<Vertex X="428" Y="0" Z="-201" />
+	<Vertex X="444" Y="0" Z="-160" />
+	<Vertex X="487" Y="14" Z="-225" />
+	<Vertex X="487" Y="0" Z="-225" />
+	<Vertex X="504" Y="14" Z="-185" />
+	<Vertex X="504" Y="0" Z="-185" />
+	<Vertex X="444" Y="186" Z="-159" />
+	<Vertex X="427" Y="186" Z="-201" />
+	<Vertex X="427" Y="176" Z="-201" />
+	<Vertex X="444" Y="176" Z="-159" />
+	<Vertex X="487" Y="186" Z="-226" />
+	<Vertex X="487" Y="176" Z="-226" />
+	<Vertex X="505" Y="186" Z="-184" />
+	<Vertex X="505" Y="176" Z="-184" />
+	<Vertex X="389" Y="176" Z="-275" />
+	<Vertex X="367" Y="176" Z="-304" />
+	<Vertex X="367" Y="0" Z="-304" />
+	<Vertex X="389" Y="0" Z="-275" />
+	<Vertex X="411" Y="176" Z="-338" />
+	<Vertex X="411" Y="0" Z="-338" />
+	<Vertex X="433" Y="176" Z="-310" />
+	<Vertex X="433" Y="0" Z="-310" />
+	<Vertex X="388" Y="14" Z="-270" />
+	<Vertex X="361" Y="14" Z="-305" />
+	<Vertex X="361" Y="0" Z="-305" />
+	<Vertex X="388" Y="0" Z="-270" />
+	<Vertex X="412" Y="14" Z="-344" />
+	<Vertex X="412" Y="0" Z="-344" />
+	<Vertex X="439" Y="14" Z="-309" />
+	<Vertex X="439" Y="0" Z="-309" />
+	<Vertex X="388" Y="186" Z="-269" />
+	<Vertex X="360" Y="186" Z="-305" />
+	<Vertex X="360" Y="176" Z="-305" />
+	<Vertex X="388" Y="176" Z="-269" />
+	<Vertex X="412" Y="186" Z="-345" />
+	<Vertex X="412" Y="176" Z="-345" />
+	<Vertex X="440" Y="186" Z="-309" />
+	<Vertex X="440" Y="176" Z="-309" />
+	<Vertex X="80" Y="176" Z="-470" />
+	<Vertex X="44" Y="176" Z="-474" />
+	<Vertex X="44" Y="0" Z="-474" />
+	<Vertex X="80" Y="0" Z="-470" />
+	<Vertex X="52" Y="176" Z="-530" />
+	<Vertex X="52" Y="0" Z="-530" />
+	<Vertex X="87" Y="176" Z="-525" />
+	<Vertex X="87" Y="0" Z="-525" />
+	<Vertex X="83" Y="14" Z="-465" />
+	<Vertex X="40" Y="14" Z="-471" />
+	<Vertex X="40" Y="0" Z="-471" />
+	<Vertex X="83" Y="0" Z="-465" />
+	<Vertex X="48" Y="14" Z="-534" />
+	<Vertex X="48" Y="0" Z="-534" />
+	<Vertex X="92" Y="14" Z="-529" />
+	<Vertex X="92" Y="0" Z="-529" />
+	<Vertex X="84" Y="186" Z="-464" />
+	<Vertex X="39" Y="186" Z="-470" />
+	<Vertex X="39" Y="176" Z="-470" />
+	<Vertex X="84" Y="176" Z="-464" />
+	<Vertex X="47" Y="186" Z="-535" />
+	<Vertex X="47" Y="176" Z="-535" />
+	<Vertex X="93" Y="186" Z="-529" />
+	<Vertex X="93" Y="176" Z="-529" />
+	<Vertex X="-44" Y="176" Z="-474" />
+	<Vertex X="-80" Y="176" Z="-470" />
+	<Vertex X="-80" Y="0" Z="-470" />
+	<Vertex X="-44" Y="0" Z="-474" />
+	<Vertex X="-87" Y="176" Z="-525" />
+	<Vertex X="-87" Y="0" Z="-525" />
+	<Vertex X="-52" Y="176" Z="-530" />
+	<Vertex X="-52" Y="0" Z="-530" />
+	<Vertex X="-40" Y="14" Z="-471" />
+	<Vertex X="-83" Y="14" Z="-465" />
+	<Vertex X="-83" Y="0" Z="-465" />
+	<Vertex X="-40" Y="0" Z="-471" />
+	<Vertex X="-92" Y="14" Z="-529" />
+	<Vertex X="-92" Y="0" Z="-529" />
+	<Vertex X="-48" Y="14" Z="-534" />
+	<Vertex X="-48" Y="0" Z="-534" />
+	<Vertex X="-39" Y="186" Z="-470" />
+	<Vertex X="-84" Y="186" Z="-464" />
+	<Vertex X="-84" Y="176" Z="-464" />
+	<Vertex X="-39" Y="176" Z="-470" />
+	<Vertex X="-93" Y="186" Z="-529" />
+	<Vertex X="-93" Y="176" Z="-529" />
+	<Vertex X="-47" Y="186" Z="-535" />
+	<Vertex X="-47" Y="176" Z="-535" />
+	<Vertex X="-367" Y="176" Z="-304" />
+	<Vertex X="-389" Y="176" Z="-275" />
+	<Vertex X="-389" Y="0" Z="-275" />
+	<Vertex X="-367" Y="0" Z="-304" />
+	<Vertex X="-433" Y="176" Z="-310" />
+	<Vertex X="-433" Y="0" Z="-310" />
+	<Vertex X="-411" Y="176" Z="-338" />
+	<Vertex X="-411" Y="0" Z="-338" />
+	<Vertex X="-361" Y="14" Z="-305" />
+	<Vertex X="-388" Y="14" Z="-270" />
+	<Vertex X="-388" Y="0" Z="-270" />
+	<Vertex X="-361" Y="0" Z="-305" />
+	<Vertex X="-439" Y="14" Z="-309" />
+	<Vertex X="-439" Y="0" Z="-309" />
+	<Vertex X="-412" Y="14" Z="-344" />
+	<Vertex X="-412" Y="0" Z="-344" />
+	<Vertex X="-360" Y="186" Z="-305" />
+	<Vertex X="-388" Y="186" Z="-269" />
+	<Vertex X="-388" Y="176" Z="-269" />
+	<Vertex X="-360" Y="176" Z="-305" />
+	<Vertex X="-440" Y="186" Z="-309" />
+	<Vertex X="-440" Y="176" Z="-309" />
+	<Vertex X="-412" Y="186" Z="-345" />
+	<Vertex X="-412" Y="176" Z="-345" />
+	<Vertex X="-433" Y="176" Z="-199" />
+	<Vertex X="-447" Y="176" Z="-166" />
+	<Vertex X="-447" Y="0" Z="-166" />
+	<Vertex X="-433" Y="0" Z="-199" />
+	<Vertex X="-498" Y="176" Z="-187" />
+	<Vertex X="-498" Y="0" Z="-187" />
+	<Vertex X="-485" Y="176" Z="-220" />
+	<Vertex X="-485" Y="0" Z="-220" />
+	<Vertex X="-428" Y="14" Z="-201" />
+	<Vertex X="-444" Y="14" Z="-160" />
+	<Vertex X="-444" Y="0" Z="-160" />
+	<Vertex X="-428" Y="0" Z="-201" />
+	<Vertex X="-504" Y="14" Z="-185" />
+	<Vertex X="-504" Y="0" Z="-185" />
+	<Vertex X="-487" Y="14" Z="-225" />
+	<Vertex X="-487" Y="0" Z="-225" />
+	<Vertex X="-427" Y="186" Z="-201" />
+	<Vertex X="-444" Y="186" Z="-159" />
+	<Vertex X="-444" Y="176" Z="-159" />
+	<Vertex X="-427" Y="176" Z="-201" />
+	<Vertex X="-505" Y="186" Z="-184" />
+	<Vertex X="-505" Y="176" Z="-184" />
+	<Vertex X="-487" Y="186" Z="-226" />
+	<Vertex X="-487" Y="176" Z="-226" />
+	<Vertex X="-447" Y="176" Z="166" />
+	<Vertex X="-433" Y="176" Z="199" />
+	<Vertex X="-433" Y="0" Z="199" />
+	<Vertex X="-447" Y="0" Z="166" />
+	<Vertex X="-485" Y="176" Z="220" />
+	<Vertex X="-485" Y="0" Z="220" />
+	<Vertex X="-498" Y="176" Z="187" />
+	<Vertex X="-498" Y="0" Z="187" />
+	<Vertex X="-444" Y="14" Z="160" />
+	<Vertex X="-428" Y="14" Z="201" />
+	<Vertex X="-428" Y="0" Z="201" />
+	<Vertex X="-444" Y="0" Z="160" />
+	<Vertex X="-487" Y="14" Z="225" />
+	<Vertex X="-487" Y="0" Z="225" />
+	<Vertex X="-504" Y="14" Z="185" />
+	<Vertex X="-504" Y="0" Z="185" />
+	<Vertex X="-444" Y="186" Z="159" />
+	<Vertex X="-427" Y="186" Z="201" />
+	<Vertex X="-427" Y="176" Z="201" />
+	<Vertex X="-444" Y="176" Z="159" />
+	<Vertex X="-487" Y="186" Z="226" />
+	<Vertex X="-487" Y="176" Z="226" />
+	<Vertex X="-505" Y="186" Z="184" />
+	<Vertex X="-505" Y="176" Z="184" />
+	<Vertex X="-389" Y="176" Z="275" />
+	<Vertex X="-367" Y="176" Z="304" />
+	<Vertex X="-367" Y="0" Z="304" />
+	<Vertex X="-389" Y="0" Z="275" />
+	<Vertex X="-411" Y="176" Z="338" />
+	<Vertex X="-411" Y="0" Z="338" />
+	<Vertex X="-433" Y="176" Z="310" />
+	<Vertex X="-433" Y="0" Z="310" />
+	<Vertex X="-388" Y="14" Z="270" />
+	<Vertex X="-361" Y="14" Z="305" />
+	<Vertex X="-361" Y="0" Z="305" />
+	<Vertex X="-388" Y="0" Z="270" />
+	<Vertex X="-412" Y="14" Z="344" />
+	<Vertex X="-412" Y="0" Z="344" />
+	<Vertex X="-439" Y="14" Z="309" />
+	<Vertex X="-439" Y="0" Z="309" />
+	<Vertex X="-388" Y="186" Z="269" />
+	<Vertex X="-360" Y="186" Z="305" />
+	<Vertex X="-360" Y="176" Z="305" />
+	<Vertex X="-388" Y="176" Z="269" />
+	<Vertex X="-412" Y="186" Z="345" />
+	<Vertex X="-412" Y="176" Z="345" />
+	<Vertex X="-440" Y="186" Z="309" />
+	<Vertex X="-440" Y="176" Z="309" />
 	<Polygon Type="0" VertexA="0" VertexB="1" VertexC="2" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
 	<Polygon Type="0" VertexA="0" VertexB="2" VertexC="3" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
 	<Polygon Type="0" VertexA="3" VertexB="2" VertexC="4" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
@@ -84,114 +564,786 @@
 	<Polygon Type="0" VertexA="9" VertexB="10" VertexC="11" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
 	<Polygon Type="0" VertexA="11" VertexB="10" VertexC="12" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
 	<Polygon Type="0" VertexA="11" VertexB="12" VertexC="13" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="1" VertexB="14" VertexC="15" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="1" VertexB="15" VertexC="2" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="2" VertexB="15" VertexC="16" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="2" VertexB="16" VertexC="4" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="4" VertexB="16" VertexC="17" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="4" VertexB="17" VertexC="6" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="6" VertexB="17" VertexC="18" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="6" VertexB="18" VertexC="8" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="8" VertexB="18" VertexC="19" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="8" VertexB="19" VertexC="10" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="10" VertexB="19" VertexC="20" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="10" VertexB="20" VertexC="12" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="14" VertexB="21" VertexC="22" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="14" VertexB="22" VertexC="15" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="15" VertexB="22" VertexC="23" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="15" VertexB="23" VertexC="16" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="16" VertexB="23" VertexC="24" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="16" VertexB="24" VertexC="17" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="17" VertexB="24" VertexC="25" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="17" VertexB="25" VertexC="18" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="18" VertexB="25" VertexC="26" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="18" VertexB="26" VertexC="19" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="19" VertexB="26" VertexC="27" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="19" VertexB="27" VertexC="20" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="21" VertexB="28" VertexC="29" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="21" VertexB="29" VertexC="22" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="22" VertexB="29" VertexC="30" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="22" VertexB="30" VertexC="23" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="23" VertexB="30" VertexC="31" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="23" VertexB="31" VertexC="24" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="24" VertexB="31" VertexC="32" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="24" VertexB="32" VertexC="25" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="25" VertexB="32" VertexC="33" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="25" VertexB="33" VertexC="26" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="26" VertexB="33" VertexC="34" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="26" VertexB="34" VertexC="27" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="28" VertexB="35" VertexC="36" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="28" VertexB="36" VertexC="29" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="29" VertexB="36" VertexC="37" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="29" VertexB="37" VertexC="30" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="30" VertexB="37" VertexC="38" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="30" VertexB="38" VertexC="31" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="31" VertexB="38" VertexC="39" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="31" VertexB="39" VertexC="32" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="32" VertexB="39" VertexC="40" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="32" VertexB="40" VertexC="33" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="33" VertexB="40" VertexC="41" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="33" VertexB="41" VertexC="34" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="35" VertexB="42" VertexC="43" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="35" VertexB="43" VertexC="36" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="36" VertexB="43" VertexC="44" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="36" VertexB="44" VertexC="37" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="37" VertexB="44" VertexC="45" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="37" VertexB="45" VertexC="38" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="38" VertexB="45" VertexC="46" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="38" VertexB="46" VertexC="39" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="39" VertexB="46" VertexC="47" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="39" VertexB="47" VertexC="40" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="40" VertexB="47" VertexC="48" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="40" VertexB="48" VertexC="41" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
-	<Polygon Type="0" VertexA="0" VertexB="3" VertexC="49" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="0" VertexB="49" VertexC="50" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="3" VertexB="5" VertexC="51" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="3" VertexB="51" VertexC="49" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="5" VertexB="7" VertexC="52" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="5" VertexB="52" VertexC="51" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="7" VertexB="9" VertexC="53" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="7" VertexB="53" VertexC="52" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="9" VertexB="11" VertexC="54" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="9" VertexB="54" VertexC="53" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="11" VertexB="13" VertexC="55" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="11" VertexB="55" VertexC="54" NormalX="0" NormalY="0" NormalZ="32767" Dist="480" />
-	<Polygon Type="0" VertexA="48" VertexB="47" VertexC="56" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="48" VertexB="56" VertexC="57" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="47" VertexB="46" VertexC="58" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="47" VertexB="58" VertexC="56" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="46" VertexB="45" VertexC="59" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="46" VertexB="59" VertexC="58" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="45" VertexB="44" VertexC="60" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="45" VertexB="60" VertexC="59" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="44" VertexB="43" VertexC="61" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="44" VertexB="61" VertexC="60" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="43" VertexB="42" VertexC="62" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="43" VertexB="62" VertexC="61" NormalX="0" NormalY="0" NormalZ="-32767" Dist="480" />
-	<Polygon Type="0" VertexA="42" VertexB="35" VertexC="63" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="42" VertexB="63" VertexC="62" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="35" VertexB="28" VertexC="64" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="35" VertexB="64" VertexC="63" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="28" VertexB="21" VertexC="65" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="28" VertexB="65" VertexC="64" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="21" VertexB="14" VertexC="66" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="21" VertexB="66" VertexC="65" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="14" VertexB="1" VertexC="67" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="14" VertexB="67" VertexC="66" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="1" VertexB="0" VertexC="50" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="1" VertexB="50" VertexC="67" NormalX="32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="13" VertexB="12" VertexC="68" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="13" VertexB="68" VertexC="55" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="12" VertexB="20" VertexC="69" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="12" VertexB="69" VertexC="68" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="20" VertexB="27" VertexC="70" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="20" VertexB="70" VertexC="69" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="27" VertexB="34" VertexC="71" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="27" VertexB="71" VertexC="70" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="34" VertexB="41" VertexC="72" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="34" VertexB="72" VertexC="71" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="41" VertexB="48" VertexC="57" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
-	<Polygon Type="0" VertexA="41" VertexB="57" VertexC="72" NormalX="-32767" NormalY="0" NormalZ="0" Dist="480" />
+	<Polygon Type="0" VertexA="13" VertexB="12" VertexC="14" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="13" VertexB="14" VertexC="15" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="15" VertexB="14" VertexC="16" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="15" VertexB="16" VertexC="17" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="17" VertexB="16" VertexC="18" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="17" VertexB="18" VertexC="19" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="19" VertexB="18" VertexC="20" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="19" VertexB="20" VertexC="21" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="21" VertexB="20" VertexC="22" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="21" VertexB="22" VertexC="23" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="23" VertexB="22" VertexC="24" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="23" VertexB="24" VertexC="25" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="25" VertexB="24" VertexC="26" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="25" VertexB="26" VertexC="27" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="27" VertexB="26" VertexC="28" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="27" VertexB="28" VertexC="29" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="29" VertexB="28" VertexC="30" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="29" VertexB="30" VertexC="31" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="31" VertexB="30" VertexC="32" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="31" VertexB="32" VertexC="33" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="33" VertexB="32" VertexC="34" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="33" VertexB="34" VertexC="35" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="35" VertexB="34" VertexC="36" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="35" VertexB="36" VertexC="37" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="37" VertexB="36" VertexC="38" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="37" VertexB="38" VertexC="39" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="39" VertexB="38" VertexC="40" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="39" VertexB="40" VertexC="41" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="41" VertexB="40" VertexC="42" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="41" VertexB="42" VertexC="43" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="43" VertexB="42" VertexC="44" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="43" VertexB="44" VertexC="45" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="45" VertexB="44" VertexC="46" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="45" VertexB="46" VertexC="47" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="47" VertexB="46" VertexC="1" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="47" VertexB="1" VertexC="0" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="1" VertexB="48" VertexC="49" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="1" VertexB="49" VertexC="2" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="2" VertexB="49" VertexC="50" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="2" VertexB="50" VertexC="4" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="4" VertexB="50" VertexC="51" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="4" VertexB="51" VertexC="6" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="6" VertexB="51" VertexC="52" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="6" VertexB="52" VertexC="8" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="8" VertexB="52" VertexC="53" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="8" VertexB="53" VertexC="10" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="10" VertexB="53" VertexC="54" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="10" VertexB="54" VertexC="12" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="12" VertexB="54" VertexC="55" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="12" VertexB="55" VertexC="14" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="14" VertexB="55" VertexC="56" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="14" VertexB="56" VertexC="16" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="16" VertexB="56" VertexC="57" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="16" VertexB="57" VertexC="18" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="18" VertexB="57" VertexC="58" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="18" VertexB="58" VertexC="20" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="20" VertexB="58" VertexC="59" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="20" VertexB="59" VertexC="22" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="22" VertexB="59" VertexC="60" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="22" VertexB="60" VertexC="24" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="24" VertexB="60" VertexC="61" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="24" VertexB="61" VertexC="26" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="26" VertexB="61" VertexC="62" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="26" VertexB="62" VertexC="28" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="28" VertexB="62" VertexC="63" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="28" VertexB="63" VertexC="30" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="30" VertexB="63" VertexC="64" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="30" VertexB="64" VertexC="32" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="32" VertexB="64" VertexC="65" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="32" VertexB="65" VertexC="34" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="34" VertexB="65" VertexC="66" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="34" VertexB="66" VertexC="36" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="36" VertexB="66" VertexC="67" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="36" VertexB="67" VertexC="38" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="38" VertexB="67" VertexC="68" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="38" VertexB="68" VertexC="40" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="40" VertexB="68" VertexC="69" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="40" VertexB="69" VertexC="42" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="42" VertexB="69" VertexC="70" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="42" VertexB="70" VertexC="44" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="44" VertexB="70" VertexC="71" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="44" VertexB="71" VertexC="46" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="46" VertexB="71" VertexC="48" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="46" VertexB="48" VertexC="1" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="48" VertexB="72" VertexC="73" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="48" VertexB="73" VertexC="49" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="49" VertexB="73" VertexC="74" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="49" VertexB="74" VertexC="50" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="50" VertexB="74" VertexC="75" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="50" VertexB="75" VertexC="51" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="51" VertexB="75" VertexC="76" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="51" VertexB="76" VertexC="52" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="52" VertexB="76" VertexC="77" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="52" VertexB="77" VertexC="53" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="53" VertexB="77" VertexC="78" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="53" VertexB="78" VertexC="54" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="54" VertexB="78" VertexC="79" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="54" VertexB="79" VertexC="55" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="55" VertexB="79" VertexC="80" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="55" VertexB="80" VertexC="56" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="56" VertexB="80" VertexC="81" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="56" VertexB="81" VertexC="57" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="57" VertexB="81" VertexC="82" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="57" VertexB="82" VertexC="58" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="58" VertexB="82" VertexC="83" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="58" VertexB="83" VertexC="59" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="59" VertexB="83" VertexC="84" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="59" VertexB="84" VertexC="60" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="60" VertexB="84" VertexC="85" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="60" VertexB="85" VertexC="61" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="61" VertexB="85" VertexC="86" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="61" VertexB="86" VertexC="62" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="62" VertexB="86" VertexC="87" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="62" VertexB="87" VertexC="63" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="63" VertexB="87" VertexC="88" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="63" VertexB="88" VertexC="64" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="64" VertexB="88" VertexC="89" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="64" VertexB="89" VertexC="65" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="65" VertexB="89" VertexC="90" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="65" VertexB="90" VertexC="66" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="66" VertexB="90" VertexC="91" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="66" VertexB="91" VertexC="67" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="67" VertexB="91" VertexC="92" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="67" VertexB="92" VertexC="68" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="68" VertexB="92" VertexC="93" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="68" VertexB="93" VertexC="69" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="69" VertexB="93" VertexC="94" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="69" VertexB="94" VertexC="70" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="70" VertexB="94" VertexC="95" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="70" VertexB="95" VertexC="71" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="71" VertexB="95" VertexC="72" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="71" VertexB="72" VertexC="48" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="72" VertexB="96" VertexC="97" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="72" VertexB="97" VertexC="73" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="73" VertexB="97" VertexC="98" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="73" VertexB="98" VertexC="74" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="74" VertexB="98" VertexC="99" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="74" VertexB="99" VertexC="75" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="75" VertexB="99" VertexC="100" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="75" VertexB="100" VertexC="76" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="76" VertexB="100" VertexC="101" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="76" VertexB="101" VertexC="77" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="77" VertexB="101" VertexC="102" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="77" VertexB="102" VertexC="78" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="78" VertexB="102" VertexC="103" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="78" VertexB="103" VertexC="79" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="79" VertexB="103" VertexC="104" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="79" VertexB="104" VertexC="80" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="80" VertexB="104" VertexC="105" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="80" VertexB="105" VertexC="81" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="81" VertexB="105" VertexC="106" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="81" VertexB="106" VertexC="82" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="82" VertexB="106" VertexC="107" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="82" VertexB="107" VertexC="83" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="83" VertexB="107" VertexC="108" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="83" VertexB="108" VertexC="84" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="84" VertexB="108" VertexC="109" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="84" VertexB="109" VertexC="85" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="85" VertexB="109" VertexC="110" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="85" VertexB="110" VertexC="86" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="86" VertexB="110" VertexC="111" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="86" VertexB="111" VertexC="87" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="87" VertexB="111" VertexC="112" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="87" VertexB="112" VertexC="88" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="88" VertexB="112" VertexC="113" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="88" VertexB="113" VertexC="89" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="89" VertexB="113" VertexC="114" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="89" VertexB="114" VertexC="90" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="90" VertexB="114" VertexC="115" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="90" VertexB="115" VertexC="91" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="91" VertexB="115" VertexC="116" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="91" VertexB="116" VertexC="92" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="92" VertexB="116" VertexC="117" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="92" VertexB="117" VertexC="93" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="93" VertexB="117" VertexC="118" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="93" VertexB="118" VertexC="94" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="94" VertexB="118" VertexC="119" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="94" VertexB="119" VertexC="95" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="95" VertexB="119" VertexC="96" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="95" VertexB="96" VertexC="72" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="96" VertexB="120" VertexC="121" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="96" VertexB="121" VertexC="97" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="97" VertexB="121" VertexC="122" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="97" VertexB="122" VertexC="98" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="98" VertexB="122" VertexC="123" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="98" VertexB="123" VertexC="99" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="99" VertexB="123" VertexC="124" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="99" VertexB="124" VertexC="100" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="100" VertexB="124" VertexC="125" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="100" VertexB="125" VertexC="101" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="101" VertexB="125" VertexC="126" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="101" VertexB="126" VertexC="102" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="102" VertexB="126" VertexC="127" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="102" VertexB="127" VertexC="103" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="103" VertexB="127" VertexC="128" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="103" VertexB="128" VertexC="104" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="104" VertexB="128" VertexC="129" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="104" VertexB="129" VertexC="105" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="105" VertexB="129" VertexC="130" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="105" VertexB="130" VertexC="106" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="106" VertexB="130" VertexC="131" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="106" VertexB="131" VertexC="107" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="107" VertexB="131" VertexC="132" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="107" VertexB="132" VertexC="108" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="108" VertexB="132" VertexC="133" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="108" VertexB="133" VertexC="109" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="109" VertexB="133" VertexC="134" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="109" VertexB="134" VertexC="110" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="110" VertexB="134" VertexC="135" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="110" VertexB="135" VertexC="111" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="111" VertexB="135" VertexC="136" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="111" VertexB="136" VertexC="112" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="112" VertexB="136" VertexC="137" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="112" VertexB="137" VertexC="113" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="113" VertexB="137" VertexC="138" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="113" VertexB="138" VertexC="114" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="114" VertexB="138" VertexC="139" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="114" VertexB="139" VertexC="115" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="115" VertexB="139" VertexC="140" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="115" VertexB="140" VertexC="116" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="116" VertexB="140" VertexC="141" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="116" VertexB="141" VertexC="117" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="117" VertexB="141" VertexC="142" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="117" VertexB="142" VertexC="118" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="118" VertexB="142" VertexC="143" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="118" VertexB="143" VertexC="119" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="119" VertexB="143" VertexC="120" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="119" VertexB="120" VertexC="96" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="120" VertexB="144" VertexC="145" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="120" VertexB="145" VertexC="121" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="121" VertexB="145" VertexC="146" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="121" VertexB="146" VertexC="122" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="122" VertexB="146" VertexC="147" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="122" VertexB="147" VertexC="123" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="123" VertexB="147" VertexC="148" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="123" VertexB="148" VertexC="124" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="124" VertexB="148" VertexC="149" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="124" VertexB="149" VertexC="125" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="125" VertexB="149" VertexC="150" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="125" VertexB="150" VertexC="126" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="126" VertexB="150" VertexC="151" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="126" VertexB="151" VertexC="127" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="127" VertexB="151" VertexC="152" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="127" VertexB="152" VertexC="128" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="128" VertexB="152" VertexC="153" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="128" VertexB="153" VertexC="129" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="129" VertexB="153" VertexC="154" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="129" VertexB="154" VertexC="130" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="130" VertexB="154" VertexC="155" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="130" VertexB="155" VertexC="131" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="131" VertexB="155" VertexC="156" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="131" VertexB="156" VertexC="132" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="132" VertexB="156" VertexC="157" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="132" VertexB="157" VertexC="133" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="133" VertexB="157" VertexC="158" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="133" VertexB="158" VertexC="134" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="134" VertexB="158" VertexC="159" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="134" VertexB="159" VertexC="135" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="135" VertexB="159" VertexC="160" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="135" VertexB="160" VertexC="136" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="136" VertexB="160" VertexC="161" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="136" VertexB="161" VertexC="137" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="137" VertexB="161" VertexC="162" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="137" VertexB="162" VertexC="138" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="138" VertexB="162" VertexC="163" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="138" VertexB="163" VertexC="139" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="139" VertexB="163" VertexC="164" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="139" VertexB="164" VertexC="140" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="140" VertexB="164" VertexC="165" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="140" VertexB="165" VertexC="141" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="141" VertexB="165" VertexC="166" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="141" VertexB="166" VertexC="142" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="142" VertexB="166" VertexC="167" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="142" VertexB="167" VertexC="143" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="143" VertexB="167" VertexC="144" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="143" VertexB="144" VertexC="120" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="168" VertexB="169" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="169" VertexB="171" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="171" VertexB="172" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="172" VertexB="173" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="173" VertexB="174" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="174" VertexB="175" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="175" VertexB="176" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="176" VertexB="177" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="177" VertexB="178" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="178" VertexB="179" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="179" VertexB="180" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="180" VertexB="181" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="181" VertexB="182" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="182" VertexB="183" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="183" VertexB="184" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="184" VertexB="185" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="185" VertexB="186" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="186" VertexB="187" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="187" VertexB="188" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="188" VertexB="189" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="189" VertexB="190" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="190" VertexB="191" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="191" VertexB="192" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="192" VertexB="168" VertexC="170" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="168" VertexB="193" VertexC="194" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="168" VertexB="194" VertexC="169" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="169" VertexB="194" VertexC="195" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="169" VertexB="195" VertexC="171" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="171" VertexB="195" VertexC="196" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="171" VertexB="196" VertexC="172" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="172" VertexB="196" VertexC="197" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="172" VertexB="197" VertexC="173" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="173" VertexB="197" VertexC="198" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="173" VertexB="198" VertexC="174" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="174" VertexB="198" VertexC="199" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="174" VertexB="199" VertexC="175" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="175" VertexB="199" VertexC="200" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="175" VertexB="200" VertexC="176" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="176" VertexB="200" VertexC="201" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="176" VertexB="201" VertexC="177" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="177" VertexB="201" VertexC="202" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="177" VertexB="202" VertexC="178" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="178" VertexB="202" VertexC="203" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="178" VertexB="203" VertexC="179" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="179" VertexB="203" VertexC="204" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="179" VertexB="204" VertexC="180" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="180" VertexB="204" VertexC="205" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="180" VertexB="205" VertexC="181" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="181" VertexB="205" VertexC="206" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="181" VertexB="206" VertexC="182" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="182" VertexB="206" VertexC="207" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="182" VertexB="207" VertexC="183" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="183" VertexB="207" VertexC="208" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="183" VertexB="208" VertexC="184" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="184" VertexB="208" VertexC="209" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="184" VertexB="209" VertexC="185" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="185" VertexB="209" VertexC="210" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="185" VertexB="210" VertexC="186" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="186" VertexB="210" VertexC="211" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="186" VertexB="211" VertexC="187" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="187" VertexB="211" VertexC="212" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="187" VertexB="212" VertexC="188" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="188" VertexB="212" VertexC="213" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="188" VertexB="213" VertexC="189" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="189" VertexB="213" VertexC="214" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="189" VertexB="214" VertexC="190" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="190" VertexB="214" VertexC="215" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="190" VertexB="215" VertexC="191" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="191" VertexB="215" VertexC="216" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="191" VertexB="216" VertexC="192" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="192" VertexB="216" VertexC="193" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="192" VertexB="193" VertexC="168" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="193" VertexB="217" VertexC="218" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="193" VertexB="218" VertexC="194" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="194" VertexB="218" VertexC="219" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="194" VertexB="219" VertexC="195" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="195" VertexB="219" VertexC="220" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="195" VertexB="220" VertexC="196" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="196" VertexB="220" VertexC="221" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="196" VertexB="221" VertexC="197" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="197" VertexB="221" VertexC="222" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="197" VertexB="222" VertexC="198" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="198" VertexB="222" VertexC="223" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="198" VertexB="223" VertexC="199" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="199" VertexB="223" VertexC="224" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="199" VertexB="224" VertexC="200" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="200" VertexB="224" VertexC="225" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="200" VertexB="225" VertexC="201" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="201" VertexB="225" VertexC="226" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="201" VertexB="226" VertexC="202" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="202" VertexB="226" VertexC="227" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="202" VertexB="227" VertexC="203" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="203" VertexB="227" VertexC="228" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="203" VertexB="228" VertexC="204" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="204" VertexB="228" VertexC="229" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="204" VertexB="229" VertexC="205" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="205" VertexB="229" VertexC="230" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="205" VertexB="230" VertexC="206" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="206" VertexB="230" VertexC="231" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="206" VertexB="231" VertexC="207" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="207" VertexB="231" VertexC="232" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="207" VertexB="232" VertexC="208" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="208" VertexB="232" VertexC="233" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="208" VertexB="233" VertexC="209" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="209" VertexB="233" VertexC="234" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="209" VertexB="234" VertexC="210" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="210" VertexB="234" VertexC="235" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="210" VertexB="235" VertexC="211" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="211" VertexB="235" VertexC="236" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="211" VertexB="236" VertexC="212" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="212" VertexB="236" VertexC="237" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="212" VertexB="237" VertexC="213" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="213" VertexB="237" VertexC="238" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="213" VertexB="238" VertexC="214" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="214" VertexB="238" VertexC="239" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="214" VertexB="239" VertexC="215" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="215" VertexB="239" VertexC="240" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="215" VertexB="240" VertexC="216" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="216" VertexB="240" VertexC="217" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="216" VertexB="217" VertexC="193" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="217" VertexB="0" VertexC="3" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="217" VertexB="3" VertexC="218" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="218" VertexB="3" VertexC="5" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="218" VertexB="5" VertexC="219" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="219" VertexB="5" VertexC="7" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="219" VertexB="7" VertexC="220" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="220" VertexB="7" VertexC="9" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="220" VertexB="9" VertexC="221" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="221" VertexB="9" VertexC="11" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="221" VertexB="11" VertexC="222" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="222" VertexB="11" VertexC="13" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="222" VertexB="13" VertexC="223" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="223" VertexB="13" VertexC="15" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="223" VertexB="15" VertexC="224" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="224" VertexB="15" VertexC="17" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="224" VertexB="17" VertexC="225" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="225" VertexB="17" VertexC="19" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="225" VertexB="19" VertexC="226" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="226" VertexB="19" VertexC="21" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="226" VertexB="21" VertexC="227" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="227" VertexB="21" VertexC="23" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="227" VertexB="23" VertexC="228" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="228" VertexB="23" VertexC="25" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="228" VertexB="25" VertexC="229" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="229" VertexB="25" VertexC="27" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="229" VertexB="27" VertexC="230" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="230" VertexB="27" VertexC="29" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="230" VertexB="29" VertexC="231" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="231" VertexB="29" VertexC="31" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="231" VertexB="31" VertexC="232" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="232" VertexB="31" VertexC="33" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="232" VertexB="33" VertexC="233" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="233" VertexB="33" VertexC="35" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="233" VertexB="35" VertexC="234" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="234" VertexB="35" VertexC="37" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="234" VertexB="37" VertexC="235" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="235" VertexB="37" VertexC="39" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="235" VertexB="39" VertexC="236" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="236" VertexB="39" VertexC="41" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="236" VertexB="41" VertexC="237" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="237" VertexB="41" VertexC="43" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="237" VertexB="43" VertexC="238" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="238" VertexB="43" VertexC="45" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="238" VertexB="45" VertexC="239" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="239" VertexB="45" VertexC="47" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="239" VertexB="47" VertexC="240" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="240" VertexB="47" VertexC="0" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="240" VertexB="0" VertexC="217" NormalX="0" NormalY="32767" NormalZ="0" Dist="0" />
+	<Polygon Type="0" VertexA="241" VertexB="242" VertexC="145" NormalX="0" NormalY="0" NormalZ="-32767" Dist="516" />
+	<Polygon Type="0" VertexA="241" VertexB="145" VertexC="144" NormalX="0" NormalY="0" NormalZ="-32767" Dist="516" />
+	<Polygon Type="0" VertexA="242" VertexB="243" VertexC="146" NormalX="-8683" NormalY="0" NormalZ="-31596" Dist="516" />
+	<Polygon Type="0" VertexA="242" VertexB="146" VertexC="145" NormalX="-8683" NormalY="0" NormalZ="-31596" Dist="516" />
+	<Polygon Type="0" VertexA="243" VertexB="244" VertexC="147" NormalX="-16179" NormalY="0" NormalZ="-28494" Dist="516" />
+	<Polygon Type="0" VertexA="243" VertexB="147" VertexC="146" NormalX="-16179" NormalY="0" NormalZ="-28494" Dist="516" />
+	<Polygon Type="0" VertexA="244" VertexB="245" VertexC="148" NormalX="-23170" NormalY="0" NormalZ="-23170" Dist="516" />
+	<Polygon Type="0" VertexA="244" VertexB="148" VertexC="147" NormalX="-23170" NormalY="0" NormalZ="-23170" Dist="516" />
+	<Polygon Type="0" VertexA="245" VertexB="246" VertexC="149" NormalX="-28494" NormalY="0" NormalZ="-16179" Dist="516" />
+	<Polygon Type="0" VertexA="245" VertexB="149" VertexC="148" NormalX="-28494" NormalY="0" NormalZ="-16179" Dist="516" />
+	<Polygon Type="0" VertexA="246" VertexB="247" VertexC="150" NormalX="-31596" NormalY="0" NormalZ="-8683" Dist="516" />
+	<Polygon Type="0" VertexA="246" VertexB="150" VertexC="149" NormalX="-31596" NormalY="0" NormalZ="-8683" Dist="516" />
+	<Polygon Type="0" VertexA="247" VertexB="248" VertexC="151" NormalX="-32767" NormalY="0" NormalZ="0" Dist="516" />
+	<Polygon Type="0" VertexA="247" VertexB="151" VertexC="150" NormalX="-32767" NormalY="0" NormalZ="0" Dist="516" />
+	<Polygon Type="0" VertexA="248" VertexB="249" VertexC="152" NormalX="-31596" NormalY="0" NormalZ="8683" Dist="516" />
+	<Polygon Type="0" VertexA="248" VertexB="152" VertexC="151" NormalX="-31596" NormalY="0" NormalZ="8683" Dist="516" />
+	<Polygon Type="0" VertexA="249" VertexB="250" VertexC="153" NormalX="-28494" NormalY="0" NormalZ="16179" Dist="516" />
+	<Polygon Type="0" VertexA="249" VertexB="153" VertexC="152" NormalX="-28494" NormalY="0" NormalZ="16179" Dist="516" />
+	<Polygon Type="0" VertexA="250" VertexB="251" VertexC="154" NormalX="-23170" NormalY="0" NormalZ="23170" Dist="516" />
+	<Polygon Type="0" VertexA="250" VertexB="154" VertexC="153" NormalX="-23170" NormalY="0" NormalZ="23170" Dist="516" />
+	<Polygon Type="0" VertexA="251" VertexB="252" VertexC="155" NormalX="-16179" NormalY="0" NormalZ="28494" Dist="516" />
+	<Polygon Type="0" VertexA="251" VertexB="155" VertexC="154" NormalX="-16179" NormalY="0" NormalZ="28494" Dist="516" />
+	<Polygon Type="0" VertexA="252" VertexB="253" VertexC="156" NormalX="-8683" NormalY="0" NormalZ="31596" Dist="516" />
+	<Polygon Type="0" VertexA="252" VertexB="156" VertexC="155" NormalX="-8683" NormalY="0" NormalZ="31596" Dist="516" />
+	<Polygon Type="0" VertexA="253" VertexB="254" VertexC="157" NormalX="0" NormalY="0" NormalZ="32767" Dist="516" />
+	<Polygon Type="0" VertexA="253" VertexB="157" VertexC="156" NormalX="0" NormalY="0" NormalZ="32767" Dist="516" />
+	<Polygon Type="0" VertexA="254" VertexB="255" VertexC="158" NormalX="8683" NormalY="0" NormalZ="31596" Dist="516" />
+	<Polygon Type="0" VertexA="254" VertexB="158" VertexC="157" NormalX="8683" NormalY="0" NormalZ="31596" Dist="516" />
+	<Polygon Type="0" VertexA="255" VertexB="256" VertexC="159" NormalX="16179" NormalY="0" NormalZ="28494" Dist="516" />
+	<Polygon Type="0" VertexA="255" VertexB="159" VertexC="158" NormalX="16179" NormalY="0" NormalZ="28494" Dist="516" />
+	<Polygon Type="0" VertexA="256" VertexB="257" VertexC="160" NormalX="23170" NormalY="0" NormalZ="23170" Dist="516" />
+	<Polygon Type="0" VertexA="256" VertexB="160" VertexC="159" NormalX="23170" NormalY="0" NormalZ="23170" Dist="516" />
+	<Polygon Type="0" VertexA="257" VertexB="258" VertexC="161" NormalX="28494" NormalY="0" NormalZ="16179" Dist="516" />
+	<Polygon Type="0" VertexA="257" VertexB="161" VertexC="160" NormalX="28494" NormalY="0" NormalZ="16179" Dist="516" />
+	<Polygon Type="0" VertexA="258" VertexB="259" VertexC="162" NormalX="31596" NormalY="0" NormalZ="8683" Dist="516" />
+	<Polygon Type="0" VertexA="258" VertexB="162" VertexC="161" NormalX="31596" NormalY="0" NormalZ="8683" Dist="516" />
+	<Polygon Type="0" VertexA="259" VertexB="260" VertexC="163" NormalX="32767" NormalY="0" NormalZ="0" Dist="516" />
+	<Polygon Type="0" VertexA="259" VertexB="163" VertexC="162" NormalX="32767" NormalY="0" NormalZ="0" Dist="516" />
+	<Polygon Type="0" VertexA="260" VertexB="261" VertexC="164" NormalX="31596" NormalY="0" NormalZ="-8683" Dist="516" />
+	<Polygon Type="0" VertexA="260" VertexB="164" VertexC="163" NormalX="31596" NormalY="0" NormalZ="-8683" Dist="516" />
+	<Polygon Type="0" VertexA="261" VertexB="262" VertexC="165" NormalX="28494" NormalY="0" NormalZ="-16179" Dist="516" />
+	<Polygon Type="0" VertexA="261" VertexB="165" VertexC="164" NormalX="28494" NormalY="0" NormalZ="-16179" Dist="516" />
+	<Polygon Type="0" VertexA="262" VertexB="263" VertexC="166" NormalX="23170" NormalY="0" NormalZ="-23170" Dist="516" />
+	<Polygon Type="0" VertexA="262" VertexB="166" VertexC="165" NormalX="23170" NormalY="0" NormalZ="-23170" Dist="516" />
+	<Polygon Type="0" VertexA="263" VertexB="264" VertexC="167" NormalX="16179" NormalY="0" NormalZ="-28494" Dist="516" />
+	<Polygon Type="0" VertexA="263" VertexB="167" VertexC="166" NormalX="16179" NormalY="0" NormalZ="-28494" Dist="516" />
+	<Polygon Type="0" VertexA="264" VertexB="241" VertexC="144" NormalX="8683" NormalY="0" NormalZ="-31596" Dist="516" />
+	<Polygon Type="0" VertexA="264" VertexB="144" VertexC="167" NormalX="8683" NormalY="0" NormalZ="-31596" Dist="516" />
+	<Polygon Type="0" VertexA="265" VertexB="266" VertexC="267" NormalX="3619" NormalY="0" NormalZ="-32567" Dist="476" />
+	<Polygon Type="0" VertexA="265" VertexB="267" VertexC="268" NormalX="3619" NormalY="0" NormalZ="-32567" Dist="476" />
+	<Polygon Type="0" VertexA="266" VertexB="269" VertexC="270" NormalX="32438" NormalY="0" NormalZ="4634" Dist="-23" />
+	<Polygon Type="0" VertexA="266" VertexB="270" VertexC="267" NormalX="32438" NormalY="0" NormalZ="4634" Dist="-23" />
+	<Polygon Type="0" VertexA="271" VertexB="265" VertexC="268" NormalX="-32505" NormalY="0" NormalZ="-4137" Dist="-20" />
+	<Polygon Type="0" VertexA="271" VertexB="268" VertexC="272" NormalX="-32505" NormalY="0" NormalZ="-4137" Dist="-20" />
+	<Polygon Type="0" VertexA="271" VertexB="269" VertexC="266" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="271" VertexB="266" VertexC="265" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="273" VertexB="274" VertexC="275" NormalX="4528" NormalY="0" NormalZ="-32453" Dist="472" />
+	<Polygon Type="0" VertexA="273" VertexB="275" VertexC="276" NormalX="4528" NormalY="0" NormalZ="-32453" Dist="472" />
+	<Polygon Type="0" VertexA="274" VertexB="277" VertexC="278" NormalX="32506" NormalY="0" NormalZ="4128" Dist="-20" />
+	<Polygon Type="0" VertexA="274" VertexB="278" VertexC="275" NormalX="32506" NormalY="0" NormalZ="4128" Dist="-20" />
+	<Polygon Type="0" VertexA="279" VertexB="273" VertexC="276" NormalX="-32448" NormalY="0" NormalZ="-4563" Dist="-17" />
+	<Polygon Type="0" VertexA="279" VertexB="276" VertexC="280" NormalX="-32448" NormalY="0" NormalZ="-4563" Dist="-17" />
+	<Polygon Type="0" VertexA="279" VertexB="277" VertexC="274" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="279" VertexB="274" VertexC="273" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="281" VertexB="282" VertexC="283" NormalX="4331" NormalY="0" NormalZ="-32480" Dist="471" />
+	<Polygon Type="0" VertexA="281" VertexB="283" VertexC="284" NormalX="4331" NormalY="0" NormalZ="-32480" Dist="471" />
+	<Polygon Type="0" VertexA="282" VertexB="285" VertexC="286" NormalX="32522" NormalY="0" NormalZ="4003" Dist="-19" />
+	<Polygon Type="0" VertexA="282" VertexB="286" VertexC="283" NormalX="32522" NormalY="0" NormalZ="4003" Dist="-19" />
+	<Polygon Type="0" VertexA="287" VertexB="281" VertexC="284" NormalX="-32457" NormalY="0" NormalZ="-4494" Dist="-20" />
+	<Polygon Type="0" VertexA="287" VertexB="284" VertexC="288" NormalX="-32457" NormalY="0" NormalZ="-4494" Dist="-20" />
+	<Polygon Type="0" VertexA="287" VertexB="285" VertexC="282" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="287" VertexB="282" VertexC="281" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="289" VertexB="290" VertexC="291" NormalX="-3619" NormalY="0" NormalZ="-32567" Dist="476" />
+	<Polygon Type="0" VertexA="289" VertexB="291" VertexC="292" NormalX="-3619" NormalY="0" NormalZ="-32567" Dist="476" />
+	<Polygon Type="0" VertexA="290" VertexB="293" VertexC="294" NormalX="32505" NormalY="0" NormalZ="-4137" Dist="-20" />
+	<Polygon Type="0" VertexA="290" VertexB="294" VertexC="291" NormalX="32505" NormalY="0" NormalZ="-4137" Dist="-20" />
+	<Polygon Type="0" VertexA="295" VertexB="289" VertexC="292" NormalX="-32438" NormalY="0" NormalZ="4634" Dist="-23" />
+	<Polygon Type="0" VertexA="295" VertexB="292" VertexC="296" NormalX="-32438" NormalY="0" NormalZ="4634" Dist="-23" />
+	<Polygon Type="0" VertexA="295" VertexB="293" VertexC="290" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="295" VertexB="290" VertexC="289" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="297" VertexB="298" VertexC="299" NormalX="-4528" NormalY="0" NormalZ="-32453" Dist="472" />
+	<Polygon Type="0" VertexA="297" VertexB="299" VertexC="300" NormalX="-4528" NormalY="0" NormalZ="-32453" Dist="472" />
+	<Polygon Type="0" VertexA="298" VertexB="301" VertexC="302" NormalX="32448" NormalY="0" NormalZ="-4563" Dist="-17" />
+	<Polygon Type="0" VertexA="298" VertexB="302" VertexC="299" NormalX="32448" NormalY="0" NormalZ="-4563" Dist="-17" />
+	<Polygon Type="0" VertexA="303" VertexB="297" VertexC="300" NormalX="-32506" NormalY="0" NormalZ="4128" Dist="-20" />
+	<Polygon Type="0" VertexA="303" VertexB="300" VertexC="304" NormalX="-32506" NormalY="0" NormalZ="4128" Dist="-20" />
+	<Polygon Type="0" VertexA="303" VertexB="301" VertexC="298" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="303" VertexB="298" VertexC="297" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="305" VertexB="306" VertexC="307" NormalX="-4331" NormalY="0" NormalZ="-32480" Dist="471" />
+	<Polygon Type="0" VertexA="305" VertexB="307" VertexC="308" NormalX="-4331" NormalY="0" NormalZ="-32480" Dist="471" />
+	<Polygon Type="0" VertexA="306" VertexB="309" VertexC="310" NormalX="32457" NormalY="0" NormalZ="-4494" Dist="-20" />
+	<Polygon Type="0" VertexA="306" VertexB="310" VertexC="307" NormalX="32457" NormalY="0" NormalZ="-4494" Dist="-20" />
+	<Polygon Type="0" VertexA="311" VertexB="305" VertexC="308" NormalX="-32522" NormalY="0" NormalZ="4003" Dist="-19" />
+	<Polygon Type="0" VertexA="311" VertexB="308" VertexC="312" NormalX="-32522" NormalY="0" NormalZ="4003" Dist="-19" />
+	<Polygon Type="0" VertexA="311" VertexB="309" VertexC="306" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="311" VertexB="306" VertexC="305" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="313" VertexB="314" VertexC="315" NormalX="-26105" NormalY="0" NormalZ="-19804" Dist="476" />
+	<Polygon Type="0" VertexA="313" VertexB="315" VertexC="316" NormalX="-26105" NormalY="0" NormalZ="-19804" Dist="476" />
+	<Polygon Type="0" VertexA="314" VertexB="317" VertexC="318" NormalX="20398" NormalY="0" NormalZ="-25643" Dist="-27" />
+	<Polygon Type="0" VertexA="314" VertexB="318" VertexC="315" NormalX="20398" NormalY="0" NormalZ="-25643" Dist="-27" />
+	<Polygon Type="0" VertexA="319" VertexB="313" VertexC="316" NormalX="-20035" NormalY="0" NormalZ="25928" Dist="-16" />
+	<Polygon Type="0" VertexA="319" VertexB="316" VertexC="320" NormalX="-20035" NormalY="0" NormalZ="25928" Dist="-16" />
+	<Polygon Type="0" VertexA="319" VertexB="317" VertexC="314" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="319" VertexB="314" VertexC="313" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="321" VertexB="322" VertexC="323" NormalX="-25944" NormalY="0" NormalZ="-20014" Dist="472" />
+	<Polygon Type="0" VertexA="321" VertexB="323" VertexC="324" NormalX="-25944" NormalY="0" NormalZ="-20014" Dist="472" />
+	<Polygon Type="0" VertexA="322" VertexB="325" VertexC="326" NormalX="19904" NormalY="0" NormalZ="-26029" Dist="-21" />
+	<Polygon Type="0" VertexA="322" VertexB="326" VertexC="323" NormalX="19904" NormalY="0" NormalZ="-26029" Dist="-21" />
+	<Polygon Type="0" VertexA="327" VertexB="321" VertexC="324" NormalX="-19904" NormalY="0" NormalZ="26029" Dist="-23" />
+	<Polygon Type="0" VertexA="327" VertexB="324" VertexC="328" NormalX="-19904" NormalY="0" NormalZ="26029" Dist="-23" />
+	<Polygon Type="0" VertexA="327" VertexB="325" VertexC="322" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="327" VertexB="322" VertexC="321" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="329" VertexB="330" VertexC="331" NormalX="-25865" NormalY="0" NormalZ="-20117" Dist="471" />
+	<Polygon Type="0" VertexA="329" VertexB="331" VertexC="332" NormalX="-25865" NormalY="0" NormalZ="-20117" Dist="471" />
+	<Polygon Type="0" VertexA="330" VertexB="333" VertexC="334" NormalX="19978" NormalY="0" NormalZ="-25972" Dist="-23" />
+	<Polygon Type="0" VertexA="330" VertexB="334" VertexC="331" NormalX="19978" NormalY="0" NormalZ="-25972" Dist="-23" />
+	<Polygon Type="0" VertexA="335" VertexB="329" VertexC="332" NormalX="-19978" NormalY="0" NormalZ="25972" Dist="-22" />
+	<Polygon Type="0" VertexA="335" VertexB="332" VertexC="336" NormalX="-19978" NormalY="0" NormalZ="25972" Dist="-22" />
+	<Polygon Type="0" VertexA="335" VertexB="333" VertexC="330" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="335" VertexB="330" VertexC="329" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="337" VertexB="338" VertexC="339" NormalX="-30165" NormalY="0" NormalZ="-12797" Dist="476" />
+	<Polygon Type="0" VertexA="337" VertexB="339" VertexC="340" NormalX="-30165" NormalY="0" NormalZ="-12797" Dist="476" />
+	<Polygon Type="0" VertexA="338" VertexB="341" VertexC="342" NormalX="12476" NormalY="0" NormalZ="-30299" Dist="-17" />
+	<Polygon Type="0" VertexA="338" VertexB="342" VertexC="339" NormalX="12476" NormalY="0" NormalZ="-30299" Dist="-17" />
+	<Polygon Type="0" VertexA="343" VertexB="337" VertexC="340" NormalX="-12270" NormalY="0" NormalZ="30383" Dist="-22" />
+	<Polygon Type="0" VertexA="343" VertexB="340" VertexC="344" NormalX="-12270" NormalY="0" NormalZ="30383" Dist="-22" />
+	<Polygon Type="0" VertexA="343" VertexB="341" VertexC="338" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="343" VertexB="338" VertexC="337" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="345" VertexB="346" VertexC="347" NormalX="-30525" NormalY="0" NormalZ="-11912" Dist="472" />
+	<Polygon Type="0" VertexA="345" VertexB="347" VertexC="348" NormalX="-30525" NormalY="0" NormalZ="-11912" Dist="472" />
+	<Polygon Type="0" VertexA="346" VertexB="349" VertexC="350" NormalX="12603" NormalY="0" NormalZ="-30246" Dist="-23" />
+	<Polygon Type="0" VertexA="346" VertexB="350" VertexC="347" NormalX="12603" NormalY="0" NormalZ="-30246" Dist="-23" />
+	<Polygon Type="0" VertexA="351" VertexB="345" VertexC="348" NormalX="-12347" NormalY="0" NormalZ="30352" Dist="-25" />
+	<Polygon Type="0" VertexA="351" VertexB="348" VertexC="352" NormalX="-12347" NormalY="0" NormalZ="30352" Dist="-25" />
+	<Polygon Type="0" VertexA="351" VertexB="349" VertexC="346" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="351" VertexB="346" VertexC="345" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="353" VertexB="354" VertexC="355" NormalX="-30373" NormalY="0" NormalZ="-12294" Dist="471" />
+	<Polygon Type="0" VertexA="353" VertexB="355" VertexC="356" NormalX="-30373" NormalY="0" NormalZ="-12294" Dist="471" />
+	<Polygon Type="0" VertexA="354" VertexB="357" VertexC="358" NormalX="12426" NormalY="0" NormalZ="-30319" Dist="-21" />
+	<Polygon Type="0" VertexA="354" VertexB="358" VertexC="355" NormalX="12426" NormalY="0" NormalZ="-30319" Dist="-21" />
+	<Polygon Type="0" VertexA="359" VertexB="353" VertexC="356" NormalX="-12603" NormalY="0" NormalZ="30246" Dist="-21" />
+	<Polygon Type="0" VertexA="359" VertexB="356" VertexC="360" NormalX="-12603" NormalY="0" NormalZ="30246" Dist="-21" />
+	<Polygon Type="0" VertexA="359" VertexB="357" VertexC="354" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="359" VertexB="354" VertexC="353" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="361" VertexB="362" VertexC="363" NormalX="-30165" NormalY="0" NormalZ="12797" Dist="476" />
+	<Polygon Type="0" VertexA="361" VertexB="363" VertexC="364" NormalX="-30165" NormalY="0" NormalZ="12797" Dist="476" />
+	<Polygon Type="0" VertexA="362" VertexB="365" VertexC="366" NormalX="-12270" NormalY="0" NormalZ="-30383" Dist="-22" />
+	<Polygon Type="0" VertexA="362" VertexB="366" VertexC="363" NormalX="-12270" NormalY="0" NormalZ="-30383" Dist="-22" />
+	<Polygon Type="0" VertexA="367" VertexB="361" VertexC="364" NormalX="12476" NormalY="0" NormalZ="30299" Dist="-17" />
+	<Polygon Type="0" VertexA="367" VertexB="364" VertexC="368" NormalX="12476" NormalY="0" NormalZ="30299" Dist="-17" />
+	<Polygon Type="0" VertexA="367" VertexB="365" VertexC="362" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="367" VertexB="362" VertexC="361" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="369" VertexB="370" VertexC="371" NormalX="-30525" NormalY="0" NormalZ="11912" Dist="472" />
+	<Polygon Type="0" VertexA="369" VertexB="371" VertexC="372" NormalX="-30525" NormalY="0" NormalZ="11912" Dist="472" />
+	<Polygon Type="0" VertexA="370" VertexB="373" VertexC="374" NormalX="-12347" NormalY="0" NormalZ="-30352" Dist="-25" />
+	<Polygon Type="0" VertexA="370" VertexB="374" VertexC="371" NormalX="-12347" NormalY="0" NormalZ="-30352" Dist="-25" />
+	<Polygon Type="0" VertexA="375" VertexB="369" VertexC="372" NormalX="12603" NormalY="0" NormalZ="30246" Dist="-23" />
+	<Polygon Type="0" VertexA="375" VertexB="372" VertexC="376" NormalX="12603" NormalY="0" NormalZ="30246" Dist="-23" />
+	<Polygon Type="0" VertexA="375" VertexB="373" VertexC="370" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="375" VertexB="370" VertexC="369" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="377" VertexB="378" VertexC="379" NormalX="-30373" NormalY="0" NormalZ="12294" Dist="471" />
+	<Polygon Type="0" VertexA="377" VertexB="379" VertexC="380" NormalX="-30373" NormalY="0" NormalZ="12294" Dist="471" />
+	<Polygon Type="0" VertexA="378" VertexB="381" VertexC="382" NormalX="-12603" NormalY="0" NormalZ="-30246" Dist="-21" />
+	<Polygon Type="0" VertexA="378" VertexB="382" VertexC="379" NormalX="-12603" NormalY="0" NormalZ="-30246" Dist="-21" />
+	<Polygon Type="0" VertexA="383" VertexB="377" VertexC="380" NormalX="12426" NormalY="0" NormalZ="30319" Dist="-21" />
+	<Polygon Type="0" VertexA="383" VertexB="380" VertexC="384" NormalX="12426" NormalY="0" NormalZ="30319" Dist="-21" />
+	<Polygon Type="0" VertexA="383" VertexB="381" VertexC="378" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="383" VertexB="378" VertexC="377" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="385" VertexB="386" VertexC="387" NormalX="-26105" NormalY="0" NormalZ="19804" Dist="476" />
+	<Polygon Type="0" VertexA="385" VertexB="387" VertexC="388" NormalX="-26105" NormalY="0" NormalZ="19804" Dist="476" />
+	<Polygon Type="0" VertexA="386" VertexB="389" VertexC="390" NormalX="-20035" NormalY="0" NormalZ="-25928" Dist="-16" />
+	<Polygon Type="0" VertexA="386" VertexB="390" VertexC="387" NormalX="-20035" NormalY="0" NormalZ="-25928" Dist="-16" />
+	<Polygon Type="0" VertexA="391" VertexB="385" VertexC="388" NormalX="20398" NormalY="0" NormalZ="25643" Dist="-27" />
+	<Polygon Type="0" VertexA="391" VertexB="388" VertexC="392" NormalX="20398" NormalY="0" NormalZ="25643" Dist="-27" />
+	<Polygon Type="0" VertexA="391" VertexB="389" VertexC="386" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="391" VertexB="386" VertexC="385" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="393" VertexB="394" VertexC="395" NormalX="-25944" NormalY="0" NormalZ="20014" Dist="472" />
+	<Polygon Type="0" VertexA="393" VertexB="395" VertexC="396" NormalX="-25944" NormalY="0" NormalZ="20014" Dist="472" />
+	<Polygon Type="0" VertexA="394" VertexB="397" VertexC="398" NormalX="-19904" NormalY="0" NormalZ="-26029" Dist="-23" />
+	<Polygon Type="0" VertexA="394" VertexB="398" VertexC="395" NormalX="-19904" NormalY="0" NormalZ="-26029" Dist="-23" />
+	<Polygon Type="0" VertexA="399" VertexB="393" VertexC="396" NormalX="19904" NormalY="0" NormalZ="26029" Dist="-21" />
+	<Polygon Type="0" VertexA="399" VertexB="396" VertexC="400" NormalX="19904" NormalY="0" NormalZ="26029" Dist="-21" />
+	<Polygon Type="0" VertexA="399" VertexB="397" VertexC="394" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="399" VertexB="394" VertexC="393" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="401" VertexB="402" VertexC="403" NormalX="-25865" NormalY="0" NormalZ="20117" Dist="471" />
+	<Polygon Type="0" VertexA="401" VertexB="403" VertexC="404" NormalX="-25865" NormalY="0" NormalZ="20117" Dist="471" />
+	<Polygon Type="0" VertexA="402" VertexB="405" VertexC="406" NormalX="-19978" NormalY="0" NormalZ="-25972" Dist="-22" />
+	<Polygon Type="0" VertexA="402" VertexB="406" VertexC="403" NormalX="-19978" NormalY="0" NormalZ="-25972" Dist="-22" />
+	<Polygon Type="0" VertexA="407" VertexB="401" VertexC="404" NormalX="19978" NormalY="0" NormalZ="25972" Dist="-23" />
+	<Polygon Type="0" VertexA="407" VertexB="404" VertexC="408" NormalX="19978" NormalY="0" NormalZ="25972" Dist="-23" />
+	<Polygon Type="0" VertexA="407" VertexB="405" VertexC="402" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="407" VertexB="402" VertexC="401" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="409" VertexB="410" VertexC="411" NormalX="-3619" NormalY="0" NormalZ="32567" Dist="476" />
+	<Polygon Type="0" VertexA="409" VertexB="411" VertexC="412" NormalX="-3619" NormalY="0" NormalZ="32567" Dist="476" />
+	<Polygon Type="0" VertexA="410" VertexB="413" VertexC="414" NormalX="-32438" NormalY="0" NormalZ="-4634" Dist="-23" />
+	<Polygon Type="0" VertexA="410" VertexB="414" VertexC="411" NormalX="-32438" NormalY="0" NormalZ="-4634" Dist="-23" />
+	<Polygon Type="0" VertexA="415" VertexB="409" VertexC="412" NormalX="32505" NormalY="0" NormalZ="4137" Dist="-20" />
+	<Polygon Type="0" VertexA="415" VertexB="412" VertexC="416" NormalX="32505" NormalY="0" NormalZ="4137" Dist="-20" />
+	<Polygon Type="0" VertexA="415" VertexB="413" VertexC="410" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="415" VertexB="410" VertexC="409" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="417" VertexB="418" VertexC="419" NormalX="-4528" NormalY="0" NormalZ="32453" Dist="472" />
+	<Polygon Type="0" VertexA="417" VertexB="419" VertexC="420" NormalX="-4528" NormalY="0" NormalZ="32453" Dist="472" />
+	<Polygon Type="0" VertexA="418" VertexB="421" VertexC="422" NormalX="-32506" NormalY="0" NormalZ="-4128" Dist="-20" />
+	<Polygon Type="0" VertexA="418" VertexB="422" VertexC="419" NormalX="-32506" NormalY="0" NormalZ="-4128" Dist="-20" />
+	<Polygon Type="0" VertexA="423" VertexB="417" VertexC="420" NormalX="32448" NormalY="0" NormalZ="4563" Dist="-17" />
+	<Polygon Type="0" VertexA="423" VertexB="420" VertexC="424" NormalX="32448" NormalY="0" NormalZ="4563" Dist="-17" />
+	<Polygon Type="0" VertexA="423" VertexB="421" VertexC="418" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="423" VertexB="418" VertexC="417" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="425" VertexB="426" VertexC="427" NormalX="-4331" NormalY="0" NormalZ="32480" Dist="471" />
+	<Polygon Type="0" VertexA="425" VertexB="427" VertexC="428" NormalX="-4331" NormalY="0" NormalZ="32480" Dist="471" />
+	<Polygon Type="0" VertexA="426" VertexB="429" VertexC="430" NormalX="-32522" NormalY="0" NormalZ="-4003" Dist="-19" />
+	<Polygon Type="0" VertexA="426" VertexB="430" VertexC="427" NormalX="-32522" NormalY="0" NormalZ="-4003" Dist="-19" />
+	<Polygon Type="0" VertexA="431" VertexB="425" VertexC="428" NormalX="32457" NormalY="0" NormalZ="4494" Dist="-20" />
+	<Polygon Type="0" VertexA="431" VertexB="428" VertexC="432" NormalX="32457" NormalY="0" NormalZ="4494" Dist="-20" />
+	<Polygon Type="0" VertexA="431" VertexB="429" VertexC="426" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="431" VertexB="426" VertexC="425" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="433" VertexB="434" VertexC="435" NormalX="3619" NormalY="0" NormalZ="32567" Dist="476" />
+	<Polygon Type="0" VertexA="433" VertexB="435" VertexC="436" NormalX="3619" NormalY="0" NormalZ="32567" Dist="476" />
+	<Polygon Type="0" VertexA="434" VertexB="437" VertexC="438" NormalX="-32505" NormalY="0" NormalZ="4137" Dist="-20" />
+	<Polygon Type="0" VertexA="434" VertexB="438" VertexC="435" NormalX="-32505" NormalY="0" NormalZ="4137" Dist="-20" />
+	<Polygon Type="0" VertexA="439" VertexB="433" VertexC="436" NormalX="32438" NormalY="0" NormalZ="-4634" Dist="-23" />
+	<Polygon Type="0" VertexA="439" VertexB="436" VertexC="440" NormalX="32438" NormalY="0" NormalZ="-4634" Dist="-23" />
+	<Polygon Type="0" VertexA="439" VertexB="437" VertexC="434" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="439" VertexB="434" VertexC="433" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="441" VertexB="442" VertexC="443" NormalX="4528" NormalY="0" NormalZ="32453" Dist="472" />
+	<Polygon Type="0" VertexA="441" VertexB="443" VertexC="444" NormalX="4528" NormalY="0" NormalZ="32453" Dist="472" />
+	<Polygon Type="0" VertexA="442" VertexB="445" VertexC="446" NormalX="-32448" NormalY="0" NormalZ="4563" Dist="-17" />
+	<Polygon Type="0" VertexA="442" VertexB="446" VertexC="443" NormalX="-32448" NormalY="0" NormalZ="4563" Dist="-17" />
+	<Polygon Type="0" VertexA="447" VertexB="441" VertexC="444" NormalX="32506" NormalY="0" NormalZ="-4128" Dist="-20" />
+	<Polygon Type="0" VertexA="447" VertexB="444" VertexC="448" NormalX="32506" NormalY="0" NormalZ="-4128" Dist="-20" />
+	<Polygon Type="0" VertexA="447" VertexB="445" VertexC="442" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="447" VertexB="442" VertexC="441" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="449" VertexB="450" VertexC="451" NormalX="4331" NormalY="0" NormalZ="32480" Dist="471" />
+	<Polygon Type="0" VertexA="449" VertexB="451" VertexC="452" NormalX="4331" NormalY="0" NormalZ="32480" Dist="471" />
+	<Polygon Type="0" VertexA="450" VertexB="453" VertexC="454" NormalX="-32457" NormalY="0" NormalZ="4494" Dist="-20" />
+	<Polygon Type="0" VertexA="450" VertexB="454" VertexC="451" NormalX="-32457" NormalY="0" NormalZ="4494" Dist="-20" />
+	<Polygon Type="0" VertexA="455" VertexB="449" VertexC="452" NormalX="32522" NormalY="0" NormalZ="-4003" Dist="-19" />
+	<Polygon Type="0" VertexA="455" VertexB="452" VertexC="456" NormalX="32522" NormalY="0" NormalZ="-4003" Dist="-19" />
+	<Polygon Type="0" VertexA="455" VertexB="453" VertexC="450" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="455" VertexB="450" VertexC="449" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="457" VertexB="458" VertexC="459" NormalX="26105" NormalY="0" NormalZ="19804" Dist="476" />
+	<Polygon Type="0" VertexA="457" VertexB="459" VertexC="460" NormalX="26105" NormalY="0" NormalZ="19804" Dist="476" />
+	<Polygon Type="0" VertexA="458" VertexB="461" VertexC="462" NormalX="-20398" NormalY="0" NormalZ="25643" Dist="-27" />
+	<Polygon Type="0" VertexA="458" VertexB="462" VertexC="459" NormalX="-20398" NormalY="0" NormalZ="25643" Dist="-27" />
+	<Polygon Type="0" VertexA="463" VertexB="457" VertexC="460" NormalX="20035" NormalY="0" NormalZ="-25928" Dist="-16" />
+	<Polygon Type="0" VertexA="463" VertexB="460" VertexC="464" NormalX="20035" NormalY="0" NormalZ="-25928" Dist="-16" />
+	<Polygon Type="0" VertexA="463" VertexB="461" VertexC="458" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="463" VertexB="458" VertexC="457" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="465" VertexB="466" VertexC="467" NormalX="25944" NormalY="0" NormalZ="20014" Dist="472" />
+	<Polygon Type="0" VertexA="465" VertexB="467" VertexC="468" NormalX="25944" NormalY="0" NormalZ="20014" Dist="472" />
+	<Polygon Type="0" VertexA="466" VertexB="469" VertexC="470" NormalX="-19904" NormalY="0" NormalZ="26029" Dist="-21" />
+	<Polygon Type="0" VertexA="466" VertexB="470" VertexC="467" NormalX="-19904" NormalY="0" NormalZ="26029" Dist="-21" />
+	<Polygon Type="0" VertexA="471" VertexB="465" VertexC="468" NormalX="19904" NormalY="0" NormalZ="-26029" Dist="-23" />
+	<Polygon Type="0" VertexA="471" VertexB="468" VertexC="472" NormalX="19904" NormalY="0" NormalZ="-26029" Dist="-23" />
+	<Polygon Type="0" VertexA="471" VertexB="469" VertexC="466" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="471" VertexB="466" VertexC="465" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="473" VertexB="474" VertexC="475" NormalX="25865" NormalY="0" NormalZ="20117" Dist="471" />
+	<Polygon Type="0" VertexA="473" VertexB="475" VertexC="476" NormalX="25865" NormalY="0" NormalZ="20117" Dist="471" />
+	<Polygon Type="0" VertexA="474" VertexB="477" VertexC="478" NormalX="-19978" NormalY="0" NormalZ="25972" Dist="-23" />
+	<Polygon Type="0" VertexA="474" VertexB="478" VertexC="475" NormalX="-19978" NormalY="0" NormalZ="25972" Dist="-23" />
+	<Polygon Type="0" VertexA="479" VertexB="473" VertexC="476" NormalX="19978" NormalY="0" NormalZ="-25972" Dist="-22" />
+	<Polygon Type="0" VertexA="479" VertexB="476" VertexC="480" NormalX="19978" NormalY="0" NormalZ="-25972" Dist="-22" />
+	<Polygon Type="0" VertexA="479" VertexB="477" VertexC="474" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="479" VertexB="474" VertexC="473" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="481" VertexB="482" VertexC="483" NormalX="30165" NormalY="0" NormalZ="12797" Dist="476" />
+	<Polygon Type="0" VertexA="481" VertexB="483" VertexC="484" NormalX="30165" NormalY="0" NormalZ="12797" Dist="476" />
+	<Polygon Type="0" VertexA="482" VertexB="485" VertexC="486" NormalX="-12476" NormalY="0" NormalZ="30299" Dist="-17" />
+	<Polygon Type="0" VertexA="482" VertexB="486" VertexC="483" NormalX="-12476" NormalY="0" NormalZ="30299" Dist="-17" />
+	<Polygon Type="0" VertexA="487" VertexB="481" VertexC="484" NormalX="12270" NormalY="0" NormalZ="-30383" Dist="-22" />
+	<Polygon Type="0" VertexA="487" VertexB="484" VertexC="488" NormalX="12270" NormalY="0" NormalZ="-30383" Dist="-22" />
+	<Polygon Type="0" VertexA="487" VertexB="485" VertexC="482" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="487" VertexB="482" VertexC="481" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="489" VertexB="490" VertexC="491" NormalX="30525" NormalY="0" NormalZ="11912" Dist="472" />
+	<Polygon Type="0" VertexA="489" VertexB="491" VertexC="492" NormalX="30525" NormalY="0" NormalZ="11912" Dist="472" />
+	<Polygon Type="0" VertexA="490" VertexB="493" VertexC="494" NormalX="-12603" NormalY="0" NormalZ="30246" Dist="-23" />
+	<Polygon Type="0" VertexA="490" VertexB="494" VertexC="491" NormalX="-12603" NormalY="0" NormalZ="30246" Dist="-23" />
+	<Polygon Type="0" VertexA="495" VertexB="489" VertexC="492" NormalX="12347" NormalY="0" NormalZ="-30352" Dist="-25" />
+	<Polygon Type="0" VertexA="495" VertexB="492" VertexC="496" NormalX="12347" NormalY="0" NormalZ="-30352" Dist="-25" />
+	<Polygon Type="0" VertexA="495" VertexB="493" VertexC="490" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="495" VertexB="490" VertexC="489" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="497" VertexB="498" VertexC="499" NormalX="30373" NormalY="0" NormalZ="12294" Dist="471" />
+	<Polygon Type="0" VertexA="497" VertexB="499" VertexC="500" NormalX="30373" NormalY="0" NormalZ="12294" Dist="471" />
+	<Polygon Type="0" VertexA="498" VertexB="501" VertexC="502" NormalX="-12426" NormalY="0" NormalZ="30319" Dist="-21" />
+	<Polygon Type="0" VertexA="498" VertexB="502" VertexC="499" NormalX="-12426" NormalY="0" NormalZ="30319" Dist="-21" />
+	<Polygon Type="0" VertexA="503" VertexB="497" VertexC="500" NormalX="12603" NormalY="0" NormalZ="-30246" Dist="-21" />
+	<Polygon Type="0" VertexA="503" VertexB="500" VertexC="504" NormalX="12603" NormalY="0" NormalZ="-30246" Dist="-21" />
+	<Polygon Type="0" VertexA="503" VertexB="501" VertexC="498" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="503" VertexB="498" VertexC="497" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="505" VertexB="506" VertexC="507" NormalX="30165" NormalY="0" NormalZ="-12797" Dist="476" />
+	<Polygon Type="0" VertexA="505" VertexB="507" VertexC="508" NormalX="30165" NormalY="0" NormalZ="-12797" Dist="476" />
+	<Polygon Type="0" VertexA="506" VertexB="509" VertexC="510" NormalX="12270" NormalY="0" NormalZ="30383" Dist="-22" />
+	<Polygon Type="0" VertexA="506" VertexB="510" VertexC="507" NormalX="12270" NormalY="0" NormalZ="30383" Dist="-22" />
+	<Polygon Type="0" VertexA="511" VertexB="505" VertexC="508" NormalX="-12476" NormalY="0" NormalZ="-30299" Dist="-17" />
+	<Polygon Type="0" VertexA="511" VertexB="508" VertexC="512" NormalX="-12476" NormalY="0" NormalZ="-30299" Dist="-17" />
+	<Polygon Type="0" VertexA="511" VertexB="509" VertexC="506" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="511" VertexB="506" VertexC="505" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="513" VertexB="514" VertexC="515" NormalX="30525" NormalY="0" NormalZ="-11912" Dist="472" />
+	<Polygon Type="0" VertexA="513" VertexB="515" VertexC="516" NormalX="30525" NormalY="0" NormalZ="-11912" Dist="472" />
+	<Polygon Type="0" VertexA="514" VertexB="517" VertexC="518" NormalX="12347" NormalY="0" NormalZ="30352" Dist="-25" />
+	<Polygon Type="0" VertexA="514" VertexB="518" VertexC="515" NormalX="12347" NormalY="0" NormalZ="30352" Dist="-25" />
+	<Polygon Type="0" VertexA="519" VertexB="513" VertexC="516" NormalX="-12603" NormalY="0" NormalZ="-30246" Dist="-23" />
+	<Polygon Type="0" VertexA="519" VertexB="516" VertexC="520" NormalX="-12603" NormalY="0" NormalZ="-30246" Dist="-23" />
+	<Polygon Type="0" VertexA="519" VertexB="517" VertexC="514" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="519" VertexB="514" VertexC="513" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="521" VertexB="522" VertexC="523" NormalX="30373" NormalY="0" NormalZ="-12294" Dist="471" />
+	<Polygon Type="0" VertexA="521" VertexB="523" VertexC="524" NormalX="30373" NormalY="0" NormalZ="-12294" Dist="471" />
+	<Polygon Type="0" VertexA="522" VertexB="525" VertexC="526" NormalX="12603" NormalY="0" NormalZ="30246" Dist="-21" />
+	<Polygon Type="0" VertexA="522" VertexB="526" VertexC="523" NormalX="12603" NormalY="0" NormalZ="30246" Dist="-21" />
+	<Polygon Type="0" VertexA="527" VertexB="521" VertexC="524" NormalX="-12426" NormalY="0" NormalZ="-30319" Dist="-21" />
+	<Polygon Type="0" VertexA="527" VertexB="524" VertexC="528" NormalX="-12426" NormalY="0" NormalZ="-30319" Dist="-21" />
+	<Polygon Type="0" VertexA="527" VertexB="525" VertexC="522" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="527" VertexB="522" VertexC="521" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="529" VertexB="530" VertexC="531" NormalX="26105" NormalY="0" NormalZ="-19804" Dist="476" />
+	<Polygon Type="0" VertexA="529" VertexB="531" VertexC="532" NormalX="26105" NormalY="0" NormalZ="-19804" Dist="476" />
+	<Polygon Type="0" VertexA="530" VertexB="533" VertexC="534" NormalX="20035" NormalY="0" NormalZ="25928" Dist="-16" />
+	<Polygon Type="0" VertexA="530" VertexB="534" VertexC="531" NormalX="20035" NormalY="0" NormalZ="25928" Dist="-16" />
+	<Polygon Type="0" VertexA="535" VertexB="529" VertexC="532" NormalX="-20398" NormalY="0" NormalZ="-25643" Dist="-27" />
+	<Polygon Type="0" VertexA="535" VertexB="532" VertexC="536" NormalX="-20398" NormalY="0" NormalZ="-25643" Dist="-27" />
+	<Polygon Type="0" VertexA="535" VertexB="533" VertexC="530" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="535" VertexB="530" VertexC="529" NormalX="0" NormalY="32767" NormalZ="0" Dist="-176" />
+	<Polygon Type="0" VertexA="537" VertexB="538" VertexC="539" NormalX="25944" NormalY="0" NormalZ="-20014" Dist="472" />
+	<Polygon Type="0" VertexA="537" VertexB="539" VertexC="540" NormalX="25944" NormalY="0" NormalZ="-20014" Dist="472" />
+	<Polygon Type="0" VertexA="538" VertexB="541" VertexC="542" NormalX="19904" NormalY="0" NormalZ="26029" Dist="-23" />
+	<Polygon Type="0" VertexA="538" VertexB="542" VertexC="539" NormalX="19904" NormalY="0" NormalZ="26029" Dist="-23" />
+	<Polygon Type="0" VertexA="543" VertexB="537" VertexC="540" NormalX="-19904" NormalY="0" NormalZ="-26029" Dist="-21" />
+	<Polygon Type="0" VertexA="543" VertexB="540" VertexC="544" NormalX="-19904" NormalY="0" NormalZ="-26029" Dist="-21" />
+	<Polygon Type="0" VertexA="543" VertexB="541" VertexC="538" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="543" VertexB="538" VertexC="537" NormalX="0" NormalY="32767" NormalZ="0" Dist="-14" />
+	<Polygon Type="0" VertexA="545" VertexB="546" VertexC="547" NormalX="25865" NormalY="0" NormalZ="-20117" Dist="471" />
+	<Polygon Type="0" VertexA="545" VertexB="547" VertexC="548" NormalX="25865" NormalY="0" NormalZ="-20117" Dist="471" />
+	<Polygon Type="0" VertexA="546" VertexB="549" VertexC="550" NormalX="19978" NormalY="0" NormalZ="25972" Dist="-22" />
+	<Polygon Type="0" VertexA="546" VertexB="550" VertexC="547" NormalX="19978" NormalY="0" NormalZ="25972" Dist="-22" />
+	<Polygon Type="0" VertexA="551" VertexB="545" VertexC="548" NormalX="-19978" NormalY="0" NormalZ="-25972" Dist="-23" />
+	<Polygon Type="0" VertexA="551" VertexB="548" VertexC="552" NormalX="-19978" NormalY="0" NormalZ="-25972" Dist="-23" />
+	<Polygon Type="0" VertexA="551" VertexB="549" VertexC="546" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
+	<Polygon Type="0" VertexA="551" VertexB="546" VertexC="545" NormalX="0" NormalY="32767" NormalZ="0" Dist="-186" />
 	<PolygonType Data1="0" Data2="0" />
 	<CameraData SType="3" NumData="0" CameraPosDataSeg="0" />
 </CollisionHeader>
