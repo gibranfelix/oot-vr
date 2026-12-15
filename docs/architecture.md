@@ -130,7 +130,8 @@ resources of `soh.o2r` that have the same path.
 
 The ARENA scene is the Coliseum. Its XML files are
 in `port/soh/assets/custom/scenes/shared/arena_scene/`.
-`port/tools/arena-scene/` makes them from a glTF file.
+`port/tools/arena-scene/` makes them from a glTF file. Read
+[`docs/arena-scene.md`](arena-scene.md) to change the Coliseum.
 
 ## Physical melee
 
