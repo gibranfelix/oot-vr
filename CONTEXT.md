@@ -156,10 +156,9 @@ It has no end.
 
 ## ARENA
 
-A quest type with waves of enemies in one closed scene. The player selects the
-scene in the quest menu: Phantom Ganon, Ganon, or Coliseum. Like Boss Rush,
-the game does not save an ARENA file. When Link dies, the game goes back to the
-file select.
+A quest type with waves of enemies in one closed scene, the Coliseum. Like
+Boss Rush, the game does not save an ARENA file. When Link dies, the game goes
+back to the file select.
 
 ## Elite wave
 

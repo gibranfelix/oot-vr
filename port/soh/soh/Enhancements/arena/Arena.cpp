@@ -21,11 +21,8 @@ extern "C" {
 #include "functions.h"
 #include "macros.h"
 #include "variables.h"
-#include "src/overlays/actors/ovl_Demo_Gj/z_demo_gj.h"
-#include "src/overlays/actors/ovl_Door_Shutter/z_door_shutter.h"
 #include "src/overlays/actors/ovl_En_GeldB/z_en_geldb.h"
 #include "src/overlays/actors/ovl_En_Firefly/z_en_firefly.h"
-#include "overlays/ovl_Boss_Ganon2/ovl_Boss_Ganon2.h"
 #include "textures/icon_item_nes_static/icon_item_nes_static.h"
 #include "textures/icon_item_ger_static/icon_item_ger_static.h"
 #include "textures/icon_item_fra_static/icon_item_fra_static.h"
@@ -53,8 +50,6 @@ struct ArenaScene {
     f32 spawnRadius;
     f32 minSpawnDistance;
     f32 maxSpawnDistance;
-    // Link and the enemies stay in this circle. 0: the walls of the scene close the arena.
-    f32 boundaryRadius;
     Vec3f linkStart;
     s16 linkYaw;
     // The name in the quest menu.
@@ -109,32 +104,8 @@ static const SkyTint sSkyTints[ArenaRules::kSkyPhases] = {
     { { 215, 120, 115 }, { 230, 80, 70 }, NA_BGM_GANONDORF_BOSS, 0 },   // Blood moon
 };
 
-// Phantom Ganon: the room is about 300 units from the center to the paintings (z_en_fhg.c). The boss spawns the
-// bars that close the room, so ARENA spawns them. Ganon: the fire ring of the boss has a radius of 784 units
-// (z_boss_ganon2.c). ARENA draws the ring and keeps Link in it.
+// The scenes of ARENA. The quest menu shows their names.
 static const ArenaScene sArenaScenes[] = {
-    { SCENE_FOREST_TEMPLE_BOSS,
-      ENTR_FOREST_TEMPLE_BOSS_ENTRANCE,
-      { 14.0f, -33.0f, -3315.0f },
-      240.0f,
-      160.0f,
-      480.0f,
-      0.0f,
-      { 14.0f, -33.0f, -3160.0f },
-      static_cast<s16>(0x8000),
-      "Phantom Ganon",
-      nullptr },
-    { SCENE_GANON_BOSS,
-      ENTR_GANON_BOSS_0,
-      { -200.0f, 1086.0f, -200.0f },
-      650.0f,
-      300.0f,
-      600.0f,
-      750.0f,
-      { -200.0f, 1086.0f, 300.0f },
-      static_cast<s16>(0x8000),
-      "Ganon",
-      nullptr },
     // The Coliseum of issue #170 (port/tools/arena-scene): a round floor with a radius of 520 units, a wall of 128
     // units, and pillars that come 32 units out of the wall. The enemies spawn 440 units or less from the center, away
     // from the pillars. The shop stands on the dais in the center. The scene uses the slot of the debug scene
@@ -145,7 +116,6 @@ static const ArenaScene sArenaScenes[] = {
       440.0f,
       160.0f,
       480.0f,
-      0.0f,
       { 0.0f, 0.0f, 360.0f },
       static_cast<s16>(0x8000),
       "Coliseum",
@@ -228,9 +198,6 @@ static const ArenaScene* sArena = nullptr;
 static ArenaRules::Director sDirector;
 // The wave enemies that are alive or that wait for their deletion, with the request that spawned them.
 static std::unordered_map<Actor*, ArenaRules::SpawnRequest> sWaveEnemies;
-// The ambient light and the directional light that ARENA adds in the Ganon arena.
-static const s16 kGanonExtraAmbient = 70;
-static const s16 kGanonExtraLight = 50;
 
 static bool sLinkPlaced = false;
 // The music that ARENA plays now. NA_BGM_DISABLED: none yet.
@@ -314,12 +281,6 @@ static f32 FloorBelow(PlayState* play, f32 x, f32 z) {
     return BgCheck_AnyRaycastFloor1(&play->colCtx, &poly, &pos);
 }
 
-// Baby Dodongos and Tailpasarans stay in the floor until Link comes near. The Ganon arena is large, so the player must
-// walk all of it to find them. They do not come in that arena.
-static bool IsInArena(const ArenaEnemy& enemy) {
-    return sArena->sceneNum != SCENE_GANON_BOSS || (enemy.id != ACTOR_EN_DODOJR && enemy.id != ACTOR_EN_TP);
-}
-
 // A gate stays open 2 seconds after its last enemy, and its bars move in a quarter of a second.
 static constexpr int kGateOpenFrames = 40;
 static constexpr f32 kGateStep = 1.0f / 5.0f;
@@ -370,9 +331,7 @@ static bool SpawnEnemy(PlayState* play, const ArenaRules::SpawnRequest& request)
     std::array<const ArenaEnemy*, 16> choices;
     int count = 0;
     for (int i = 0; i < level.count && count < static_cast<int>(choices.size()); i++) {
-        if (IsInArena(level.enemies[i])) {
-            choices[count++] = &level.enemies[i];
-        }
+        choices[count++] = &level.enemies[i];
     }
     const ArenaEnemy* pick = choices[static_cast<int>(Rand_ZeroOne() * count) % count];
     // An elite wave asks for named enemies of level 4 (ArenaRules::LevelFourEnemy, the order of sLevel4).
@@ -471,12 +430,6 @@ static void PlaceLink(PlayState* play) {
     player->actor.world.rot.y = player->actor.shape.rot.y = sArena->linkYaw;
     player->actor.speedXZ = 0.0f;
 
-    if (sArena->sceneNum == SCENE_FOREST_TEMPLE_BOSS) {
-        // The same bars as in the intro of Phantom Ganon (z_en_fhg.c), behind Link.
-        Actor_Spawn(&play->actorCtx, play, ACTOR_DOOR_SHUTTER, sArena->center.x, sArena->center.y - 97.0f,
-                    sArena->center.z + 308.0f, 0, 0, 0, SHUTTER_PG_BARS << 6);
-    }
-
     // The flame of a torch (z_en_light.c), with its light and its sound. It uses only gameplay_keep.
     for (int i = 0; i < sArena->flameCount; i++) {
         const Vec3f& pos = sArena->flames[i];
@@ -523,13 +476,6 @@ static void OpenShop(PlayState* play) {
     ArenaShop::Open(shop, sDirector.Wave(), plan, places, StartWaveAfterShop);
 }
 
-static void KeepInBoundary(Actor* actor) {
-    ArenaRules::Point inside =
-        ArenaRules::KeepInside(ArenaCenter(), sArena->boundaryRadius, { actor->world.pos.x, actor->world.pos.z });
-    actor->world.pos.x = inside.x;
-    actor->world.pos.z = inside.z;
-}
-
 static void OnPlayerUpdate() {
     PlayState* play = gPlayState;
     if (!InArenaScene(play)) {
@@ -544,18 +490,6 @@ static void OnPlayerUpdate() {
                     player->actor.world.pos.y, player->actor.world.pos.z);
     }
 
-    // The light of the fight: BossGanon2_Update sets it each frame, and ARENA removes the boss. The fight is too dark
-    // to find the enemies, so ARENA adds ambient light.
-    if (sArena->sceneNum == SCENE_GANON_BOSS) {
-        play->envCtx.unk_BF = 0;
-        play->envCtx.unk_DC = 2;
-        Math_ApproachZeroF(&play->envCtx.unk_D8, 1.0f, 0.1f);
-        for (int i = 0; i < 3; i++) {
-            play->envCtx.adjAmbientColor[i] = kGanonExtraAmbient;
-            play->envCtx.adjLight1Color[i] = kGanonExtraLight;
-        }
-    }
-
     if (sArena->skyPhases) {
         UpdateSkyTint(play);
     }
@@ -564,14 +498,6 @@ static void OnPlayerUpdate() {
     gSaveContext.dayTime = CLOCK_TIME(0, 0);
     gSaveContext.nightFlag = 1;
 
-    if (sArena->boundaryRadius > 0.0f) {
-        KeepInBoundary(&player->actor);
-        for (const auto& entry : sWaveEnemies) {
-            if (entry.first->update != NULL) {
-                KeepInBoundary(entry.first);
-            }
-        }
-    }
 
     if (sDead || gSaveContext.health <= 0) {
         return;
@@ -630,35 +556,6 @@ static void OnPlayerUpdate() {
 
     UpdateGates();
     SpawnEmbers(play);
-}
-
-// The rubble of the Ganon fight: the piles where Ganondorf rises, and the rubble that Ganon breaks. It is in the way
-// of the enemies. The rubble around the arena stays: it is the wall of the arena.
-static bool IsRubbleInTheArena(s16 id, s16 params) {
-    return id == ACTOR_DEMO_GJ && (params & 0xFF) != DEMOGJ_TYPE_AROUNDARENA;
-}
-
-// A second check after VB_SPAWN_ACTOR_ENTRY: other actors can spawn the boss, Zelda, pots, and grass. The boss of
-// Phantom Ganon spawns its horse (EnfHG) in its init.
-static void OnActorInit(void* refActor) {
-    Actor* actor = static_cast<Actor*>(refActor);
-    if (IsRubbleInTheArena(actor->id, actor->params)) {
-        Actor_Kill(actor);
-        return;
-    }
-    switch (actor->id) {
-        case ACTOR_BOSS_GANONDROF:
-        case ACTOR_EN_FHG:
-        case ACTOR_BOSS_GANON2:
-        case ACTOR_EN_ZL3:
-        case ACTOR_EN_KUSA:
-        case ACTOR_OBJ_TSUBO:
-            SPDLOG_INFO("[ARENA] Kill actor {:#x} after its init", actor->id);
-            Actor_Kill(actor);
-            break;
-        default:
-            break;
-    }
 }
 
 // A Keese flies to the nearest brazier, as it flies to a lit torch in the game (EnFirefly_SeekTorch). In a fire flame
@@ -737,7 +634,6 @@ static void OnActorDestroy(Actor* actor) {
     sWaveEnemies.erase(entry);
 }
 
-// Draws the fire ring of Ganon (BossGanon2 draw of the ring, z_boss_ganon2.c), so the player sees the boundary.
 // The change from one sky phase to the next takes about 4 seconds.
 static constexpr f32 kTintStep = 255.0f / (4.0f * 20.0f);
 
@@ -848,64 +744,11 @@ static void DrawGateBars() {
     CLOSE_DISPS(play->state.gfxCtx);
 }
 
-static void DrawGanonFireRing() {
-    PlayState* play = gPlayState;
-    if (!InArenaScene(play) || sArena->sceneNum != SCENE_GANON_BOSS) {
-        return;
-    }
-
-    Gfx_SetupDL_25Xlu(play->state.gfxCtx);
-    OPEN_DISPS(play->state.gfxCtx);
-    Matrix_Push();
-    gDPPipeSync(POLY_XLU_DISP++);
-    gSPSegment(POLY_XLU_DISP++, 0x08,
-               (uintptr_t)Gfx_TwoTexScrollEx(play->state.gfxCtx, 0, (s32)play->gameplayFrames, 0, 32, 64, 1,
-                                             -play->gameplayFrames * 2, -play->gameplayFrames * 8, 32, 32, 1, 0, -2,
-                                             -8));
-    gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, 255, 200, 0, 255);
-    gDPSetEnvColor(POLY_XLU_DISP++, 255, 0, 0, 128);
-    Matrix_Translate(sArena->center.x, sArena->center.y, sArena->center.z, MTXMODE_NEW);
-    Matrix_Scale(0.098000005f, 0.1f, 0.098000005f, MTXMODE_APPLY);
-    gSPMatrix(POLY_XLU_DISP++, MATRIX_NEWMTX(play->state.gfxCtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    gSPDisplayList(POLY_XLU_DISP++, (Gfx*)gGanonFireRingDL);
-    Matrix_Pop();
-    CLOSE_DISPS(play->state.gfxCtx);
-}
-
 static void OnVanillaBehavior(GIVanillaBehavior id, bool* should, va_list originalArgs) {
     va_list args;
     va_copy(args, originalArgs);
 
     switch (id) {
-        // Remove the boss, its blue warp, and the pots, grass, and chests of the scene.
-        case VB_SPAWN_ACTOR_ENTRY: {
-            va_arg(args, ActorContext*);
-            ActorEntry* actorEntry = va_arg(args, ActorEntry*);
-            va_arg(args, PlayState*);
-            Actor** actor = va_arg(args, Actor**);
-            if (IsRubbleInTheArena(actorEntry->id, actorEntry->params)) {
-                *actor = NULL;
-                *should = false;
-                break;
-            }
-            switch (actorEntry->id) {
-                case ACTOR_BOSS_GANONDROF:
-                case ACTOR_BOSS_GANON2:
-                case ACTOR_EN_ZL3:
-                case ACTOR_DOOR_WARP1:
-                case ACTOR_ITEM_B_HEART:
-                case ACTOR_EN_KUSA:
-                case ACTOR_OBJ_TSUBO:
-                case ACTOR_EN_BOX:
-                    SPDLOG_INFO("[ARENA] Remove scene actor {:#x}", actorEntry->id);
-                    *actor = NULL;
-                    *should = false;
-                    break;
-                default:
-                    break;
-            }
-            break;
-        }
         // Skip the "Save?" window when the player presses B in the pause menu.
         case VB_CLOSE_PAUSE_MENU: {
             if (CHECK_BTN_ALL(gPlayState->state.input[0].press.button, BTN_B)) {
@@ -1033,11 +876,6 @@ static void RegisterArena() {
             OnPlayerUpdate();
         }
     });
-    gi->RegisterGameHook<GameInteractor::OnActorInit>([](void* actor) {
-        if (IS_ARENA) {
-            OnActorInit(actor);
-        }
-    });
     gi->RegisterGameHook<GameInteractor::OnActorUpdate>([](void* actor) {
         if (IS_ARENA) {
             OnActorUpdate(actor);
@@ -1065,7 +903,6 @@ static void RegisterArena() {
     });
     gi->RegisterGameHook<GameInteractor::OnPlayDrawEnd>([]() {
         if (IS_ARENA) {
-            DrawGanonFireRing();
             DrawGateBars();
             if (InArenaScene(gPlayState)) {
                 ArenaShop::Draw(gPlayState);
@@ -1106,8 +943,6 @@ extern "C" void Arena_InitSave(void) {
     gSaveContext.entranceIndex = sArena->entrance;
     gSaveContext.cutsceneIndex = 0;
     gSaveContext.linkAge = LINK_AGE_ADULT;
-    // Without this flag, the first entrance to the scene of Ganon plays the collapse of the castle.
-    Flags_SetEventChkInf(EVENTCHKINF_WATCHED_GANONS_CASTLE_COLLAPSE_CAUGHT_BY_GERUDO);
 
     // Issue #169: Link starts with little equipment, and buys the rest in the shop. 6 hearts, no magic.
     gSaveContext.healthCapacity = gSaveContext.health = 6 * 16;
