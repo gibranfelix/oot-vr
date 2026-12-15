@@ -101,10 +101,11 @@ struct SkyTint {
     s16 fogNear;
 };
 static const SkyTint sSkyTints[ArenaRules::kSkyPhases] = {
-    { { 255, 255, 255 }, { 255, 255, 255 }, NA_BGM_MINI_BOSS, 0 },         // Sunset
-    { { 205, 195, 235 }, { 170, 150, 225 }, NA_BGM_MINI_BOSS, -8 },        // Dusk
-    { { 120, 135, 200 }, { 60, 72, 140 }, NA_BGM_BOSS, -20 },              // Night
-    { { 215, 120, 115 }, { 230, 80, 70 }, NA_BGM_GANONDORF_BOSS, -20 },    // Blood moon
+    // The headset showed that a lower fog near distance covers the walls and the sky, so the fog only changes color.
+    { { 255, 255, 255 }, { 255, 255, 255 }, NA_BGM_MINI_BOSS, 0 },      // Sunset
+    { { 205, 195, 235 }, { 170, 150, 225 }, NA_BGM_MINI_BOSS, 0 },      // Dusk
+    { { 120, 135, 200 }, { 60, 72, 140 }, NA_BGM_BOSS, 0 },             // Night
+    { { 215, 120, 115 }, { 230, 80, 70 }, NA_BGM_GANONDORF_BOSS, 0 },   // Blood moon
 };
 
 // Phantom Ganon: the room is about 300 units from the center to the paintings (z_en_fhg.c). The boss spawns the
@@ -677,7 +678,7 @@ static void UpdateSkyTint(PlayState* play) {
     }
     for (int i = 0; i < 3; i++) {
         Math_StepToF(&sWorldTint[i], world[i], kTintStep);
-        Math_StepToF(&sSkyTint[i], sky[i], kEliteFlashFrames > 0 ? 0.0f : kTintStep * 3.0f);
+        Math_StepToF(&sSkyTint[i], sky[i], sEliteFlashFrames > 0 ? 0.0f : kTintStep * 3.0f);
         // Link and the enemies get the light of the actors, not the vertex colors of the scene. Make it darker too.
         play->envCtx.adjAmbientColor[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.35f);
         play->envCtx.adjLight1Color[i] = static_cast<s16>((sWorldTint[i] - 255.0f) * 0.5f);
